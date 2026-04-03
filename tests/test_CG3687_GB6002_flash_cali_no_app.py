@@ -6,7 +6,9 @@ GB6002 通用引导需求测试脚本 - 无 APP 时请求下载标定数据失�
 """
 
 import os
-import subprocess
+import sys
+sys.path.insert(0, '.')
+from seedkey_helper import compute_key_via_dll, SECURITY_LEVEL
 from typing import List, Tuple
 
 
@@ -14,12 +16,6 @@ def format_hex(data: bytes) -> str:
     """格式化字节数据为大写十六进制，字节间用空格分隔，如 FF FF"""
     return data.hex(' ').upper()
 
-
-# 安全访问级别和 DLL 路径
-SECURITY_LEVEL = int(os.environ.get("DIAG_SECURITY_LEVEL", "0x01"), 0)
-SEEDKEY_DLL_PATH = os.environ.get("DIAG_SEEDKEY_DLL", r"C:\Users\Administrator\Desktop\SecurityDLL.dll")
-SEEDKEY_FUNC_NAME = os.environ.get("DIAG_SEEDKEY_FUNC", "GenerateKeyExOpt")
-PYTHON32_PATH = os.environ.get("DIAG_PYTHON32", r"C:\Users\Administrator\AppData\Local\Programs\Python\Python311-32\python.exe")
 
 # APP 文件路径（可通过环境变量配置）
 APP_FILE_PATH = os.environ.get(
@@ -41,29 +37,6 @@ DBC_FILE_PATH = os.environ.get(
 
 # 擦除分区的 Routine ID
 ERASE_ROUTINE_ID = int(os.environ.get("ERASE_ROUTINE_ID", "0xFF00"), 0)
-
-
-def compute_key_via_dll(seed: bytes, security_level: int) -> bytes:
-    """通过 seedkey_helper.py 调用 32 位 DLL 计算密钥"""
-    helper_path = os.path.join(os.path.dirname(__file__), "..", "seedkey_helper.py")
-    helper_path = os.path.normpath(helper_path)
-
-    cmd = [
-        PYTHON32_PATH, helper_path,
-        SEEDKEY_DLL_PATH,
-        seed.hex(),
-        str(security_level),
-        SEEDKEY_FUNC_NAME,
-    ]
-
-    result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
-    output = result.stdout.strip()
-
-    if output.startswith("KEY:"):
-        return bytes.fromhex(output[4:])
-
-    error = output if output.startswith("ERROR:") else result.stderr.strip()
-    raise RuntimeError(f"密钥计算失败: {error}")
 
 
 def parse_mot_file(file_path: str) -> List[Tuple[int, bytes]]:

@@ -1,11 +1,68 @@
 """
 32位 Python 辅助脚本，用于加载 32位 DLL 计算安全密钥
 
-用法: python seedkey_helper.py <dll_path> <seed_hex> <security_level> [func_name] [param_count]
+用法 (命令行): python seedkey_helper.py <dll_path> <seed_hex> <security_level> [func_name] [param_count]
+用法 (导入): from seedkey_helper import compute_key_via_dll
 输出: KEY:<hex> 或 ERROR:<message>
 """
 import sys
+import os
+import subprocess
 import ctypes
+
+# ==================== DLL 配置 ====================
+# DLL 文件路径
+SEEDKEY_DLL_PATH = os.environ.get(
+    "DIAG_SEEDKEY_DLL", 
+    r"C:\Users\Administrator\Desktop\SecurityDLL.dll"
+)
+# DLL 函数名称
+SEEDKEY_FUNC_NAME = os.environ.get("DIAG_SEEDKEY_FUNC", "GenerateKeyExOpt")
+# 32 位 Python 解释器路径
+PYTHON32_PATH = os.environ.get(
+    "DIAG_PYTHON32", 
+    r"C:\Users\Administrator\AppData\Local\Programs\Python\Python311-32\python.exe"
+)
+# 默认安全访问级别
+SECURITY_LEVEL = int(os.environ.get("DIAG_SECURITY_LEVEL", "0x01"), 0)
+# ================================================
+
+
+def compute_key_via_dll(seed: bytes, security_level: int = None) -> bytes:
+    """
+    通过调用 32 位 Python 子进程加载 DLL 计算安全密钥
+    
+    Args:
+        seed: 种子数据
+        security_level: 安全访问级别，默认使用 SECURITY_LEVEL
+        
+    Returns:
+        计算得到的密钥
+        
+    Raises:
+        RuntimeError: 密钥计算失败
+    """
+    if security_level is None:
+        security_level = SECURITY_LEVEL
+        
+    helper_path = os.path.abspath(__file__)
+    
+    cmd = [
+        PYTHON32_PATH, helper_path,
+        SEEDKEY_DLL_PATH,
+        seed.hex(),
+        str(security_level),
+        SEEDKEY_FUNC_NAME,
+    ]
+
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+    output = result.stdout.strip()
+
+    if output.startswith("KEY:"):
+        return bytes.fromhex(output[4:])
+
+    error = output if output.startswith("ERROR:") else result.stderr.strip()
+    raise RuntimeError(f"密钥计算失败: {error}")
 
 
 def main():

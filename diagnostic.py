@@ -232,8 +232,12 @@ class DiagnosticClient:
         Args:
             dbc_path: DBC 文件路径
         """
+        import warnings
         try:
-            self._dbc = cantools.database.load_file(dbc_path)
+            # 抑制 cantools 关于重复 frame id 的警告
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore", message="Overwriting message")
+                self._dbc = cantools.database.load_file(dbc_path)
             logger.success(f"DBC 文件已加载: {dbc_path}")
         except Exception as e:
             logger.error(f"加载 DBC 文件失败: {e}")

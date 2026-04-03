@@ -5,39 +5,9 @@
 用法: python cli.py tests/test_security_unlock.py -r
 """
 
-import os
 import sys
-import subprocess
-
-# 安全访问级别和 DLL 路径可通过环境变量配置
-SECURITY_LEVEL = int(os.environ.get("DIAG_SECURITY_LEVEL", "0x01"), 0)
-SEEDKEY_DLL_PATH = os.environ.get("DIAG_SEEDKEY_DLL", "")
-SEEDKEY_FUNC_NAME = os.environ.get("DIAG_SEEDKEY_FUNC", "GenerateKeyExOpt")
-# 32 位 Python 解释器路径（用于调用 seedkey_helper.py 加载 32 位 DLL）
-PYTHON32_PATH = os.environ.get("DIAG_PYTHON32", "python")
-
-
-def compute_key_via_dll(seed: bytes, security_level: int) -> bytes:
-    """通过 seedkey_helper.py 调用 DLL 计算密钥"""
-    helper_path = os.path.join(os.path.dirname(__file__), "..", "seedkey_helper.py")
-    helper_path = os.path.normpath(helper_path)
-
-    cmd = [
-        PYTHON32_PATH, helper_path,
-        SEEDKEY_DLL_PATH,
-        seed.hex(),
-        str(security_level),
-        SEEDKEY_FUNC_NAME,
-    ]
-
-    result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
-    output = result.stdout.strip()
-
-    if output.startswith("KEY:"):
-        return bytes.fromhex(output[4:])
-
-    error = output if output.startswith("ERROR:") else result.stderr.strip()
-    raise RuntimeError(f"密钥计算失败: {error}")
+sys.path.insert(0, '.')
+from seedkey_helper import compute_key_via_dll, SECURITY_LEVEL
 
 
 def run_tests(client, runner):
