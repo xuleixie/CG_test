@@ -3,9 +3,12 @@
 基于 udsoncan 库提供高层诊断功能接口
 """
 
+import time
+import threading
 from typing import Optional, List, Dict
 from loguru import logger
 import can
+import cantools
 from udsoncan.client import Client
 from udsoncan.typing import ClientConfig
 from udsoncan.connections import PythonIsoTpConnection
@@ -13,6 +16,35 @@ from udsoncan import services
 from udsoncan.common.MemoryLocation import MemoryLocation
 
 from isotp import Address, NotifierBasedCanStack, AddressingMode
+import queue
+
+
+class FunctionalResponseListener(can.Listener):
+    """专用于接收功能寻址响应的 Listener"""
+    
+    def __init__(self, response_id: int):
+        super().__init__()
+        self.response_id = response_id
+        self.response_queue: queue.Queue = queue.Queue()
+        logger.debug(f"FunctionalResponseListener 已创建，监听 ID: 0x{response_id:08X}")
+    
+    def on_message_received(self, msg: can.Message):
+        if msg.arbitration_id == self.response_id:
+            logger.debug(f"FunctionalResponseListener 匹配响应: ID=0x{msg.arbitration_id:08X}, data={msg.data.hex()}")
+            self.response_queue.put(msg)
+    
+    def get_response(self, timeout: float = 1.0) -> Optional[can.Message]:
+        try:
+            return self.response_queue.get(timeout=timeout)
+        except queue.Empty:
+            return None
+    
+    def clear(self):
+        while not self.response_queue.empty():
+            try:
+                self.response_queue.get_nowait()
+            except queue.Empty:
+                break
 
 
 class DiagnosticClient:
@@ -32,6 +64,18 @@ class DiagnosticClient:
         self.connection: Optional[PythonIsoTpConnection] = None
         self.client: Optional[Client] = None
         self._isotp_stack: Optional[NotifierBasedCanStack] = None
+
+        # 功能寻址 CAN ID (29位扩展ID)
+        self.functional_can_id = 0x10DBFEF1
+        # 响应 CAN ID (ECU -> Tester): 0x14DA + Tester_SA + ECU_TA
+        # 注意：某些 ECU 使用 0x14DA 前缀而非标准 0x18DA
+        self.response_id = 0x14DA0000 | (source_address << 8) | target_address  # 0x14DAF1BE
+
+        # DBC 和循环消息相关
+        self._dbc: Optional[cantools.database.Database] = None
+        self._cyclic_tasks: Dict[int, threading.Thread] = {}
+        self._cyclic_stop_events: Dict[int, threading.Event] = {}
+        self._cyclic_data: Dict[int, bytearray] = {}
 
         self.client_config = ClientConfig(
             exception_on_negative_response=True,
@@ -74,11 +118,16 @@ class DiagnosticClient:
             )
             logger.success(f"CAN 总线连接成功: Channel {self.channel}")
 
-            # ISO-TP 地址 (NormalFixed_29bits)
+            # ISO-TP 地址 - 使用 Normal_29bits 手动指定 CAN ID
+            # ECU 使用 0x14DA 前缀而非标准 0x18DA
+            # Request: 0x14DA + TA + SA, Response: 0x14DA + SA + TA
+            request_id = 0x14DA0000 | (self.target_address << 8) | self.source_address   # 0x14DABEF1
+            response_id = 0x14DA0000 | (self.source_address << 8) | self.target_address  # 0x14DAF1BE
+            
             tp_addr = Address(
-                addressing_mode=AddressingMode.NormalFixed_29bits,
-                source_address=self.source_address,
-                target_address=self.target_address,
+                addressing_mode=AddressingMode.Normal_29bits,
+                txid=request_id,
+                rxid=response_id,
             )
 
             # Notifier
@@ -144,6 +193,9 @@ class DiagnosticClient:
 
     def disconnect(self):
         """断开连接"""
+        # 停止所有循环消息
+        self.stop_all_cyclic_messages()
+
         if self.client:
             try:
                 self.client.close()
@@ -170,6 +222,273 @@ class DiagnosticClient:
                 pass
             self.bus = None
         logger.info("诊断客户端已断开")
+
+    # ── DBC 和循环消息功能 ──────────────────────────────────────
+
+    def load_dbc(self, dbc_path: str):
+        """
+        加载 DBC 文件
+
+        Args:
+            dbc_path: DBC 文件路径
+        """
+        try:
+            self._dbc = cantools.database.load_file(dbc_path)
+            logger.success(f"DBC 文件已加载: {dbc_path}")
+        except Exception as e:
+            logger.error(f"加载 DBC 文件失败: {e}")
+            raise
+
+    def start_cyclic_message(self, can_id: int, cycle_ms: int = 30, signals: Optional[Dict[str, any]] = None):
+        """
+        启动循环发送 CAN 消息
+
+        Args:
+            can_id: CAN ID
+            cycle_ms: 发送周期（毫秒）
+            signals: 要设置的信号字典，如 {'ISysPwrMd': 0}
+        """
+        if not self.bus:
+            logger.error("CAN 总线未连接，无法发送循环消息")
+            return
+
+        if not self._dbc:
+            logger.error("DBC 文件未加载")
+            return
+
+        # 获取消息定义
+        try:
+            msg_def = self._dbc.get_message_by_frame_id(can_id)
+        except KeyError:
+            logger.error(f"DBC 中未找到 CAN ID 0x{can_id:03X}")
+            return
+
+        # 初始化数据
+        initial_signals = {sig.name: 0 for sig in msg_def.signals}
+        if signals:
+            initial_signals.update(signals)
+
+        data = bytearray(msg_def.encode(initial_signals))
+        self._cyclic_data[can_id] = data
+
+        # 如果已存在，先停止
+        if can_id in self._cyclic_tasks:
+            self.stop_cyclic_message(can_id)
+
+        # 创建停止事件和发送线程
+        stop_event = threading.Event()
+        self._cyclic_stop_events[can_id] = stop_event
+
+        def _send_loop():
+            logger.info(f"[CAN] 循环消息 0x{can_id:03X} 已启动 (周期 {cycle_ms}ms)")
+            while not stop_event.wait(timeout=cycle_ms / 1000.0):
+                try:
+                    msg = can.Message(
+                        arbitration_id=can_id,
+                        data=bytes(self._cyclic_data[can_id]),
+                        is_extended_id=False
+                    )
+                    self.bus.send(msg)
+                except Exception as e:
+                    logger.warning(f"[CAN] 发送 0x{can_id:03X} 失败: {e}")
+            logger.info(f"[CAN] 循环消息 0x{can_id:03X} 已停止")
+
+        thread = threading.Thread(target=_send_loop, daemon=True)
+        self._cyclic_tasks[can_id] = thread
+        thread.start()
+
+    def update_signal(self, can_id: int, signal_name: str, value: any):
+        """
+        更新循环消息中的信号值
+
+        Args:
+            can_id: CAN ID
+            signal_name: 信号名称
+            value: 信号值
+        """
+        if not self._dbc:
+            logger.error("DBC 文件未加载")
+            return
+
+        if can_id not in self._cyclic_data:
+            logger.error(f"循环消息 0x{can_id:03X} 未启动")
+            return
+
+        try:
+            msg_def = self._dbc.get_message_by_frame_id(can_id)
+            # 解码当前数据，更新信号，重新编码
+            current_signals = msg_def.decode(bytes(self._cyclic_data[can_id]))
+            current_signals[signal_name] = value
+            self._cyclic_data[can_id] = bytearray(msg_def.encode(current_signals))
+            logger.debug(f"[CAN] 更新信号 {signal_name} = {value}")
+        except Exception as e:
+            logger.error(f"更新信号失败: {e}")
+            raise
+
+    def stop_cyclic_message(self, can_id: int):
+        """
+        停止指定的循环消息
+
+        Args:
+            can_id: CAN ID
+        """
+        if can_id in self._cyclic_stop_events:
+            self._cyclic_stop_events[can_id].set()
+            if can_id in self._cyclic_tasks:
+                self._cyclic_tasks[can_id].join(timeout=1)
+                del self._cyclic_tasks[can_id]
+            del self._cyclic_stop_events[can_id]
+        if can_id in self._cyclic_data:
+            del self._cyclic_data[can_id]
+
+    def stop_all_cyclic_messages(self):
+        """停止所有循环消息"""
+        for can_id in list(self._cyclic_tasks.keys()):
+            self.stop_cyclic_message(can_id)
+
+    # ── 功能寻址方法 ──────────────────────────────────────────
+
+    def send_functional_raw(self, data: bytes, wait_response: bool = False, timeout: float = 1.0) -> Optional[bytes]:
+        """
+        使用功能寻址发送原始数据
+
+        Args:
+            data: 要发送的数据
+            wait_response: 是否等待响应
+            timeout: 等待响应超时时间（秒）
+
+        Returns:
+            如果 wait_response=True，返回响应数据；否则返回 None
+        """
+        if not self.bus:
+            logger.error("CAN 总线未连接")
+            return None
+        
+        # 创建响应监听器并添加到 Notifier（避免被 ISO-TP 栈独占）
+        listener = None
+        if wait_response and self._notifier:
+            listener = FunctionalResponseListener(self.response_id)
+            listener.clear()
+            self._notifier.add_listener(listener)
+            logger.debug(f"Listener 已添加到 Notifier，等待响应 ID: 0x{self.response_id:08X}")
+        elif wait_response:
+            logger.warning("Notifier 未初始化，无法创建响应监听器")
+        
+        try:
+            # 构造 ISO-TP 单帧（SF），数据长度 < 8
+            if len(data) <= 7:
+                frame_data = bytes([len(data)]) + data
+                # 填充到 8 字节
+                frame_data = frame_data.ljust(8, b'\x00')
+            else:
+                raise ValueError("功能寻址数据过长，仅支持单帧")
+
+            msg = can.Message(
+                arbitration_id=self.functional_can_id,
+                data=frame_data,
+                is_extended_id=True
+            )
+            self.bus.send(msg)
+            logger.debug(f"功能寻址已发送: {data.hex()} (CAN ID: 0x{self.functional_can_id:08X})")
+
+            if wait_response and listener:
+                # 通过专用 Listener 接收响应，不会被 ISO-TP 栈抢占
+                recv_msg = listener.get_response(timeout=timeout)
+                if recv_msg:
+                    # 解析 ISO-TP 单帧
+                    frame_len = recv_msg.data[0] & 0x0F
+                    response_data = bytes(recv_msg.data[1:1+frame_len])
+                    logger.debug(f"功能寻址响应: {response_data.hex()}")
+                    return response_data
+                logger.warning(f"功能寻址未收到响应 (超时 {timeout}s)")
+                return None
+            return None
+        except Exception as e:
+            logger.error(f"功能寻址发送失败: {e}")
+            raise
+        finally:
+            # 清理：移除临时 Listener
+            if listener and self._notifier:
+                try:
+                    self._notifier.remove_listener(listener)
+                except ValueError:
+                    pass  # Listener 已被移除
+
+    def change_session_functional(self, session_type: int, wait_response: bool = True) -> Optional[bytes]:
+        """
+        功能寻址切换诊断会话 ($10)
+
+        Args:
+            session_type: 会话类型 (0x01=默认, 0x02=编程, 0x03=扩展)
+            wait_response: 是否等待响应
+
+        Returns:
+            响应数据，期望 50 XX
+        """
+        # 10 XX (DiagnosticSessionControl)
+        response = self.send_functional_raw(bytes([0x10, session_type]), wait_response=wait_response)
+        if response:
+            expected_sid = 0x50
+            if response[0] == expected_sid:
+                logger.info(f"功能寻址: 切换会话 0x{session_type:02X} 成功，响应: {response.hex()}")
+            else:
+                logger.warning(f"功能寻址: 切换会话响应异常，期望 0x50，收到 0x{response[0]:02X}")
+        else:
+            logger.info(f"功能寻址: 切换会话 0x{session_type:02X} 已发送")
+        return response
+
+    def tester_present_functional(self):
+        """功能寻址 TesterPresent ($3E 80) - 抑制正响应，不等待"""
+        # 3E 80 (TesterPresent with suppressPositiveResponse)
+        self.send_functional_raw(bytes([0x3E, 0x80]), wait_response=False)
+        logger.info("功能寻址: TesterPresent (3E 80)")
+
+    def control_dtc_setting_functional(self, setting_type: int, wait_response: bool = True) -> Optional[bytes]:
+        """
+        功能寻址控制 DTC 设置 ($85)
+
+        Args:
+            setting_type: 设置类型 (0x01=on, 0x02=off)
+            wait_response: 是否等待响应
+
+        Returns:
+            响应数据，期望 C5 XX
+        """
+        # 85 XX (ControlDTCSetting)
+        response = self.send_functional_raw(bytes([0x85, setting_type]), wait_response=wait_response)
+        if response:
+            expected_sid = 0xC5
+            if response[0] == expected_sid:
+                logger.info(f"功能寻址: ControlDTCSetting 0x{setting_type:02X} 成功，响应: {response.hex()}")
+            else:
+                logger.warning(f"功能寻址: ControlDTCSetting 响应异常，期望 0xC5，收到 0x{response[0]:02X}")
+        else:
+            logger.info(f"功能寻址: ControlDTCSetting 0x{setting_type:02X} 已发送")
+        return response
+
+    def communication_control_functional(self, control_type: int, communication_type: int, wait_response: bool = True) -> Optional[bytes]:
+        """
+        功能寻址通信控制 ($28)
+
+        Args:
+            control_type: 控制类型 (0x00=enableRxAndTx, 0x03=disableRxAndTx)
+            communication_type: 通信类型 (0x01=normalCommunicationMessages, 0x03=networkManagementCommunicationMessages)
+            wait_response: 是否等待响应
+
+        Returns:
+            响应数据，期望 68 XX
+        """
+        # 28 XX YY (CommunicationControl)
+        response = self.send_functional_raw(bytes([0x28, control_type, communication_type]), wait_response=wait_response)
+        if response:
+            expected_sid = 0x68
+            if response[0] == expected_sid:
+                logger.info(f"功能寻址: CommunicationControl 0x{control_type:02X} 0x{communication_type:02X} 成功，响应: {response.hex()}")
+            else:
+                logger.warning(f"功能寻址: CommunicationControl 响应异常，期望 0x68，收到 0x{response[0]:02X}")
+        else:
+            logger.info(f"功能寻址: CommunicationControl 0x{control_type:02X} 0x{communication_type:02X} 已发送")
+        return response
 
     def change_session(self, session_type: int) -> Optional[services.DiagnosticSessionControl.InterpretedResponse]:
         """切换诊断会话 ($10)"""

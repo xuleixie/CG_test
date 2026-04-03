@@ -1,11 +1,12 @@
 """
 诊断测试命令行应用
 用法:
-    python cli.py <script> [--report] [--output DIR] [--channel N] [--sa ADDR] [--ta ADDR]
+    python cli.py <script> [script2 ...] [--report] [--output DIR] [--channel N] [--sa ADDR] [--ta ADDR]
 
 示例:
     python cli.py tests/test_security_unlock.py
     python cli.py tests/test_security_unlock.py -r -o ./reports
+    python cli.py tests/test_flash_app.py tests/test_flash_cali.py -r
 """
 
 import argparse
@@ -28,8 +29,9 @@ def parse_args():
         description="诊断测试执行工具 — 运行 UDS 诊断测试脚本并生成报告"
     )
     parser.add_argument(
-        "script",
-        help="要执行的 Python 测试脚本路径",
+        "scripts",
+        nargs='+',
+        help="要执行的 Python 测试脚本路径（支持多个）",
     )
     parser.add_argument(
         "-r", "--report",
@@ -67,11 +69,13 @@ def main():
     args = parse_args()
 
     # 校验脚本文件存在
-    if not os.path.isfile(args.script):
-        logger.error(f"脚本文件不存在: {args.script}")
-        sys.exit(1)
+    for script in args.scripts:
+        if not os.path.isfile(script):
+            logger.error(f"脚本文件不存在: {script}")
+            sys.exit(1)
 
     logger.info(f"配置: channel={args.channel}, SA=0x{args.sa:02X}, TA=0x{args.ta:02X}")
+    logger.info(f"将执行 {len(args.scripts)} 个测试脚本")
 
     # 延迟导入 DiagnosticClient（依赖 python-can / udsoncan / python-isotp）
     try:
@@ -87,18 +91,27 @@ def main():
         target_address=args.ta,
     )
 
-    # 创建测试运行器并执行
+    # 创建测试运行器并依次执行所有脚本
     runner = TestRunner(client)
-    result = runner.run_script(args.script)
+    all_results = []
+    all_success = True
+    
+    for script in args.scripts:
+        logger.info(f"执行脚本: {script}")
+        result = runner.run_script(script)
+        all_results.append(result)
+        if not result.success:
+            all_success = False
 
-    # 生成报告
+    # 生成报告（合并所有结果）
     if args.report:
         generator = ReportGenerator()
-        report_path = generator.generate(result, args.output)
-        logger.success(f"测试报告已生成: {report_path}")
+        for result in all_results:
+            report_path = generator.generate(result, args.output)
+            logger.success(f"测试报告已生成: {report_path}")
 
     # 退出码
-    sys.exit(0 if result.success else 1)
+    sys.exit(0 if all_success else 1)
 
 
 if __name__ == "__main__":

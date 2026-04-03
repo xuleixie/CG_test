@@ -1,0 +1,1485 @@
+VERSION "created by canmatrix"
+
+
+NS_ :
+
+BS_:
+
+BU_: WCM 
+
+
+BO_ 512 Body_Information_1: 8 Vector__XXX
+ SG_ IRRDoorAjarSwAct : 0|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IRLDoorAjarSwAct : 1|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDAjrSwAtv : 2|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDrId : 5|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IDDAjrSwAtvM : 6|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDDAjrSwAtv : 7|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IVehMovState_1 : 10|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IPDOpSwAtv : 12|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IRrClosAjarSwAct : 13|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IVhSecNImmoIndRq : 15|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ IWSWprSwSt : 17|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ IWSWprSt : 20|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IWSWprAct_1 : 21|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IRrClsrSnwLdIO : 22|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IWSWshSwAtv : 23|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IIPSnsrTpCvrTemp : 26|8@0+ (0.5,-40) [-40|87.5] "DegC" Vector__XXX
+ SG_ IWSWprDiagFlt : 27|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IHrnActTrg : 29|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ IHrnAct : 30|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IRrWprAct : 31|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IIPSnsrRwSolrInt : 34|8@0+ (3,0) [0|765] "W/m2" Vector__XXX
+ SG_ IIPSnsrSolrAzmthAngl : 42|8@0+ (2,-180) [-180|330] "DegC" Vector__XXX
+ SG_ IIPSnsrSolrElvtnAngl : 50|8@0+ (1,0) [0|255] "DegC" Vector__XXX
+ SG_ IIPSnsrSolrAnglFltd : 56|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IIPSnsrRwSolrIntFltd : 57|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IIPSnsrTpCvrTempFltd : 58|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+
+BO_ 842 Body_Information_14: 8 Vector__XXX
+ SG_ IPDMOpModeCsAvlFlg4 : 0|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMOpModeCsAvlFlg3 : 1|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMOpModeCsAvlFlg2 : 2|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMOpModeCsAvlFlg1 : 3|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMOpModeCsStAvl : 4|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMOpModeCsCrStVal : 7|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsAvlFlg1 : 8|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsStAvl : 9|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsCrStVal : 12|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IPDMOpModeCsAvlFlg7 : 13|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMOpModeCsAvlFlg6 : 14|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMOpModeCsAvlFlg5 : 15|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDrHndlLRAuthReqd : 16|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDrHndlLFAuthReqd : 17|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsAvlFlg7 : 18|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsAvlFlg6 : 19|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsAvlFlg5 : 20|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsAvlFlg4 : 21|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsAvlFlg3 : 22|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPDMBrkClsCsAvlFlg2 : 23|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsStAvl : 24|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsCrStVal : 27|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IFlshHndlCmd : 29|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ IDrHndlRRAuthReqd : 30|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDrHndlRFAuthReqd : 31|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstCurSetVal : 32|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsAvlFlg7 : 33|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsAvlFlg6 : 34|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsAvlFlg5 : 35|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsAvlFlg4 : 36|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsAvlFlg3 : 37|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsAvlFlg2 : 38|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IAprchToOpnCsAvlFlg1 : 39|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstAvlFlg5 : 40|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstAvlFlg4 : 41|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstAvlFlg3 : 42|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstAvlFlg2 : 43|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstAvlFlg1 : 44|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstStAvl : 45|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPMMiRAPStatus : 49|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRRSSBCfg : 50|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IRLSSBdCfg : 51|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IRRSSBAval : 52|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IRLSSBdAval : 53|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstAvlFlg7 : 54|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDaytimeTlLghtsCstAvlFlg6 : 55|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+
+BO_ 1947 CYS_Security_Element_Alarm_WCM: 8 WCM
+ SG_ ISecEleAlmWCM2VXM : 0|64@1- (1,0) [-9223372036854775808|9223372036854775807] "NoUnit" Vector__XXX
+
+BO_ 1439 DTC_Triggered_59F_WCM: 7 WCM
+ SG_ IDTCI_DTCTriggered_59F : 0|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_WrnIndTrggrd_59F : 1|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCIUnused1_59F : 2|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCIUnused2_59F : 3|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCIUnused3_59F : 4|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCIUnused4_59F : 5|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCIUnused5_59F : 6|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCIUnused6_59F : 7|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_DTCSource_59F : 15|8@0+ (1,0) [0|255] "NoUnit" Vector__XXX
+ SG_ IDTCI_DTCNumber_59F : 23|16@0+ (1,0) [0|65535] "NoUnit" Vector__XXX
+ SG_ IDTCI_DTCFailType_59F : 39|8@0+ (1,0) [0|255] "NoUnit" Vector__XXX
+ SG_ IDTCI_TF_59F : 40|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_TFTOC_59F : 41|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_PDTC_59F : 42|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_CDTC_59F : 43|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_TNCSLC_59F : 44|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_TFSLC_59F : 45|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_TNCTOC_59F : 46|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_WIR_59F : 47|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IDTCI_DTCFaultType_59F : 55|8@0+ (1,0) [0|255] "NoUnit" Vector__XXX
+
+BO_ 2497379518 FlowControl_USDT_Resp_BootMode_F: 8 WCM
+
+BO_ 2497379518 FlowControl_USDT_Resp_BootMode_F: 64 WCM
+
+BO_ 2430336755 Func_USDT_Req_to_All_F_ONSTAR: 8 Vector__XXX
+
+BO_ 2430336753 Func_USDT_Req_to_All_F_TestTool: 8 Vector__XXX
+
+BO_ 2430336754 Func_USDT_Req_to_All_F_TestTool2: 8 Vector__XXX
+
+BO_ 2430336756 Func_USDT_Req_to_All_F_TestTool4: 8 Vector__XXX
+
+BO_ 2430336757 Func_USDT_Req_to_All_F_TestTool5: 8 Vector__XXX
+
+BO_ 2430336758 Func_USDT_Req_to_All_F_TestTool6: 8 Vector__XXX
+
+BO_ 956 Info_Request_11: 8 Vector__XXX
+ SG_ IPrsnlMdStrCstChngSetReq : 1|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IPrsnlMdSpnCstChngSetReq : 4|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IPrsnlMdEVPedMpCstChngSetReq : 7|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IPhnWrlsChrgNFCDetReqSer : 9|2@0+ (1,0) [0|3] "NoUnit" WCM
+ SG_ IPhnWrlsChrgSDFReqSer_1 : 11|2@0+ (1,0) [0|3] "NoUnit" WCM
+ SG_ IPrsnlMdBrkPdlCstChngSetReq : 14|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+
+BO_ 752 Message_2508: 8 WCM
+ SG_ IPhnWrlsChrgNFCDetCrSts : 1|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ IPhnWrlsChrgAvl_1 : 2|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPhnWrlsChrgCrSts_1 : 4|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ IWrlsChrgSysChrgStat_1 : 7|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ IPhnLftRmdCrSts : 13|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPhnLftRmdAvl : 14|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ IPhnWrlsChrgNFCDetAvl : 15|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+
+BO_ 1592 Network_Management_Firewall: 8 Vector__XXX
+ SG_ IUDat_13 : 16|48@1- (1,0) [-140737488355328|140737488355327] "NoUnit" WCM
+
+BO_ 1598 Network_Management_ONSTAR: 8 Vector__XXX
+ SG_ IUDat_19 : 16|48@1- (1,0) [-140737488355328|140737488355327] "NoUnit" WCM
+
+BO_ 1608 Network_Management_VCU: 8 Vector__XXX
+ SG_ IUDat_27 : 16|48@1- (1,0) [-140737488355328|140737488355327] "NoUnit" WCM
+
+BO_ 1615 Network_Management_WCM: 8 WCM
+ SG_ IUDat_67 : 16|48@1- (1,0) [-140737488355328|140737488355327] "NoUnit" Vector__XXX
+
+BO_ 273 PPEI_Platform_General_Status_111: 8 Vector__XXX
+ SG_ IPPEIPltGenStMAC : 7|27@0+ (1,0) [0|134217727] "NoUnit" WCM
+ SG_ IPPEIPltGenStAntiRplyCnt : 28|5@0+ (1,0) [0|31] "NoUnit" WCM
+ SG_ IImmblzrPreRelPswrd : 35|16@0+ (1,0) [0|65535] "passwrd" WCM
+ SG_ IPMMAccTrmSt : 36|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRemStrtSt : 37|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IPMMRunCrkTrmSt : 38|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRmVehStrRq : 39|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ ISysPwrMd : 49|2@0+ (1,0) [0|3] "NoUnit" WCM
+ SG_ ISysPwrMdV : 50|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IImmblzrPreRelPswdStat : 51|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRmVehStrRqARC : 57|2@0+ (1,0) [0|3] "NoUnit" WCM
+ SG_ ISysPwrMdARC : 59|2@0+ (1,0) [0|3] "NoUnit" WCM
+ SG_ IPrkBrkSwAtv : 60|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ ITrStLgMdAtv : 61|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IThrtlPrgrsnReq : 63|2@0+ (1,0) [0|3] "NoUnit" WCM
+
+BO_ 198 PPEI_Propulsion_Gen_Stat_1_0C6_M: 6 Vector__XXX
+ SG_ IPPEIPrplsnGenStMAC : 7|27@0+ (1,0) [0|134217727] "NoUnit" WCM
+ SG_ IPPEIPrplsnGenStAntiRplyCnt : 28|5@0+ (1,0) [0|31] "NoUnit" WCM
+ SG_ IASIRI_Indication05 : 32|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IASIRI_Indication06 : 33|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IASIRI_Indication02 : 34|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IASIRI_Indication07 : 35|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IASIRI_Indication01 : 36|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IASIRI_Indication03 : 37|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IASIRI_Indication08 : 38|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IASIRI_Indication04 : 39|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IPTShftLvrLckRqd : 43|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IPrplsnSysAtvARC : 45|2@0+ (1,0) [0|3] "NoUnit" WCM
+ SG_ IPrplsnSysAtv : 46|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IPTWrmgWtToShftIO : 47|1@0+ (1,0) [0|1] "NoUnit" WCM
+
+BO_ 521 PPEI_Vehicle_Speed_and_Distance_: 7 Vector__XXX
+ SG_ IPPEIVehSpdaDisMAC1 : 7|27@0+ (1,0) [0|134217727] "NoUnit" WCM
+ SG_ IPPEIVehSpdaDisAntiRplyCnt1 : 28|5@0+ (1,0) [0|31] "NoUnit" WCM
+ SG_ IVehSpdAvgDrvn_1 : 37|15@0+ (0.015625,0) [0.000000|511.984375] "km/h" WCM
+ SG_ IVehSpdAvgDrvnSrc : 38|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IVehSpdAvgDrvnV_1 : 39|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IVehSpdAvgDrvnARC : 54|2@0+ (1,0) [0|3] "NoUnit" WCM
+
+BO_ 1666 Phy_USDT_Req_BootMode_To_WCM: 8 Vector__XXX
+
+BO_ 1666 Phy_USDT_Req_BootMode_To_WCM_FD: 64 Vector__XXX
+
+BO_ 2497363699 Phy_USDT_Req_to_WCM_F_ONSTAR: 8 Vector__XXX
+
+BO_ 2497363697 Phy_USDT_Req_to_WCM_F_TestTool: 8 Vector__XXX
+
+BO_ 2497363698 Phy_USDT_Req_to_WCM_F_TestTool2: 8 Vector__XXX
+
+BO_ 2497363698 Phy_USDT_Req_to_WCM_F_TestTool2_: 64 Vector__XXX
+
+BO_ 2497363700 Phy_USDT_Req_to_WCM_F_TestTool4: 8 Vector__XXX
+
+BO_ 2497363700 Phy_USDT_Req_to_WCM_F_TestTool4_: 64 Vector__XXX
+
+BO_ 2497363701 Phy_USDT_Req_to_WCM_F_TestTool5: 8 Vector__XXX
+
+BO_ 2497363701 Phy_USDT_Req_to_WCM_F_TestTool5_: 64 Vector__XXX
+
+BO_ 2497363702 Phy_USDT_Req_to_WCM_F_TestTool6: 8 Vector__XXX
+
+BO_ 2497363697 Phy_USDT_Req_to_WCM_F_TestTool_F: 64 Vector__XXX
+
+BO_ 2497377214 Phy_USDT_Resp_F_WCM_To_ONSTAR: 8 WCM
+
+BO_ 2497376702 Phy_USDT_Resp_F_WCM_To_TestTool: 8 WCM
+
+BO_ 2497376958 Phy_USDT_Resp_F_WCM_To_TestTool2: 8 WCM
+
+BO_ 2497376958 Phy_USDT_Resp_F_WCM_To_TestTool2: 64 WCM
+
+BO_ 2497377470 Phy_USDT_Resp_F_WCM_To_TestTool4: 8 WCM
+
+BO_ 2497377470 Phy_USDT_Resp_F_WCM_To_TestTool4: 64 WCM
+
+BO_ 2497377726 Phy_USDT_Resp_F_WCM_To_TestTool5: 8 WCM
+
+BO_ 2497377726 Phy_USDT_Resp_F_WCM_To_TestTool5: 64 WCM
+
+BO_ 2497377982 Phy_USDT_Resp_F_WCM_To_TestTool6: 8 WCM
+
+BO_ 2497376702 Phy_USDT_Resp_F_WCM_To_TestTool_: 64 WCM
+
+BO_ 2497508286 Phy_UUDT_Resp_F_WCM_To_ONSTAR: 8 WCM
+
+BO_ 2497507774 Phy_UUDT_Resp_F_WCM_To_TestTool: 8 WCM
+
+BO_ 2497508030 Phy_UUDT_Resp_F_WCM_To_TestTool2: 8 WCM
+
+BO_ 2497508030 Phy_UUDT_Resp_F_WCM_To_TestTool2: 64 WCM
+
+BO_ 2497508542 Phy_UUDT_Resp_F_WCM_To_TestTool4: 8 WCM
+
+BO_ 2497508542 Phy_UUDT_Resp_F_WCM_To_TestTool4: 64 WCM
+
+BO_ 2497508798 Phy_UUDT_Resp_F_WCM_To_TestTool5: 8 WCM
+
+BO_ 2497508798 Phy_UUDT_Resp_F_WCM_To_TestTool5: 64 WCM
+
+BO_ 2497509054 Phy_UUDT_Resp_F_WCM_To_TestTool6: 8 WCM
+
+BO_ 2497507774 Phy_UUDT_Resp_F_WCM_To_TestTool_: 64 WCM
+
+BO_ 470 RemProgActAuth_MSG_1D6_M: 6 Vector__XXX
+ SG_ IRemProgActAuthMAC : 7|27@0+ (1,0) [0|134217727] "NoUnit" WCM
+ SG_ IRemProgActAuthAntiRplyCnt : 28|5@0+ (1,0) [0|31] "NoUnit" WCM
+ SG_ IRESERVED_22D_6 : 32|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRESERVED_22D_5 : 33|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRESERVED_22D_4 : 34|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRESERVED_22D_3 : 35|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRESERVED_22D_2 : 36|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IRESERVED_22D_1 : 39|3@0+ (1,0) [0|7] "NoUnit" WCM
+ SG_ IRmtProgmActvAuthPV : 44|2@0+ (1,0) [0|3] "NoUnit" WCM
+ SG_ IRmtProgmActvAuthARC : 46|2@0+ (1,0) [0|3] "NoUnit" WCM
+ SG_ IRmtProgmActvAuth_1 : 47|1@0+ (1,0) [0|1] "NoUnit" WCM
+
+BO_ 1361 TCP_CAN5_MSG01: 6 Vector__XXX
+ SG_ IUTCDay : 0|5@0+ (1,0) [0|31] "day" WCM
+ SG_ ICellNWDateTimeAvl : 1|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IUTCYr_Inv : 2|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IUTCSec_Inv : 3|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IUTCMth_Inv : 4|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IUTCMin_Inv : 5|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IUTCHrs_Inv : 6|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IUTCDay_Inv : 7|1@0+ (1,0) [0|1] "NoUnit" WCM
+ SG_ IUTCHrs : 11|5@0+ (1,0) [0|31] "hour" WCM
+ SG_ IUTCMth : 16|4@0+ (1,0) [0|15] "NoUnit" WCM
+ SG_ IUTCMin : 22|6@0+ (1,0) [0|63] "min" WCM
+ SG_ IUTCSec : 28|6@0+ (1,0) [0|63] "secs" WCM
+ SG_ IUTCYr : 38|8@0+ (1,2000) [2000|2255] "year" WCM
+ SG_ IEmrgRespSysTyp : 46|3@0+ (1,0) [0|7] "NoUnit" WCM
+
+BO_ 1351 Timestamping_Synchronization: 5 Vector__XXX
+ SG_ ITimeSyncMessage : 0|40@1- (100,0) [-54975581388800|54975581388700] "NoUnit" WCM
+
+
+
+
+
+BA_DEF_ BO_ "FrameTriggeringName" STRING;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgDelayTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgNrOfRepetitions" INT 0 65535;
+BA_DEF_ BO_ "GenMsgSendType" ENUM  "cyclicX","spontanX","cyclicIfActiveX","spontanWithDelay","cyclicAndSpontanX","cyclicAndSpontanWithDelay","spontanWithRepitition","cyclicIfActiveAndSpontanWD","cyclicIfActiveFast","cyclicWithRepeatOnDemand","none";
+BA_DEF_ BO_ "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgStartValue" STRING;
+BA_DEF_ BO_ "PduName" STRING;
+BA_DEF_ BO_ "SystemMessageLongSymbol" STRING;
+BA_DEF_ BO_ "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_ SG_ "CompuMethodName" STRING;
+BA_DEF_ SG_ "GenSigStartValue" FLOAT 0 100000000000;
+BA_DEF_ SG_ "ISignalName" STRING;
+BA_DEF_ SG_ "LongName" STRING;
+BA_DEF_ SG_ "SysSignalName" STRING;
+BA_DEF_ BU_ "NWM-Knoten" ENUM  "nein","ja";
+BA_DEF_ BU_ "NWM-Stationsadresse" HEX 0 63;
+BA_DEF_  "BusType" STRING;
+BA_ "NWM-Knoten" BU_ WCM 0;
+BA_ "NWM-Stationsadresse" BU_ WCM 0;
+
+BA_ "BusType"   "CAN FD";
+
+BA_ "FrameTriggeringName" BO_ 512 "Body_Information_1";
+BA_ "GenMsgCycleTime" BO_ 512 100;
+BA_ "GenMsgDelayTime" BO_ 512 0;
+BA_ "GenMsgSendType" BO_ 512 0;
+BA_ "GenMsgStartDelayTime" BO_ 512 40;
+BA_ "GenMsgStartValue" BO_ 512 "0000000000000000";
+BA_ "PduName" BO_ 512 "Body_Information_1";
+BA_ "VFrameFormat" BO_ 512 14;
+BA_ "FrameTriggeringName" BO_ 842 "Body_Information_14";
+BA_ "GenMsgCycleTime" BO_ 842 1000;
+BA_ "GenMsgDelayTime" BO_ 842 10;
+BA_ "GenMsgSendType" BO_ 842 4;
+BA_ "GenMsgStartDelayTime" BO_ 842 0;
+BA_ "GenMsgStartValue" BO_ 842 "0000000000000000";
+BA_ "PduName" BO_ 842 "Body_Information_14";
+BA_ "VFrameFormat" BO_ 842 14;
+BA_ "FrameTriggeringName" BO_ 1947 "CYS_Security_Element_Alarm_WCM";
+BA_ "GenMsgDelayTime" BO_ 1947 300000;
+BA_ "GenMsgSendType" BO_ 1947 1;
+BA_ "GenMsgStartValue" BO_ 1947 "0000000000000000";
+BA_ "PduName" BO_ 1947 "CYS_Security_Element_Alarm_WCM";
+BA_ "VFrameFormat" BO_ 1947 14;
+BA_ "FrameTriggeringName" BO_ 1439 "DTC_Triggered_59F_WCM";
+BA_ "GenMsgCycleTime" BO_ 1439 1000;
+BA_ "GenMsgDelayTime" BO_ 1439 0;
+BA_ "GenMsgSendType" BO_ 1439 0;
+BA_ "GenMsgStartDelayTime" BO_ 1439 0;
+BA_ "GenMsgStartValue" BO_ 1439 "00000000000000";
+BA_ "PduName" BO_ 1439 "DTC_Triggered_59F_WCM";
+BA_ "VFrameFormat" BO_ 1439 14;
+BA_ "FrameTriggeringName" BO_ 2497379518 "FlowControl_USDT_Resp_BootMode_From_WCM";
+BA_ "GenMsgSendType" BO_ 2497379518 1;
+BA_ "GenMsgStartValue" BO_ 2497379518 "0000000000000000";
+BA_ "PduName" BO_ 2497379518 "FlowControl_USDT_Resp_BootMode_From_WCM_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497379518 "FlowControl_USDT_Resp_BootMode_From_WCM";
+BA_ "VFrameFormat" BO_ 2497379518 15;
+BA_ "FrameTriggeringName" BO_ 2497379518 "FlowControl_USDT_Resp_BootMode_From_WCM_FD";
+BA_ "GenMsgSendType" BO_ 2497379518 1;
+BA_ "GenMsgStartValue" BO_ 2497379518 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497379518 "FlowControl_USDT_Resp_BootMode_From_WCM_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497379518 "FlowControl_USDT_Resp_BootMode_From_WCM_FD";
+BA_ "VFrameFormat" BO_ 2497379518 15;
+BA_ "FrameTriggeringName" BO_ 2430336755 "Func_USDT_Req_to_All_F_ONSTAR";
+BA_ "GenMsgSendType" BO_ 2430336755 1;
+BA_ "GenMsgStartValue" BO_ 2430336755 "0000000000000000";
+BA_ "PduName" BO_ 2430336755 "Func_USDT_Req_to_All_F_ONSTAR_N";
+BA_ "VFrameFormat" BO_ 2430336755 15;
+BA_ "FrameTriggeringName" BO_ 2430336753 "Func_USDT_Req_to_All_F_TestTool";
+BA_ "GenMsgSendType" BO_ 2430336753 1;
+BA_ "GenMsgStartValue" BO_ 2430336753 "0000000000000000";
+BA_ "PduName" BO_ 2430336753 "Func_USDT_Req_to_All_F_TestTool_N";
+BA_ "VFrameFormat" BO_ 2430336753 15;
+BA_ "FrameTriggeringName" BO_ 2430336754 "Func_USDT_Req_to_All_F_TestTool2";
+BA_ "GenMsgSendType" BO_ 2430336754 1;
+BA_ "GenMsgStartValue" BO_ 2430336754 "0000000000000000";
+BA_ "PduName" BO_ 2430336754 "Func_USDT_Req_to_All_F_TestTool2_N";
+BA_ "VFrameFormat" BO_ 2430336754 15;
+BA_ "FrameTriggeringName" BO_ 2430336756 "Func_USDT_Req_to_All_F_TestTool4";
+BA_ "GenMsgSendType" BO_ 2430336756 1;
+BA_ "GenMsgStartValue" BO_ 2430336756 "0000000000000000";
+BA_ "PduName" BO_ 2430336756 "Func_USDT_Req_to_All_F_TestTool4_N";
+BA_ "VFrameFormat" BO_ 2430336756 15;
+BA_ "FrameTriggeringName" BO_ 2430336757 "Func_USDT_Req_to_All_F_TestTool5";
+BA_ "GenMsgSendType" BO_ 2430336757 1;
+BA_ "GenMsgStartValue" BO_ 2430336757 "0000000000000000";
+BA_ "PduName" BO_ 2430336757 "Func_USDT_Req_to_All_F_TestTool5_N";
+BA_ "VFrameFormat" BO_ 2430336757 15;
+BA_ "FrameTriggeringName" BO_ 2430336758 "Func_USDT_Req_to_All_F_TestTool6";
+BA_ "GenMsgSendType" BO_ 2430336758 1;
+BA_ "GenMsgStartValue" BO_ 2430336758 "0000000000000000";
+BA_ "PduName" BO_ 2430336758 "Func_USDT_Req_to_All_F_TestTool6_N";
+BA_ "VFrameFormat" BO_ 2430336758 15;
+BA_ "FrameTriggeringName" BO_ 956 "Info_Request_11";
+BA_ "GenMsgCycleTime" BO_ 956 1000;
+BA_ "GenMsgDelayTime" BO_ 956 50;
+BA_ "GenMsgSendType" BO_ 956 4;
+BA_ "GenMsgStartDelayTime" BO_ 956 0;
+BA_ "GenMsgStartValue" BO_ 956 "0000000000000000";
+BA_ "PduName" BO_ 956 "Info_Request_11";
+BA_ "VFrameFormat" BO_ 956 14;
+BA_ "FrameTriggeringName" BO_ 752 "Message_2508";
+BA_ "GenMsgCycleTime" BO_ 752 1000;
+BA_ "GenMsgDelayTime" BO_ 752 10;
+BA_ "GenMsgSendType" BO_ 752 4;
+BA_ "GenMsgStartDelayTime" BO_ 752 0;
+BA_ "GenMsgStartValue" BO_ 752 "0000000000000000";
+BA_ "PduName" BO_ 752 "Message_2508";
+BA_ "VFrameFormat" BO_ 752 14;
+BA_ "FrameTriggeringName" BO_ 1592 "Network_Management_Firewall";
+BA_ "GenMsgSendType" BO_ 1592 1;
+BA_ "GenMsgStartValue" BO_ 1592 "0000000000000000";
+BA_ "PduName" BO_ 1592 "Network_Management_Firewall";
+BA_ "VFrameFormat" BO_ 1592 0;
+BA_ "FrameTriggeringName" BO_ 1598 "Network_Management_ONSTAR";
+BA_ "GenMsgSendType" BO_ 1598 1;
+BA_ "GenMsgStartValue" BO_ 1598 "0000000000000000";
+BA_ "PduName" BO_ 1598 "Network_Management_ONSTAR";
+BA_ "VFrameFormat" BO_ 1598 0;
+BA_ "FrameTriggeringName" BO_ 1608 "Network_Management_VCU";
+BA_ "GenMsgSendType" BO_ 1608 1;
+BA_ "GenMsgStartValue" BO_ 1608 "0000000000000000";
+BA_ "PduName" BO_ 1608 "Network_Management_VCU";
+BA_ "VFrameFormat" BO_ 1608 0;
+BA_ "FrameTriggeringName" BO_ 1615 "Network_Management_WCM";
+BA_ "GenMsgSendType" BO_ 1615 1;
+BA_ "GenMsgStartValue" BO_ 1615 "0000000000000000";
+BA_ "PduName" BO_ 1615 "Network_Management_WCM";
+BA_ "VFrameFormat" BO_ 1615 0;
+BA_ "FrameTriggeringName" BO_ 273 "PPEI_Platform_General_Status_111_M";
+BA_ "GenMsgCycleTime" BO_ 273 30;
+BA_ "GenMsgDelayTime" BO_ 273 0;
+BA_ "GenMsgSendType" BO_ 273 0;
+BA_ "GenMsgStartDelayTime" BO_ 273 10;
+BA_ "GenMsgStartValue" BO_ 273 "0000000000000000";
+BA_ "PduName" BO_ 273 "PPEI_Platform_General_Status_111_M";
+BA_ "SystemMessageLongSymbol" BO_ 273 "PPEI_Platform_General_Status_111_M";
+BA_ "VFrameFormat" BO_ 273 14;
+BA_ "FrameTriggeringName" BO_ 198 "PPEI_Propulsion_Gen_Stat_1_0C6_M";
+BA_ "GenMsgCycleTime" BO_ 198 25;
+BA_ "GenMsgDelayTime" BO_ 198 0;
+BA_ "GenMsgSendType" BO_ 198 0;
+BA_ "GenMsgStartDelayTime" BO_ 198 0;
+BA_ "GenMsgStartValue" BO_ 198 "000000000000";
+BA_ "PduName" BO_ 198 "PPEI_Propulsion_Gen_Stat_1_0C6_M";
+BA_ "VFrameFormat" BO_ 198 14;
+BA_ "FrameTriggeringName" BO_ 521 "PPEI_Vehicle_Speed_and_Distance_209_M1";
+BA_ "GenMsgCycleTime" BO_ 521 100;
+BA_ "GenMsgDelayTime" BO_ 521 0;
+BA_ "GenMsgSendType" BO_ 521 0;
+BA_ "GenMsgStartDelayTime" BO_ 521 0;
+BA_ "GenMsgStartValue" BO_ 521 "00000000000000";
+BA_ "PduName" BO_ 521 "PPEI_Vehicle_Speed_and_Distance_209_M1";
+BA_ "SystemMessageLongSymbol" BO_ 521 "PPEI_Vehicle_Speed_and_Distance_209_M1";
+BA_ "VFrameFormat" BO_ 521 14;
+BA_ "FrameTriggeringName" BO_ 1666 "Phy_USDT_Req_BootMode_To_WCM";
+BA_ "GenMsgSendType" BO_ 1666 1;
+BA_ "GenMsgStartValue" BO_ 1666 "0000000000000000";
+BA_ "PduName" BO_ 1666 "Phy_USDT_Req_BootMode_To_WCM_N";
+BA_ "VFrameFormat" BO_ 1666 14;
+BA_ "FrameTriggeringName" BO_ 1666 "Phy_USDT_Req_BootMode_To_WCM_FD";
+BA_ "GenMsgSendType" BO_ 1666 1;
+BA_ "GenMsgStartValue" BO_ 1666 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 1666 "Phy_USDT_Req_BootMode_To_WCM_FD_N";
+BA_ "VFrameFormat" BO_ 1666 14;
+BA_ "FrameTriggeringName" BO_ 2497363699 "Phy_USDT_Req_to_WCM_F_ONSTAR";
+BA_ "GenMsgSendType" BO_ 2497363699 1;
+BA_ "GenMsgStartValue" BO_ 2497363699 "0000000000000000";
+BA_ "PduName" BO_ 2497363699 "Phy_USDT_Req_to_WCM_F_ONSTAR_N";
+BA_ "VFrameFormat" BO_ 2497363699 15;
+BA_ "FrameTriggeringName" BO_ 2497363697 "Phy_USDT_Req_to_WCM_F_TestTool";
+BA_ "GenMsgSendType" BO_ 2497363697 1;
+BA_ "GenMsgStartValue" BO_ 2497363697 "0000000000000000";
+BA_ "PduName" BO_ 2497363697 "Phy_USDT_Req_to_WCM_F_TestTool_N";
+BA_ "VFrameFormat" BO_ 2497363697 15;
+BA_ "FrameTriggeringName" BO_ 2497363698 "Phy_USDT_Req_to_WCM_F_TestTool2";
+BA_ "GenMsgSendType" BO_ 2497363698 1;
+BA_ "GenMsgStartValue" BO_ 2497363698 "0000000000000000";
+BA_ "PduName" BO_ 2497363698 "Phy_USDT_Req_to_WCM_F_TestTool2_N";
+BA_ "VFrameFormat" BO_ 2497363698 15;
+BA_ "FrameTriggeringName" BO_ 2497363698 "Phy_USDT_Req_to_WCM_F_TestTool2_FD";
+BA_ "GenMsgSendType" BO_ 2497363698 1;
+BA_ "GenMsgStartValue" BO_ 2497363698 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497363698 "Phy_USDT_Req_to_WCM_F_TestTool2_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497363698 "Phy_USDT_Req_to_WCM_F_TestTool2_FD";
+BA_ "VFrameFormat" BO_ 2497363698 15;
+BA_ "FrameTriggeringName" BO_ 2497363700 "Phy_USDT_Req_to_WCM_F_TestTool4";
+BA_ "GenMsgSendType" BO_ 2497363700 1;
+BA_ "GenMsgStartValue" BO_ 2497363700 "0000000000000000";
+BA_ "PduName" BO_ 2497363700 "Phy_USDT_Req_to_WCM_F_TestTool4_N";
+BA_ "VFrameFormat" BO_ 2497363700 15;
+BA_ "FrameTriggeringName" BO_ 2497363700 "Phy_USDT_Req_to_WCM_F_TestTool4_FD";
+BA_ "GenMsgSendType" BO_ 2497363700 1;
+BA_ "GenMsgStartValue" BO_ 2497363700 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497363700 "Phy_USDT_Req_to_WCM_F_TestTool4_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497363700 "Phy_USDT_Req_to_WCM_F_TestTool4_FD";
+BA_ "VFrameFormat" BO_ 2497363700 15;
+BA_ "FrameTriggeringName" BO_ 2497363701 "Phy_USDT_Req_to_WCM_F_TestTool5";
+BA_ "GenMsgSendType" BO_ 2497363701 1;
+BA_ "GenMsgStartValue" BO_ 2497363701 "0000000000000000";
+BA_ "PduName" BO_ 2497363701 "Phy_USDT_Req_to_WCM_F_TestTool5_N";
+BA_ "VFrameFormat" BO_ 2497363701 15;
+BA_ "FrameTriggeringName" BO_ 2497363701 "Phy_USDT_Req_to_WCM_F_TestTool5_FD";
+BA_ "GenMsgSendType" BO_ 2497363701 1;
+BA_ "GenMsgStartValue" BO_ 2497363701 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497363701 "Phy_USDT_Req_to_WCM_F_TestTool5_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497363701 "Phy_USDT_Req_to_WCM_F_TestTool5_FD";
+BA_ "VFrameFormat" BO_ 2497363701 15;
+BA_ "FrameTriggeringName" BO_ 2497363702 "Phy_USDT_Req_to_WCM_F_TestTool6";
+BA_ "GenMsgSendType" BO_ 2497363702 1;
+BA_ "GenMsgStartValue" BO_ 2497363702 "0000000000000000";
+BA_ "PduName" BO_ 2497363702 "Phy_USDT_Req_to_WCM_F_TestTool6_N";
+BA_ "VFrameFormat" BO_ 2497363702 15;
+BA_ "FrameTriggeringName" BO_ 2497363697 "Phy_USDT_Req_to_WCM_F_TestTool_FD";
+BA_ "GenMsgSendType" BO_ 2497363697 1;
+BA_ "GenMsgStartValue" BO_ 2497363697 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497363697 "Phy_USDT_Req_to_WCM_F_TestTool_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497363697 "Phy_USDT_Req_to_WCM_F_TestTool_FD";
+BA_ "VFrameFormat" BO_ 2497363697 15;
+BA_ "FrameTriggeringName" BO_ 2497377214 "Phy_USDT_Resp_F_WCM_To_ONSTAR";
+BA_ "GenMsgSendType" BO_ 2497377214 1;
+BA_ "GenMsgStartValue" BO_ 2497377214 "0000000000000000";
+BA_ "PduName" BO_ 2497377214 "Phy_USDT_Resp_F_WCM_To_ONSTAR_N";
+BA_ "VFrameFormat" BO_ 2497377214 15;
+BA_ "FrameTriggeringName" BO_ 2497376702 "Phy_USDT_Resp_F_WCM_To_TestTool";
+BA_ "GenMsgSendType" BO_ 2497376702 1;
+BA_ "GenMsgStartValue" BO_ 2497376702 "0000000000000000";
+BA_ "PduName" BO_ 2497376702 "Phy_USDT_Resp_F_WCM_To_TestTool_N";
+BA_ "VFrameFormat" BO_ 2497376702 15;
+BA_ "FrameTriggeringName" BO_ 2497376958 "Phy_USDT_Resp_F_WCM_To_TestTool2";
+BA_ "GenMsgSendType" BO_ 2497376958 1;
+BA_ "GenMsgStartValue" BO_ 2497376958 "0000000000000000";
+BA_ "PduName" BO_ 2497376958 "Phy_USDT_Resp_F_WCM_To_TestTool2_N";
+BA_ "VFrameFormat" BO_ 2497376958 15;
+BA_ "FrameTriggeringName" BO_ 2497376958 "Phy_USDT_Resp_F_WCM_To_TestTool2_FD";
+BA_ "GenMsgSendType" BO_ 2497376958 1;
+BA_ "GenMsgStartValue" BO_ 2497376958 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497376958 "Phy_USDT_Resp_F_WCM_To_TestTool2_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497376958 "Phy_USDT_Resp_F_WCM_To_TestTool2_FD";
+BA_ "VFrameFormat" BO_ 2497376958 15;
+BA_ "FrameTriggeringName" BO_ 2497377470 "Phy_USDT_Resp_F_WCM_To_TestTool4";
+BA_ "GenMsgSendType" BO_ 2497377470 1;
+BA_ "GenMsgStartValue" BO_ 2497377470 "0000000000000000";
+BA_ "PduName" BO_ 2497377470 "Phy_USDT_Resp_F_WCM_To_TestTool4_N";
+BA_ "VFrameFormat" BO_ 2497377470 15;
+BA_ "FrameTriggeringName" BO_ 2497377470 "Phy_USDT_Resp_F_WCM_To_TestTool4_FD";
+BA_ "GenMsgSendType" BO_ 2497377470 1;
+BA_ "GenMsgStartValue" BO_ 2497377470 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497377470 "Phy_USDT_Resp_F_WCM_To_TestTool4_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497377470 "Phy_USDT_Resp_F_WCM_To_TestTool4_FD";
+BA_ "VFrameFormat" BO_ 2497377470 15;
+BA_ "FrameTriggeringName" BO_ 2497377726 "Phy_USDT_Resp_F_WCM_To_TestTool5";
+BA_ "GenMsgSendType" BO_ 2497377726 1;
+BA_ "GenMsgStartValue" BO_ 2497377726 "0000000000000000";
+BA_ "PduName" BO_ 2497377726 "Phy_USDT_Resp_F_WCM_To_TestTool5_N";
+BA_ "VFrameFormat" BO_ 2497377726 15;
+BA_ "FrameTriggeringName" BO_ 2497377726 "Phy_USDT_Resp_F_WCM_To_TestTool5_FD";
+BA_ "GenMsgSendType" BO_ 2497377726 1;
+BA_ "GenMsgStartValue" BO_ 2497377726 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497377726 "Phy_USDT_Resp_F_WCM_To_TestTool5_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497377726 "Phy_USDT_Resp_F_WCM_To_TestTool5_FD";
+BA_ "VFrameFormat" BO_ 2497377726 15;
+BA_ "FrameTriggeringName" BO_ 2497377982 "Phy_USDT_Resp_F_WCM_To_TestTool6";
+BA_ "GenMsgSendType" BO_ 2497377982 1;
+BA_ "GenMsgStartValue" BO_ 2497377982 "0000000000000000";
+BA_ "PduName" BO_ 2497377982 "Phy_USDT_Resp_F_WCM_To_TestTool6_N";
+BA_ "VFrameFormat" BO_ 2497377982 15;
+BA_ "FrameTriggeringName" BO_ 2497376702 "Phy_USDT_Resp_F_WCM_To_TestTool_FD";
+BA_ "GenMsgSendType" BO_ 2497376702 1;
+BA_ "GenMsgStartValue" BO_ 2497376702 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497376702 "Phy_USDT_Resp_F_WCM_To_TestTool_FD_N";
+BA_ "SystemMessageLongSymbol" BO_ 2497376702 "Phy_USDT_Resp_F_WCM_To_TestTool_FD";
+BA_ "VFrameFormat" BO_ 2497376702 15;
+BA_ "FrameTriggeringName" BO_ 2497508286 "Phy_UUDT_Resp_F_WCM_To_ONSTAR";
+BA_ "GenMsgSendType" BO_ 2497508286 1;
+BA_ "GenMsgStartValue" BO_ 2497508286 "0000000000000000";
+BA_ "PduName" BO_ 2497508286 "Phy_UUDT_Resp_F_WCM_To_ONSTAR_DCM";
+BA_ "VFrameFormat" BO_ 2497508286 15;
+BA_ "FrameTriggeringName" BO_ 2497507774 "Phy_UUDT_Resp_F_WCM_To_TestTool";
+BA_ "GenMsgSendType" BO_ 2497507774 1;
+BA_ "GenMsgStartValue" BO_ 2497507774 "0000000000000000";
+BA_ "PduName" BO_ 2497507774 "Phy_UUDT_Resp_F_WCM_To_TestTool_DCM";
+BA_ "VFrameFormat" BO_ 2497507774 15;
+BA_ "FrameTriggeringName" BO_ 2497508030 "Phy_UUDT_Resp_F_WCM_To_TestTool2";
+BA_ "GenMsgSendType" BO_ 2497508030 1;
+BA_ "GenMsgStartValue" BO_ 2497508030 "0000000000000000";
+BA_ "PduName" BO_ 2497508030 "Phy_UUDT_Resp_F_WCM_To_TestTool2_DCM";
+BA_ "VFrameFormat" BO_ 2497508030 15;
+BA_ "FrameTriggeringName" BO_ 2497508030 "Phy_UUDT_Resp_F_WCM_To_TestTool2_FD";
+BA_ "GenMsgSendType" BO_ 2497508030 1;
+BA_ "GenMsgStartValue" BO_ 2497508030 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497508030 "Phy_UUDT_Resp_F_WCM_To_TestTool2_FD_DCM";
+BA_ "SystemMessageLongSymbol" BO_ 2497508030 "Phy_UUDT_Resp_F_WCM_To_TestTool2_FD";
+BA_ "VFrameFormat" BO_ 2497508030 15;
+BA_ "FrameTriggeringName" BO_ 2497508542 "Phy_UUDT_Resp_F_WCM_To_TestTool4";
+BA_ "GenMsgSendType" BO_ 2497508542 1;
+BA_ "GenMsgStartValue" BO_ 2497508542 "0000000000000000";
+BA_ "PduName" BO_ 2497508542 "Phy_UUDT_Resp_F_WCM_To_TestTool4_DCM";
+BA_ "VFrameFormat" BO_ 2497508542 15;
+BA_ "FrameTriggeringName" BO_ 2497508542 "Phy_UUDT_Resp_F_WCM_To_TestTool4_FD";
+BA_ "GenMsgSendType" BO_ 2497508542 1;
+BA_ "GenMsgStartValue" BO_ 2497508542 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497508542 "Phy_UUDT_Resp_F_WCM_To_TestTool4_FD_DCM";
+BA_ "SystemMessageLongSymbol" BO_ 2497508542 "Phy_UUDT_Resp_F_WCM_To_TestTool4_FD";
+BA_ "VFrameFormat" BO_ 2497508542 15;
+BA_ "FrameTriggeringName" BO_ 2497508798 "Phy_UUDT_Resp_F_WCM_To_TestTool5";
+BA_ "GenMsgSendType" BO_ 2497508798 1;
+BA_ "GenMsgStartValue" BO_ 2497508798 "0000000000000000";
+BA_ "PduName" BO_ 2497508798 "Phy_UUDT_Resp_F_WCM_To_TestTool5_DCM";
+BA_ "VFrameFormat" BO_ 2497508798 15;
+BA_ "FrameTriggeringName" BO_ 2497508798 "Phy_UUDT_Resp_F_WCM_To_TestTool5_FD";
+BA_ "GenMsgSendType" BO_ 2497508798 1;
+BA_ "GenMsgStartValue" BO_ 2497508798 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497508798 "Phy_UUDT_Resp_F_WCM_To_TestTool5_FD_DCM";
+BA_ "SystemMessageLongSymbol" BO_ 2497508798 "Phy_UUDT_Resp_F_WCM_To_TestTool5_FD";
+BA_ "VFrameFormat" BO_ 2497508798 15;
+BA_ "FrameTriggeringName" BO_ 2497509054 "Phy_UUDT_Resp_F_WCM_To_TestTool6";
+BA_ "GenMsgSendType" BO_ 2497509054 1;
+BA_ "GenMsgStartValue" BO_ 2497509054 "0000000000000000";
+BA_ "PduName" BO_ 2497509054 "Phy_UUDT_Resp_F_WCM_To_TestTool6_DCM";
+BA_ "VFrameFormat" BO_ 2497509054 15;
+BA_ "FrameTriggeringName" BO_ 2497507774 "Phy_UUDT_Resp_F_WCM_To_TestTool_FD";
+BA_ "GenMsgSendType" BO_ 2497507774 1;
+BA_ "GenMsgStartValue" BO_ 2497507774 "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+BA_ "PduName" BO_ 2497507774 "Phy_UUDT_Resp_F_WCM_To_TestTool_FD_DCM";
+BA_ "SystemMessageLongSymbol" BO_ 2497507774 "Phy_UUDT_Resp_F_WCM_To_TestTool_FD";
+BA_ "VFrameFormat" BO_ 2497507774 15;
+BA_ "FrameTriggeringName" BO_ 470 "RemProgActAuth_MSG_1D6_M";
+BA_ "GenMsgCycleTime" BO_ 470 250;
+BA_ "GenMsgDelayTime" BO_ 470 25;
+BA_ "GenMsgSendType" BO_ 470 4;
+BA_ "GenMsgStartDelayTime" BO_ 470 0;
+BA_ "GenMsgStartValue" BO_ 470 "000000000000";
+BA_ "PduName" BO_ 470 "RemProgActAuth_MSG_1D6_M";
+BA_ "VFrameFormat" BO_ 470 14;
+BA_ "FrameTriggeringName" BO_ 1361 "TCP_CAN5_MSG01";
+BA_ "GenMsgCycleTime" BO_ 1361 1000;
+BA_ "GenMsgDelayTime" BO_ 1361 0;
+BA_ "GenMsgSendType" BO_ 1361 0;
+BA_ "GenMsgStartDelayTime" BO_ 1361 0;
+BA_ "GenMsgStartValue" BO_ 1361 "fc0000000000";
+BA_ "PduName" BO_ 1361 "TCP_CAN5_MSG01";
+BA_ "VFrameFormat" BO_ 1361 14;
+BA_ "FrameTriggeringName" BO_ 1351 "Timestamping_Synchronization";
+BA_ "GenMsgCycleTime" BO_ 1351 1000;
+BA_ "GenMsgDelayTime" BO_ 1351 0;
+BA_ "GenMsgSendType" BO_ 1351 0;
+BA_ "GenMsgStartDelayTime" BO_ 1351 0;
+BA_ "GenMsgStartValue" BO_ 1351 "0000000000";
+BA_ "PduName" BO_ 1351 "Timestamping_Synchronization";
+BA_ "VFrameFormat" BO_ 1351 14;
+
+BA_ "CompuMethodName" SG_ 512 IRRDoorAjarSwAct "RRDoorAjarSwAct";
+BA_ "ISignalName" SG_ 512 IRRDoorAjarSwAct "IRRDoorAjarSwAct";
+BA_ "LongName" SG_ 512 IRRDoorAjarSwAct "Rear Right Door Ajar Switch Active";
+BA_ "SysSignalName" SG_ 512 IRRDoorAjarSwAct "RRDoorAjarSwAct";
+BA_ "CompuMethodName" SG_ 512 IRLDoorAjarSwAct "RLDoorAjarSwAct";
+BA_ "ISignalName" SG_ 512 IRLDoorAjarSwAct "IRLDoorAjarSwAct";
+BA_ "LongName" SG_ 512 IRLDoorAjarSwAct "Rear Left Door Ajar Switch Active";
+BA_ "SysSignalName" SG_ 512 IRLDoorAjarSwAct "RLDoorAjarSwAct";
+BA_ "CompuMethodName" SG_ 512 IPDAjrSwAtv "PDAjrSwAtv";
+BA_ "ISignalName" SG_ 512 IPDAjrSwAtv "IPDAjrSwAtv";
+BA_ "LongName" SG_ 512 IPDAjrSwAtv "Passenger Door Ajar Switch Active";
+BA_ "SysSignalName" SG_ 512 IPDAjrSwAtv "PDAjrSwAtv";
+BA_ "CompuMethodName" SG_ 512 IDrId "DrId";
+BA_ "ISignalName" SG_ 512 IDrId "IDrId";
+BA_ "LongName" SG_ 512 IDrId "Driver Identifier";
+BA_ "SysSignalName" SG_ 512 IDrId "DrId";
+BA_ "CompuMethodName" SG_ 512 IDDAjrSwAtvM "DDAjrSwAtvM";
+BA_ "ISignalName" SG_ 512 IDDAjrSwAtvM "IDDAjrSwAtvM";
+BA_ "LongName" SG_ 512 IDDAjrSwAtvM "Driver Door Ajar Switch Active Mask";
+BA_ "SysSignalName" SG_ 512 IDDAjrSwAtvM "DDAjrSwAtvM";
+BA_ "CompuMethodName" SG_ 512 IDDAjrSwAtv "DDAjrSwAtv";
+BA_ "ISignalName" SG_ 512 IDDAjrSwAtv "IDDAjrSwAtv";
+BA_ "LongName" SG_ 512 IDDAjrSwAtv "Driver Door Ajar Switch Active";
+BA_ "SysSignalName" SG_ 512 IDDAjrSwAtv "DDAjrSwAtv";
+BA_ "CompuMethodName" SG_ 512 IVehMovState_1 "VehMovState_1";
+BA_ "ISignalName" SG_ 512 IVehMovState_1 "IVehMovState_1";
+BA_ "LongName" SG_ 512 IVehMovState_1 "Vehicle Movement State";
+BA_ "SysSignalName" SG_ 512 IVehMovState_1 "VehMovState_1";
+BA_ "CompuMethodName" SG_ 512 IPDOpSwAtv "PDOpSwAtv";
+BA_ "ISignalName" SG_ 512 IPDOpSwAtv "IPDOpSwAtv";
+BA_ "LongName" SG_ 512 IPDOpSwAtv "Passenger Door Open Switch Active";
+BA_ "SysSignalName" SG_ 512 IPDOpSwAtv "PDOpSwAtv";
+BA_ "CompuMethodName" SG_ 512 IRrClosAjarSwAct "RrClosAjarSwAct";
+BA_ "ISignalName" SG_ 512 IRrClosAjarSwAct "IRrClosAjarSwAct";
+BA_ "LongName" SG_ 512 IRrClosAjarSwAct "Rear Closure Ajar Switch Active";
+BA_ "SysSignalName" SG_ 512 IRrClosAjarSwAct "RrClosAjarSwAct";
+BA_ "CompuMethodName" SG_ 512 IVhSecNImmoIndRq "VhSecNImmoIndRq";
+BA_ "ISignalName" SG_ 512 IVhSecNImmoIndRq "IVhSecNImmoIndRq";
+BA_ "LongName" SG_ 512 IVhSecNImmoIndRq "Vehicle Security Non Immobilizer Indication Request";
+BA_ "SysSignalName" SG_ 512 IVhSecNImmoIndRq "VhSecNImmoIndRq";
+BA_ "CompuMethodName" SG_ 512 IWSWprSwSt "WSWprSwSt";
+BA_ "ISignalName" SG_ 512 IWSWprSwSt "IWSWprSwSt";
+BA_ "LongName" SG_ 512 IWSWprSwSt "Windshield Wiper Switch Status";
+BA_ "SysSignalName" SG_ 512 IWSWprSwSt "WSWprSwSt";
+BA_ "CompuMethodName" SG_ 512 IWSWprSt "WSWprSt";
+BA_ "ISignalName" SG_ 512 IWSWprSt "IWSWprSt";
+BA_ "LongName" SG_ 512 IWSWprSt "Windshield Wiper Status";
+BA_ "SysSignalName" SG_ 512 IWSWprSt "WSWprSt";
+BA_ "CompuMethodName" SG_ 512 IWSWprAct_1 "WSWprAct_1";
+BA_ "ISignalName" SG_ 512 IWSWprAct_1 "IWSWprAct_1";
+BA_ "LongName" SG_ 512 IWSWprAct_1 "Windshield Wiper Active";
+BA_ "SysSignalName" SG_ 512 IWSWprAct_1 "WSWprAct_1";
+BA_ "CompuMethodName" SG_ 512 IRrClsrSnwLdIO "RrClsrSnwLdIO";
+BA_ "ISignalName" SG_ 512 IRrClsrSnwLdIO "IRrClsrSnwLdIO";
+BA_ "LongName" SG_ 512 IRrClsrSnwLdIO "Rear Closure Snow Load Indication On";
+BA_ "SysSignalName" SG_ 512 IRrClsrSnwLdIO "RrClsrSnwLdIO";
+BA_ "CompuMethodName" SG_ 512 IWSWshSwAtv "WSWshSwAtv";
+BA_ "ISignalName" SG_ 512 IWSWshSwAtv "IWSWshSwAtv";
+BA_ "LongName" SG_ 512 IWSWshSwAtv "Windshield Washer Switch Active";
+BA_ "SysSignalName" SG_ 512 IWSWshSwAtv "WSWshSwAtv";
+BA_ "CompuMethodName" SG_ 512 IIPSnsrTpCvrTemp "IPSnsrTpCvrTemp";
+BA_ "ISignalName" SG_ 512 IIPSnsrTpCvrTemp "IIPSnsrTpCvrTemp";
+BA_ "LongName" SG_ 512 IIPSnsrTpCvrTemp "Instrument Panel Sensor Top Cover Temperature";
+BA_ "SysSignalName" SG_ 512 IIPSnsrTpCvrTemp "IPSnsrTpCvrTemp";
+BA_ "CompuMethodName" SG_ 512 IWSWprDiagFlt "WSWprDiagFlt";
+BA_ "ISignalName" SG_ 512 IWSWprDiagFlt "IWSWprDiagFlt";
+BA_ "LongName" SG_ 512 IWSWprDiagFlt "Windshield Wiper Diagnosie Fault";
+BA_ "SysSignalName" SG_ 512 IWSWprDiagFlt "WSWprDiagFlt";
+BA_ "CompuMethodName" SG_ 512 IHrnActTrg "HrnActTrg";
+BA_ "ISignalName" SG_ 512 IHrnActTrg "IHrnActTrg";
+BA_ "LongName" SG_ 512 IHrnActTrg "Horn Activated Trigger";
+BA_ "SysSignalName" SG_ 512 IHrnActTrg "HrnActTrg";
+BA_ "CompuMethodName" SG_ 512 IHrnAct "HrnAct";
+BA_ "ISignalName" SG_ 512 IHrnAct "IHrnAct";
+BA_ "LongName" SG_ 512 IHrnAct "Horn Active";
+BA_ "SysSignalName" SG_ 512 IHrnAct "HrnAct";
+BA_ "CompuMethodName" SG_ 512 IRrWprAct "RrWprAct";
+BA_ "ISignalName" SG_ 512 IRrWprAct "IRrWprAct";
+BA_ "LongName" SG_ 512 IRrWprAct "Rear Wiper Active";
+BA_ "SysSignalName" SG_ 512 IRrWprAct "RrWprAct";
+BA_ "CompuMethodName" SG_ 512 IIPSnsrRwSolrInt "IPSnsrRwSolrInt";
+BA_ "ISignalName" SG_ 512 IIPSnsrRwSolrInt "IIPSnsrRwSolrInt";
+BA_ "LongName" SG_ 512 IIPSnsrRwSolrInt "Instrument Panel Sensor Raw Solar Intensity";
+BA_ "SysSignalName" SG_ 512 IIPSnsrRwSolrInt "IPSnsrRwSolrInt";
+BA_ "CompuMethodName" SG_ 512 IIPSnsrSolrAzmthAngl "IPSnsrSolrAzmthAngl";
+BA_ "ISignalName" SG_ 512 IIPSnsrSolrAzmthAngl "IIPSnsrSolrAzmthAngl";
+BA_ "LongName" SG_ 512 IIPSnsrSolrAzmthAngl "Instrument Panel Sensor Solar Azimuth Angle";
+BA_ "SysSignalName" SG_ 512 IIPSnsrSolrAzmthAngl "IPSnsrSolrAzmthAngl";
+BA_ "CompuMethodName" SG_ 512 IIPSnsrSolrElvtnAngl "IPSnsrSolrElvtnAngl";
+BA_ "ISignalName" SG_ 512 IIPSnsrSolrElvtnAngl "IIPSnsrSolrElvtnAngl";
+BA_ "LongName" SG_ 512 IIPSnsrSolrElvtnAngl "Instrument Panel Sensor Solar Elevation Angle";
+BA_ "SysSignalName" SG_ 512 IIPSnsrSolrElvtnAngl "IPSnsrSolrElvtnAngl";
+BA_ "CompuMethodName" SG_ 512 IIPSnsrSolrAnglFltd "IPSnsrSolrAnglFltd";
+BA_ "ISignalName" SG_ 512 IIPSnsrSolrAnglFltd "IIPSnsrSolrAnglFltd";
+BA_ "LongName" SG_ 512 IIPSnsrSolrAnglFltd "Instrument Panel Sensor Solar Angle Faulted";
+BA_ "SysSignalName" SG_ 512 IIPSnsrSolrAnglFltd "IPSnsrSolrAnglFltd";
+BA_ "CompuMethodName" SG_ 512 IIPSnsrRwSolrIntFltd "IPSnsrRwSolrIntFltd";
+BA_ "ISignalName" SG_ 512 IIPSnsrRwSolrIntFltd "IIPSnsrRwSolrIntFltd";
+BA_ "LongName" SG_ 512 IIPSnsrRwSolrIntFltd "Instrument Panel Sensor Raw Solar Intensity Faulted";
+BA_ "SysSignalName" SG_ 512 IIPSnsrRwSolrIntFltd "IPSnsrRwSolrIntFltd";
+BA_ "CompuMethodName" SG_ 512 IIPSnsrTpCvrTempFltd "IPSnsrTpCvrTempFltd";
+BA_ "ISignalName" SG_ 512 IIPSnsrTpCvrTempFltd "IIPSnsrTpCvrTempFltd";
+BA_ "LongName" SG_ 512 IIPSnsrTpCvrTempFltd "Instrument Panel Sensor Top Cover Temperature faulted";
+BA_ "SysSignalName" SG_ 512 IIPSnsrTpCvrTempFltd "IPSnsrTpCvrTempFltd";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsAvlFlg4 "PDMOpModeCsAvlFlg4";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsAvlFlg4 "IPDMOpModeCsAvlFlg4";
+BA_ "LongName" SG_ 842 IPDMOpModeCsAvlFlg4 "PDM Operation Mode Customization Availability Flag 4";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsAvlFlg4 "PDMOpModeCsAvlFlg4";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsAvlFlg3 "PDMOpModeCsAvlFlg3";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsAvlFlg3 "IPDMOpModeCsAvlFlg3";
+BA_ "LongName" SG_ 842 IPDMOpModeCsAvlFlg3 "PDM Operation Mode Customization Availability Flag 3";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsAvlFlg3 "PDMOpModeCsAvlFlg3";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsAvlFlg2 "PDMOpModeCsAvlFlg2";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsAvlFlg2 "IPDMOpModeCsAvlFlg2";
+BA_ "LongName" SG_ 842 IPDMOpModeCsAvlFlg2 "PDM Operation Mode Customization Availability Flag 2";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsAvlFlg2 "PDMOpModeCsAvlFlg2";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsAvlFlg1 "PDMOpModeCsAvlFlg1";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsAvlFlg1 "IPDMOpModeCsAvlFlg1";
+BA_ "LongName" SG_ 842 IPDMOpModeCsAvlFlg1 "PDM Operation Mode Customization Availability Flag 1";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsAvlFlg1 "PDMOpModeCsAvlFlg1";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsStAvl "PDMOpModeCsStAvl";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsStAvl "IPDMOpModeCsStAvl";
+BA_ "LongName" SG_ 842 IPDMOpModeCsStAvl "PDM Operation Mode Customization Setting Available";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsStAvl "PDMOpModeCsStAvl";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsCrStVal "PDMOpModeCsCrStVal";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsCrStVal "IPDMOpModeCsCrStVal";
+BA_ "LongName" SG_ 842 IPDMOpModeCsCrStVal "PDM Operation Mode Customization Current Setting Value";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsCrStVal "PDMOpModeCsCrStVal";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsAvlFlg1 "PDMBrkClsCsAvlFlg1";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsAvlFlg1 "IPDMBrkClsCsAvlFlg1";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsAvlFlg1 "PDM Brake Close Customization Availability Flag 1";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsAvlFlg1 "PDMBrkClsCsAvlFlg1";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsStAvl "PDMBrkClsCsStAvl";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsStAvl "IPDMBrkClsCsStAvl";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsStAvl "PDM Brake Close Customization Setting Available";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsStAvl "PDMBrkClsCsStAvl";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsCrStVal "PDMBrkClsCsCrStVal";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsCrStVal "IPDMBrkClsCsCrStVal";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsCrStVal "PDM Brake Close Customization Current Setting Value";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsCrStVal "PDMBrkClsCsCrStVal";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsAvlFlg7 "PDMOpModeCsAvlFlg7";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsAvlFlg7 "IPDMOpModeCsAvlFlg7";
+BA_ "LongName" SG_ 842 IPDMOpModeCsAvlFlg7 "PDM Operation Mode Customization Availability Flag 7";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsAvlFlg7 "PDMOpModeCsAvlFlg7";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsAvlFlg6 "PDMOpModeCsAvlFlg6";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsAvlFlg6 "IPDMOpModeCsAvlFlg6";
+BA_ "LongName" SG_ 842 IPDMOpModeCsAvlFlg6 "PDM Operation Mode Customization Availability Flag 6";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsAvlFlg6 "PDMOpModeCsAvlFlg6";
+BA_ "CompuMethodName" SG_ 842 IPDMOpModeCsAvlFlg5 "PDMOpModeCsAvlFlg5";
+BA_ "ISignalName" SG_ 842 IPDMOpModeCsAvlFlg5 "IPDMOpModeCsAvlFlg5";
+BA_ "LongName" SG_ 842 IPDMOpModeCsAvlFlg5 "PDM Operation Mode Customization Availability Flag 5";
+BA_ "SysSignalName" SG_ 842 IPDMOpModeCsAvlFlg5 "PDMOpModeCsAvlFlg5";
+BA_ "CompuMethodName" SG_ 842 IDrHndlLRAuthReqd "DrHndlLRAuthReqd";
+BA_ "ISignalName" SG_ 842 IDrHndlLRAuthReqd "IDrHndlLRAuthReqd";
+BA_ "LongName" SG_ 842 IDrHndlLRAuthReqd "Door Handle Switch Status Signal Group : Door Handle Left Rear Authentication Requested";
+BA_ "SysSignalName" SG_ 842 IDrHndlLRAuthReqd "DrHndlLRAuthReqd";
+BA_ "CompuMethodName" SG_ 842 IDrHndlLFAuthReqd "DrHndlLFAuthReqd";
+BA_ "ISignalName" SG_ 842 IDrHndlLFAuthReqd "IDrHndlLFAuthReqd";
+BA_ "LongName" SG_ 842 IDrHndlLFAuthReqd "Door Handle Switch Status Signal Group : Door Handle Left Front Authentication Requested";
+BA_ "SysSignalName" SG_ 842 IDrHndlLFAuthReqd "DrHndlLFAuthReqd";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsAvlFlg7 "PDMBrkClsCsAvlFlg7";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsAvlFlg7 "IPDMBrkClsCsAvlFlg7";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsAvlFlg7 "PDM Brake Close Customization Availability Flag 7";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsAvlFlg7 "PDMBrkClsCsAvlFlg7";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsAvlFlg6 "PDMBrkClsCsAvlFlg6";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsAvlFlg6 "IPDMBrkClsCsAvlFlg6";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsAvlFlg6 "PDM Brake Close Customization Availability Flag 6";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsAvlFlg6 "PDMBrkClsCsAvlFlg6";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsAvlFlg5 "PDMBrkClsCsAvlFlg5";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsAvlFlg5 "IPDMBrkClsCsAvlFlg5";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsAvlFlg5 "PDM Brake Close Customization Availability Flag 5";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsAvlFlg5 "PDMBrkClsCsAvlFlg5";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsAvlFlg4 "PDMBrkClsCsAvlFlg4";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsAvlFlg4 "IPDMBrkClsCsAvlFlg4";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsAvlFlg4 "PDM Brake Close Customization Availability Flag 4";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsAvlFlg4 "PDMBrkClsCsAvlFlg4";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsAvlFlg3 "PDMBrkClsCsAvlFlg3";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsAvlFlg3 "IPDMBrkClsCsAvlFlg3";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsAvlFlg3 "PDM Brake Close Customization Availability Flag 3";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsAvlFlg3 "PDMBrkClsCsAvlFlg3";
+BA_ "CompuMethodName" SG_ 842 IPDMBrkClsCsAvlFlg2 "PDMBrkClsCsAvlFlg2";
+BA_ "ISignalName" SG_ 842 IPDMBrkClsCsAvlFlg2 "IPDMBrkClsCsAvlFlg2";
+BA_ "LongName" SG_ 842 IPDMBrkClsCsAvlFlg2 "PDM Brake Close Customization Availability Flag 2";
+BA_ "SysSignalName" SG_ 842 IPDMBrkClsCsAvlFlg2 "PDMBrkClsCsAvlFlg2";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsStAvl "AprchToOpnCsStAvl";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsStAvl "IAprchToOpnCsStAvl";
+BA_ "LongName" SG_ 842 IAprchToOpnCsStAvl "Approach To Open Customization Setting Available";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsStAvl "AprchToOpnCsStAvl";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsCrStVal "AprchToOpnCsCrStVal";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsCrStVal "IAprchToOpnCsCrStVal";
+BA_ "LongName" SG_ 842 IAprchToOpnCsCrStVal "Approach To Open Customization Current Setting Value";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsCrStVal "AprchToOpnCsCrStVal";
+BA_ "CompuMethodName" SG_ 842 IFlshHndlCmd "FlshHndlCmd";
+BA_ "ISignalName" SG_ 842 IFlshHndlCmd "IFlshHndlCmd";
+BA_ "LongName" SG_ 842 IFlshHndlCmd "Door Handle Switch Status Signal Group : Flush Handle command";
+BA_ "SysSignalName" SG_ 842 IFlshHndlCmd "FlshHndlCmd";
+BA_ "CompuMethodName" SG_ 842 IDrHndlRRAuthReqd "DrHndlRRAuthReqd";
+BA_ "ISignalName" SG_ 842 IDrHndlRRAuthReqd "IDrHndlRRAuthReqd";
+BA_ "LongName" SG_ 842 IDrHndlRRAuthReqd "Door Handle Switch Status Signal Group : Door Handle Right Rear Authentication Requested";
+BA_ "SysSignalName" SG_ 842 IDrHndlRRAuthReqd "DrHndlRRAuthReqd";
+BA_ "CompuMethodName" SG_ 842 IDrHndlRFAuthReqd "DrHndlRFAuthReqd";
+BA_ "ISignalName" SG_ 842 IDrHndlRFAuthReqd "IDrHndlRFAuthReqd";
+BA_ "LongName" SG_ 842 IDrHndlRFAuthReqd "Door Handle Switch Status Signal Group : Door Handle Right Front Authentication Requested";
+BA_ "SysSignalName" SG_ 842 IDrHndlRFAuthReqd "DrHndlRFAuthReqd";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstCurSetVal "DaytimeTlLghtsCstCurSetVal";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstCurSetVal "IDaytimeTlLghtsCstCurSetVal";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstCurSetVal "Daytime Tail Lights Customization Current Setting Value";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstCurSetVal "DaytimeTlLghtsCstCurSetVal";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsAvlFlg7 "AprchToOpnCsAvlFlg7";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsAvlFlg7 "IAprchToOpnCsAvlFlg7";
+BA_ "LongName" SG_ 842 IAprchToOpnCsAvlFlg7 "Approach To Open Customization Availability Flag 7";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsAvlFlg7 "AprchToOpnCsAvlFlg7";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsAvlFlg6 "AprchToOpnCsAvlFlg6";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsAvlFlg6 "IAprchToOpnCsAvlFlg6";
+BA_ "LongName" SG_ 842 IAprchToOpnCsAvlFlg6 "Approach To Open Customization Availability Flag 6";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsAvlFlg6 "AprchToOpnCsAvlFlg6";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsAvlFlg5 "AprchToOpnCsAvlFlg5";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsAvlFlg5 "IAprchToOpnCsAvlFlg5";
+BA_ "LongName" SG_ 842 IAprchToOpnCsAvlFlg5 "Approach To Open Customization Availability Flag 5";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsAvlFlg5 "AprchToOpnCsAvlFlg5";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsAvlFlg4 "AprchToOpnCsAvlFlg4";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsAvlFlg4 "IAprchToOpnCsAvlFlg4";
+BA_ "LongName" SG_ 842 IAprchToOpnCsAvlFlg4 "Approach To Open Customization Availability Flag 4";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsAvlFlg4 "AprchToOpnCsAvlFlg4";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsAvlFlg3 "AprchToOpnCsAvlFlg3";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsAvlFlg3 "IAprchToOpnCsAvlFlg3";
+BA_ "LongName" SG_ 842 IAprchToOpnCsAvlFlg3 "Approach To Open Customization Availability Flag 3";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsAvlFlg3 "AprchToOpnCsAvlFlg3";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsAvlFlg2 "AprchToOpnCsAvlFlg2";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsAvlFlg2 "IAprchToOpnCsAvlFlg2";
+BA_ "LongName" SG_ 842 IAprchToOpnCsAvlFlg2 "Approach To Open Customization Availability Flag 2";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsAvlFlg2 "AprchToOpnCsAvlFlg2";
+BA_ "CompuMethodName" SG_ 842 IAprchToOpnCsAvlFlg1 "AprchToOpnCsAvlFlg1";
+BA_ "ISignalName" SG_ 842 IAprchToOpnCsAvlFlg1 "IAprchToOpnCsAvlFlg1";
+BA_ "LongName" SG_ 842 IAprchToOpnCsAvlFlg1 "Approach To Open Customization Availability Flag 1";
+BA_ "SysSignalName" SG_ 842 IAprchToOpnCsAvlFlg1 "AprchToOpnCsAvlFlg1";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstAvlFlg5 "DaytimeTlLghtsCstAvlFlg5";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg5 "IDaytimeTlLghtsCstAvlFlg5";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstAvlFlg5 "Daytime Tail Lights Customization Availability Flag 5";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg5 "DaytimeTlLghtsCstAvlFlg5";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstAvlFlg4 "DaytimeTlLghtsCstAvlFlg4";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg4 "IDaytimeTlLghtsCstAvlFlg4";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstAvlFlg4 "Daytime Tail Lights Customization Availability Flag 4";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg4 "DaytimeTlLghtsCstAvlFlg4";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstAvlFlg3 "DaytimeTlLghtsCstAvlFlg3";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg3 "IDaytimeTlLghtsCstAvlFlg3";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstAvlFlg3 "Daytime Tail Lights Customization Availability Flag 3";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg3 "DaytimeTlLghtsCstAvlFlg3";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstAvlFlg2 "DaytimeTlLghtsCstAvlFlg2";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg2 "IDaytimeTlLghtsCstAvlFlg2";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstAvlFlg2 "Daytime Tail Lights Customization Availability Flag 2";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg2 "DaytimeTlLghtsCstAvlFlg2";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstAvlFlg1 "DaytimeTlLghtsCstAvlFlg1";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg1 "IDaytimeTlLghtsCstAvlFlg1";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstAvlFlg1 "Daytime Tail Lights Customization Availability Flag 1";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg1 "DaytimeTlLghtsCstAvlFlg1";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstStAvl "DaytimeTlLghtsCstStAvl";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstStAvl "IDaytimeTlLghtsCstStAvl";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstStAvl "Daytime Tail Lights Customization Setting Available";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstStAvl "DaytimeTlLghtsCstStAvl";
+BA_ "CompuMethodName" SG_ 842 IPMMiRAPStatus "PMMiRAPStatus";
+BA_ "ISignalName" SG_ 842 IPMMiRAPStatus "IPMMiRAPStatus";
+BA_ "LongName" SG_ 842 IPMMiRAPStatus "Retained Accesory Power Signal Group : PMM iRAP Status";
+BA_ "SysSignalName" SG_ 842 IPMMiRAPStatus "PMMiRAPStatus";
+BA_ "CompuMethodName" SG_ 842 IRRSSBCfg "RRSSBCfg";
+BA_ "ISignalName" SG_ 842 IRRSSBCfg "IRRSSBCfg";
+BA_ "LongName" SG_ 842 IRRSSBCfg "Rear Right Side Sunblind Configuration";
+BA_ "SysSignalName" SG_ 842 IRRSSBCfg "RRSSBCfg";
+BA_ "CompuMethodName" SG_ 842 IRLSSBdCfg "RLSSBdCfg";
+BA_ "ISignalName" SG_ 842 IRLSSBdCfg "IRLSSBdCfg";
+BA_ "LongName" SG_ 842 IRLSSBdCfg "Rear Left Side Sunblind Configuration";
+BA_ "SysSignalName" SG_ 842 IRLSSBdCfg "RLSSBdCfg";
+BA_ "CompuMethodName" SG_ 842 IRRSSBAval "RRSSBAval";
+BA_ "ISignalName" SG_ 842 IRRSSBAval "IRRSSBAval";
+BA_ "LongName" SG_ 842 IRRSSBAval "Rear Right Side Sunblind Available";
+BA_ "SysSignalName" SG_ 842 IRRSSBAval "RRSSBAval";
+BA_ "CompuMethodName" SG_ 842 IRLSSBdAval "RLSSBdAval";
+BA_ "ISignalName" SG_ 842 IRLSSBdAval "IRLSSBdAval";
+BA_ "LongName" SG_ 842 IRLSSBdAval "Rear Left Side Sunblind Available";
+BA_ "SysSignalName" SG_ 842 IRLSSBdAval "RLSSBdAval";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstAvlFlg7 "DaytimeTlLghtsCstAvlFlg7";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg7 "IDaytimeTlLghtsCstAvlFlg7";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstAvlFlg7 "Daytime Tail Lights Customization Availability Flag 7";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg7 "DaytimeTlLghtsCstAvlFlg7";
+BA_ "CompuMethodName" SG_ 842 IDaytimeTlLghtsCstAvlFlg6 "DaytimeTlLghtsCstAvlFlg6";
+BA_ "ISignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg6 "IDaytimeTlLghtsCstAvlFlg6";
+BA_ "LongName" SG_ 842 IDaytimeTlLghtsCstAvlFlg6 "Daytime Tail Lights Customization Availability Flag 6";
+BA_ "SysSignalName" SG_ 842 IDaytimeTlLghtsCstAvlFlg6 "DaytimeTlLghtsCstAvlFlg6";
+BA_ "CompuMethodName" SG_ 1947 ISecEleAlmWCM2VXM "SecEleAlmWCM2VXM";
+BA_ "ISignalName" SG_ 1947 ISecEleAlmWCM2VXM "ISecEleAlmWCM2VXM";
+BA_ "LongName" SG_ 1947 ISecEleAlmWCM2VXM "Security Element Alarm WCM to VXM";
+BA_ "SysSignalName" SG_ 1947 ISecEleAlmWCM2VXM "SecEleAlmWCM2VXM";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_DTCTriggered_59F "DTCI_DTCTriggered_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_DTCTriggered_59F "IDTCI_DTCTriggered_59F";
+BA_ "LongName" SG_ 1439 IDTCI_DTCTriggered_59F "Diagnostic Trouble Code Information Extended 59F : Diagnostic Trouble Code Triggered";
+BA_ "SysSignalName" SG_ 1439 IDTCI_DTCTriggered_59F "DTCI_DTCTriggered_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_WrnIndTrggrd_59F "DTCI_WrnIndTrggrd_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_WrnIndTrggrd_59F "IDTCI_WrnIndTrggrd_59F";
+BA_ "LongName" SG_ 1439 IDTCI_WrnIndTrggrd_59F "Diagnostic Trouble Code Information Extended 59F : Warning Indicator Triggered";
+BA_ "SysSignalName" SG_ 1439 IDTCI_WrnIndTrggrd_59F "DTCI_WrnIndTrggrd_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCIUnused1_59F "DTCIUnused1_59F";
+BA_ "ISignalName" SG_ 1439 IDTCIUnused1_59F "IDTCIUnused1_59F";
+BA_ "LongName" SG_ 1439 IDTCIUnused1_59F "Diagnostic Trouble Code Information Extended 59F : Unused 1";
+BA_ "SysSignalName" SG_ 1439 IDTCIUnused1_59F "DTCIUnused1_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCIUnused2_59F "DTCIUnused2_59F";
+BA_ "ISignalName" SG_ 1439 IDTCIUnused2_59F "IDTCIUnused2_59F";
+BA_ "LongName" SG_ 1439 IDTCIUnused2_59F "Diagnostic Trouble Code Information Extended 59F : Unused 2";
+BA_ "SysSignalName" SG_ 1439 IDTCIUnused2_59F "DTCIUnused2_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCIUnused3_59F "DTCIUnused3_59F";
+BA_ "ISignalName" SG_ 1439 IDTCIUnused3_59F "IDTCIUnused3_59F";
+BA_ "LongName" SG_ 1439 IDTCIUnused3_59F "Diagnostic Trouble Code Information Extended 59F : Unused 3";
+BA_ "SysSignalName" SG_ 1439 IDTCIUnused3_59F "DTCIUnused3_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCIUnused4_59F "DTCIUnused4_59F";
+BA_ "ISignalName" SG_ 1439 IDTCIUnused4_59F "IDTCIUnused4_59F";
+BA_ "LongName" SG_ 1439 IDTCIUnused4_59F "Diagnostic Trouble Code Information Extended 59F : Unused 4";
+BA_ "SysSignalName" SG_ 1439 IDTCIUnused4_59F "DTCIUnused4_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCIUnused5_59F "DTCIUnused5_59F";
+BA_ "ISignalName" SG_ 1439 IDTCIUnused5_59F "IDTCIUnused5_59F";
+BA_ "LongName" SG_ 1439 IDTCIUnused5_59F "Diagnostic Trouble Code Information Extended 59F : Unused 5";
+BA_ "SysSignalName" SG_ 1439 IDTCIUnused5_59F "DTCIUnused5_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCIUnused6_59F "DTCIUnused6_59F";
+BA_ "ISignalName" SG_ 1439 IDTCIUnused6_59F "IDTCIUnused6_59F";
+BA_ "LongName" SG_ 1439 IDTCIUnused6_59F "Diagnostic Trouble Code Information Extended 59F : Unused 6";
+BA_ "SysSignalName" SG_ 1439 IDTCIUnused6_59F "DTCIUnused6_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_DTCSource_59F "DTCI_DTCSource_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_DTCSource_59F "IDTCI_DTCSource_59F";
+BA_ "LongName" SG_ 1439 IDTCI_DTCSource_59F "Diagnostic Trouble Code Information Extended 59F : Diagnostic Trouble Code Source";
+BA_ "SysSignalName" SG_ 1439 IDTCI_DTCSource_59F "DTCI_DTCSource_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_DTCNumber_59F "DTCI_DTCNumber_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_DTCNumber_59F "IDTCI_DTCNumber_59F";
+BA_ "LongName" SG_ 1439 IDTCI_DTCNumber_59F "Diagnostic Trouble Code Information Extended 59F : Diagnostic Trouble Code Number";
+BA_ "SysSignalName" SG_ 1439 IDTCI_DTCNumber_59F "DTCI_DTCNumber_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_DTCFailType_59F "DTCI_DTCFailType_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_DTCFailType_59F "IDTCI_DTCFailType_59F";
+BA_ "LongName" SG_ 1439 IDTCI_DTCFailType_59F "Diagnostic Trouble Code Information Extended 59F : Diagnostic Trouble Code Failure Code";
+BA_ "SysSignalName" SG_ 1439 IDTCI_DTCFailType_59F "DTCI_DTCFailType_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_TF_59F "DTCI_TF_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_TF_59F "IDTCI_TF_59F";
+BA_ "LongName" SG_ 1439 IDTCI_TF_59F "Diagnostic Trouble Code Information Extended 59F : Test Failed";
+BA_ "SysSignalName" SG_ 1439 IDTCI_TF_59F "DTCI_TF_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_TFTOC_59F "DTCI_TFTOC_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_TFTOC_59F "IDTCI_TFTOC_59F";
+BA_ "LongName" SG_ 1439 IDTCI_TFTOC_59F "Diagnostic Trouble Code Information Extended 59F : Test Failed This Operation Cycle";
+BA_ "SysSignalName" SG_ 1439 IDTCI_TFTOC_59F "DTCI_TFTOC_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_PDTC_59F "DTCI_PDTC_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_PDTC_59F "IDTCI_PDTC_59F";
+BA_ "LongName" SG_ 1439 IDTCI_PDTC_59F "Diagnostic Trouble Code Information Extended 59F : Pending DTC";
+BA_ "SysSignalName" SG_ 1439 IDTCI_PDTC_59F "DTCI_PDTC_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_CDTC_59F "DTCI_CDTC_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_CDTC_59F "IDTCI_CDTC_59F";
+BA_ "LongName" SG_ 1439 IDTCI_CDTC_59F "Diagnostic Trouble Code Information Extended 59F : Confirmed DTC";
+BA_ "SysSignalName" SG_ 1439 IDTCI_CDTC_59F "DTCI_CDTC_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_TNCSLC_59F "DTCI_TNCSLC_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_TNCSLC_59F "IDTCI_TNCSLC_59F";
+BA_ "LongName" SG_ 1439 IDTCI_TNCSLC_59F "Diagnostic Trouble Code Information Extended 59F : Test Not Completed Since Last Clear";
+BA_ "SysSignalName" SG_ 1439 IDTCI_TNCSLC_59F "DTCI_TNCSLC_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_TFSLC_59F "DTCI_TFSLC_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_TFSLC_59F "IDTCI_TFSLC_59F";
+BA_ "LongName" SG_ 1439 IDTCI_TFSLC_59F "Diagnostic Trouble Code Information Extended 59F : Test Failed Since Last Clear";
+BA_ "SysSignalName" SG_ 1439 IDTCI_TFSLC_59F "DTCI_TFSLC_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_TNCTOC_59F "DTCI_TNCTOC_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_TNCTOC_59F "IDTCI_TNCTOC_59F";
+BA_ "LongName" SG_ 1439 IDTCI_TNCTOC_59F "Diagnostic Trouble Code Information Extended 59F : Test Not Completed This Operation Cycle";
+BA_ "SysSignalName" SG_ 1439 IDTCI_TNCTOC_59F "DTCI_TNCTOC_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_WIR_59F "DTCI_WIR_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_WIR_59F "IDTCI_WIR_59F";
+BA_ "LongName" SG_ 1439 IDTCI_WIR_59F "Diagnostic Trouble Code Information Extended 59F : Warning Indicator Requested";
+BA_ "SysSignalName" SG_ 1439 IDTCI_WIR_59F "DTCI_WIR_59F";
+BA_ "CompuMethodName" SG_ 1439 IDTCI_DTCFaultType_59F "DTCI_DTCFaultType_59F";
+BA_ "ISignalName" SG_ 1439 IDTCI_DTCFaultType_59F "IDTCI_DTCFaultType_59F";
+BA_ "LongName" SG_ 1439 IDTCI_DTCFaultType_59F "Diagnostic Trouble Code Information Extended 59F : Diagnostic Trouble Code Fault Type";
+BA_ "SysSignalName" SG_ 1439 IDTCI_DTCFaultType_59F "DTCI_DTCFaultType_59F";
+BA_ "CompuMethodName" SG_ 956 IPrsnlMdStrCstChngSetReq "PrsnlMdStrCstChngSetReq";
+BA_ "ISignalName" SG_ 956 IPrsnlMdStrCstChngSetReq "IPrsnlMdStrCstChngSetReq";
+BA_ "LongName" SG_ 956 IPrsnlMdStrCstChngSetReq "Personal Mode Steering Customization Change Setting Request";
+BA_ "SysSignalName" SG_ 956 IPrsnlMdStrCstChngSetReq "PrsnlMdStrCstChngSetReq";
+BA_ "CompuMethodName" SG_ 956 IPrsnlMdSpnCstChngSetReq "PrsnlMdSpnCstChngSetReq";
+BA_ "ISignalName" SG_ 956 IPrsnlMdSpnCstChngSetReq "IPrsnlMdSpnCstChngSetReq";
+BA_ "LongName" SG_ 956 IPrsnlMdSpnCstChngSetReq "Personal Mode Suspension Customization Change Setting Request";
+BA_ "SysSignalName" SG_ 956 IPrsnlMdSpnCstChngSetReq "PrsnlMdSpnCstChngSetReq";
+BA_ "CompuMethodName" SG_ 956 IPrsnlMdEVPedMpCstChngSetReq "PrsnlMdEVPedMpCstChngSetReq";
+BA_ "ISignalName" SG_ 956 IPrsnlMdEVPedMpCstChngSetReq "IPrsnlMdEVPedMpCstChngSetReq";
+BA_ "LongName" SG_ 956 IPrsnlMdEVPedMpCstChngSetReq "Personal Mode Electric Vehicle Pedal Map Customization Change Setting Request";
+BA_ "SysSignalName" SG_ 956 IPrsnlMdEVPedMpCstChngSetReq "PrsnlMdEVPedMpCstChngSetReq";
+BA_ "CompuMethodName" SG_ 956 IPhnWrlsChrgNFCDetReqSer "PhnWrlsChrgNFCDetReqSer";
+BA_ "ISignalName" SG_ 956 IPhnWrlsChrgNFCDetReqSer "IPhnWrlsChrgNFCDetReqSer";
+BA_ "LongName" SG_ 956 IPhnWrlsChrgNFCDetReqSer "Phone Wireless Charging NFC Detection Software Defined Feature Request Service";
+BA_ "SysSignalName" SG_ 956 IPhnWrlsChrgNFCDetReqSer "PhnWrlsChrgNFCDetReqSer";
+BA_ "CompuMethodName" SG_ 956 IPhnWrlsChrgSDFReqSer_1 "PhnWrlsChrgSDFReqSer_1";
+BA_ "ISignalName" SG_ 956 IPhnWrlsChrgSDFReqSer_1 "IPhnWrlsChrgSDFReqSer_1";
+BA_ "LongName" SG_ 956 IPhnWrlsChrgSDFReqSer_1 "Phone Wireless Charging Software Defined Feature Request Service_1";
+BA_ "SysSignalName" SG_ 956 IPhnWrlsChrgSDFReqSer_1 "PhnWrlsChrgSDFReqSer_1";
+BA_ "CompuMethodName" SG_ 956 IPrsnlMdBrkPdlCstChngSetReq "PrsnlMdBrkPdlCstChngSetReq";
+BA_ "ISignalName" SG_ 956 IPrsnlMdBrkPdlCstChngSetReq "IPrsnlMdBrkPdlCstChngSetReq";
+BA_ "LongName" SG_ 956 IPrsnlMdBrkPdlCstChngSetReq "Personal Mode Brake Pedal Customization Change Setting Request";
+BA_ "SysSignalName" SG_ 956 IPrsnlMdBrkPdlCstChngSetReq "PrsnlMdBrkPdlCstChngSetReq";
+BA_ "CompuMethodName" SG_ 752 IPhnWrlsChrgNFCDetCrSts "PhnWrlsChrgNFCDetCrSts";
+BA_ "ISignalName" SG_ 752 IPhnWrlsChrgNFCDetCrSts "IPhnWrlsChrgNFCDetCrSts";
+BA_ "LongName" SG_ 752 IPhnWrlsChrgNFCDetCrSts "Phone Wireless Charging NFC Detection Current Status";
+BA_ "SysSignalName" SG_ 752 IPhnWrlsChrgNFCDetCrSts "PhnWrlsChrgNFCDetCrSts";
+BA_ "CompuMethodName" SG_ 752 IPhnWrlsChrgAvl_1 "PhnWrlsChrgAvl_1";
+BA_ "ISignalName" SG_ 752 IPhnWrlsChrgAvl_1 "IPhnWrlsChrgAvl_1";
+BA_ "LongName" SG_ 752 IPhnWrlsChrgAvl_1 "Phone Wireless Charging Available_1";
+BA_ "SysSignalName" SG_ 752 IPhnWrlsChrgAvl_1 "PhnWrlsChrgAvl_1";
+BA_ "CompuMethodName" SG_ 752 IPhnWrlsChrgCrSts_1 "PhnWrlsChrgCrSts_1";
+BA_ "ISignalName" SG_ 752 IPhnWrlsChrgCrSts_1 "IPhnWrlsChrgCrSts_1";
+BA_ "LongName" SG_ 752 IPhnWrlsChrgCrSts_1 "Phone Wireless Charging Current Status_1";
+BA_ "SysSignalName" SG_ 752 IPhnWrlsChrgCrSts_1 "PhnWrlsChrgCrSts_1";
+BA_ "CompuMethodName" SG_ 752 IWrlsChrgSysChrgStat_1 "WrlsChrgSysChrgStat_1";
+BA_ "ISignalName" SG_ 752 IWrlsChrgSysChrgStat_1 "IWrlsChrgSysChrgStat_1";
+BA_ "LongName" SG_ 752 IWrlsChrgSysChrgStat_1 "Wireless Charging System Charging Status_1";
+BA_ "SysSignalName" SG_ 752 IWrlsChrgSysChrgStat_1 "WrlsChrgSysChrgStat_1";
+BA_ "CompuMethodName" SG_ 752 IPhnLftRmdCrSts "PhnLftRmdCrSts";
+BA_ "ISignalName" SG_ 752 IPhnLftRmdCrSts "IPhnLftRmdCrSts";
+BA_ "LongName" SG_ 752 IPhnLftRmdCrSts "Phone Left In Vehicle Reminder Current Status";
+BA_ "SysSignalName" SG_ 752 IPhnLftRmdCrSts "PhnLftRmdCrSts";
+BA_ "CompuMethodName" SG_ 752 IPhnLftRmdAvl "PhnLftRmdAvl";
+BA_ "ISignalName" SG_ 752 IPhnLftRmdAvl "IPhnLftRmdAvl";
+BA_ "LongName" SG_ 752 IPhnLftRmdAvl "Phone Left In Vehicle Reminder Feature Available";
+BA_ "SysSignalName" SG_ 752 IPhnLftRmdAvl "PhnLftRmdAvl";
+BA_ "CompuMethodName" SG_ 752 IPhnWrlsChrgNFCDetAvl "PhnWrlsChrgNFCDetAvl";
+BA_ "ISignalName" SG_ 752 IPhnWrlsChrgNFCDetAvl "IPhnWrlsChrgNFCDetAvl";
+BA_ "LongName" SG_ 752 IPhnWrlsChrgNFCDetAvl "Phone Wireless Charging NFC Detection Available";
+BA_ "SysSignalName" SG_ 752 IPhnWrlsChrgNFCDetAvl "PhnWrlsChrgNFCDetAvl";
+BA_ "CompuMethodName" SG_ 1592 IUDat_13 "UDat_13";
+BA_ "ISignalName" SG_ 1592 IUDat_13 "IUDat_13";
+BA_ "LongName" SG_ 1592 IUDat_13 "User Data";
+BA_ "SysSignalName" SG_ 1592 IUDat_13 "UDat_13";
+BA_ "CompuMethodName" SG_ 1598 IUDat_19 "UDat_19";
+BA_ "ISignalName" SG_ 1598 IUDat_19 "IUDat_19";
+BA_ "LongName" SG_ 1598 IUDat_19 "User Data";
+BA_ "SysSignalName" SG_ 1598 IUDat_19 "UDat_19";
+BA_ "CompuMethodName" SG_ 1608 IUDat_27 "UDat_27";
+BA_ "ISignalName" SG_ 1608 IUDat_27 "IUDat_27";
+BA_ "LongName" SG_ 1608 IUDat_27 "User Data";
+BA_ "SysSignalName" SG_ 1608 IUDat_27 "UDat_27";
+BA_ "CompuMethodName" SG_ 1615 IUDat_67 "UDat_67";
+BA_ "ISignalName" SG_ 1615 IUDat_67 "IUDat_67";
+BA_ "LongName" SG_ 1615 IUDat_67 "User Data";
+BA_ "SysSignalName" SG_ 1615 IUDat_67 "UDat_67";
+BA_ "CompuMethodName" SG_ 273 IPPEIPltGenStMAC "PPEIPltGenStMAC";
+BA_ "ISignalName" SG_ 273 IPPEIPltGenStMAC "IPPEIPltGenStMAC";
+BA_ "LongName" SG_ 273 IPPEIPltGenStMAC "PPEI Platform General Status Signal Group : PPEI Platform General Status MAC";
+BA_ "SysSignalName" SG_ 273 IPPEIPltGenStMAC "PPEIPltGenStMAC";
+BA_ "CompuMethodName" SG_ 273 IPPEIPltGenStAntiRplyCnt "PPEIPltGenStAntiRplyCnt";
+BA_ "ISignalName" SG_ 273 IPPEIPltGenStAntiRplyCnt "IPPEIPltGenStAntiRplyCnt";
+BA_ "LongName" SG_ 273 IPPEIPltGenStAntiRplyCnt "PPEI Platform General Status Signal Group : PPEI Platform General Status Anti Replay Counter";
+BA_ "SysSignalName" SG_ 273 IPPEIPltGenStAntiRplyCnt "PPEIPltGenStAntiRplyCnt";
+BA_ "CompuMethodName" SG_ 273 IImmblzrPreRelPswrd "ImmblzrPreRelPswrd";
+BA_ "ISignalName" SG_ 273 IImmblzrPreRelPswrd "IImmblzrPreRelPswrd";
+BA_ "LongName" SG_ 273 IImmblzrPreRelPswrd "PPEI Platform General Status Signal Group : Immobilizer Pre Release Password";
+BA_ "SysSignalName" SG_ 273 IImmblzrPreRelPswrd "ImmblzrPreRelPswrd";
+BA_ "CompuMethodName" SG_ 273 IPMMAccTrmSt "PMMAccTrmSt";
+BA_ "ISignalName" SG_ 273 IPMMAccTrmSt "IPMMAccTrmSt";
+BA_ "LongName" SG_ 273 IPMMAccTrmSt "PPEI Platform General Status Signal Group : Power Mode Master Accessory Terminal Status";
+BA_ "SysSignalName" SG_ 273 IPMMAccTrmSt "PMMAccTrmSt";
+BA_ "CompuMethodName" SG_ 273 IRemStrtSt "RemStrtSt";
+BA_ "ISignalName" SG_ 273 IRemStrtSt "IRemStrtSt";
+BA_ "LongName" SG_ 273 IRemStrtSt "PPEI Platform General Status Signal Group : Remote Start Status";
+BA_ "SysSignalName" SG_ 273 IRemStrtSt "RemStrtSt";
+BA_ "CompuMethodName" SG_ 273 IPMMRunCrkTrmSt "PMMRunCrkTrmSt";
+BA_ "ISignalName" SG_ 273 IPMMRunCrkTrmSt "IPMMRunCrkTrmSt";
+BA_ "LongName" SG_ 273 IPMMRunCrkTrmSt "PPEI Platform General Status Signal Group : Power Mode Master Run Crank Terminal Status";
+BA_ "SysSignalName" SG_ 273 IPMMRunCrkTrmSt "PMMRunCrkTrmSt";
+BA_ "CompuMethodName" SG_ 273 IRmVehStrRq "RmVehStrRq";
+BA_ "ISignalName" SG_ 273 IRmVehStrRq "IRmVehStrRq";
+BA_ "LongName" SG_ 273 IRmVehStrRq "PPEI Platform General Status Signal Group : Remote Vehicle Start Request";
+BA_ "SysSignalName" SG_ 273 IRmVehStrRq "RmVehStrRq";
+BA_ "CompuMethodName" SG_ 273 ISysPwrMd "SysPwrMd";
+BA_ "ISignalName" SG_ 273 ISysPwrMd "ISysPwrMd";
+BA_ "LongName" SG_ 273 ISysPwrMd "PPEI Platform General Status Signal Group : System Power Mode";
+BA_ "SysSignalName" SG_ 273 ISysPwrMd "SysPwrMd";
+BA_ "CompuMethodName" SG_ 273 ISysPwrMdV "SysPwrMdV";
+BA_ "ISignalName" SG_ 273 ISysPwrMdV "ISysPwrMdV";
+BA_ "LongName" SG_ 273 ISysPwrMdV "PPEI Platform General Status Signal Group : System Power Mode Validity";
+BA_ "SysSignalName" SG_ 273 ISysPwrMdV "SysPwrMdV";
+BA_ "CompuMethodName" SG_ 273 IImmblzrPreRelPswdStat "ImmblzrPreRelPswdStat";
+BA_ "ISignalName" SG_ 273 IImmblzrPreRelPswdStat "IImmblzrPreRelPswdStat";
+BA_ "LongName" SG_ 273 IImmblzrPreRelPswdStat "PPEI Platform General Status Signal Group : Immobilizer Pre Release Password Status";
+BA_ "SysSignalName" SG_ 273 IImmblzrPreRelPswdStat "ImmblzrPreRelPswdStat";
+BA_ "CompuMethodName" SG_ 273 IRmVehStrRqARC "RmVehStrRqARC";
+BA_ "ISignalName" SG_ 273 IRmVehStrRqARC "IRmVehStrRqARC";
+BA_ "LongName" SG_ 273 IRmVehStrRqARC "PPEI Platform General Status Signal Group : Remote Vehicle Start Request Alive Rolling Count";
+BA_ "SysSignalName" SG_ 273 IRmVehStrRqARC "RmVehStrRqARC";
+BA_ "CompuMethodName" SG_ 273 ISysPwrMdARC "SysPwrMdARC";
+BA_ "ISignalName" SG_ 273 ISysPwrMdARC "ISysPwrMdARC";
+BA_ "LongName" SG_ 273 ISysPwrMdARC "PPEI Platform General Status Signal Group : System Power Mode Alive Rolling Count";
+BA_ "SysSignalName" SG_ 273 ISysPwrMdARC "SysPwrMdARC";
+BA_ "CompuMethodName" SG_ 273 IPrkBrkSwAtv "PrkBrkSwAtv";
+BA_ "ISignalName" SG_ 273 IPrkBrkSwAtv "IPrkBrkSwAtv";
+BA_ "LongName" SG_ 273 IPrkBrkSwAtv "PPEI Platform General Status Signal Group : Park Brake Switch Active";
+BA_ "SysSignalName" SG_ 273 IPrkBrkSwAtv "PrkBrkSwAtv";
+BA_ "CompuMethodName" SG_ 273 ITrStLgMdAtv "TrStLgMdAtv";
+BA_ "ISignalName" SG_ 273 ITrStLgMdAtv "ITrStLgMdAtv";
+BA_ "LongName" SG_ 273 ITrStLgMdAtv "PPEI Platform General Status Signal Group : Transport Storage Logistic Mode Active";
+BA_ "SysSignalName" SG_ 273 ITrStLgMdAtv "TrStLgMdAtv";
+BA_ "CompuMethodName" SG_ 273 IThrtlPrgrsnReq "ThrtlPrgrsnReq";
+BA_ "ISignalName" SG_ 273 IThrtlPrgrsnReq "IThrtlPrgrsnReq";
+BA_ "LongName" SG_ 273 IThrtlPrgrsnReq "PPEI Platform General Status Signal Group : Throttle Progression Request";
+BA_ "SysSignalName" SG_ 273 IThrtlPrgrsnReq "ThrtlPrgrsnReq";
+BA_ "CompuMethodName" SG_ 198 IPPEIPrplsnGenStMAC "PPEIPrplsnGenStMAC";
+BA_ "ISignalName" SG_ 198 IPPEIPrplsnGenStMAC "IPPEIPrplsnGenStMAC";
+BA_ "LongName" SG_ 198 IPPEIPrplsnGenStMAC "PPEI Propulsion Gen Stat 1 Signal Group : PPEI Propulsion Gen Stat 1 MAC";
+BA_ "SysSignalName" SG_ 198 IPPEIPrplsnGenStMAC "PPEIPrplsnGenStMAC";
+BA_ "CompuMethodName" SG_ 198 IPPEIPrplsnGenStAntiRplyCnt "PPEIPrplsnGenStAntiRplyCnt";
+BA_ "ISignalName" SG_ 198 IPPEIPrplsnGenStAntiRplyCnt "IPPEIPrplsnGenStAntiRplyCnt";
+BA_ "LongName" SG_ 198 IPPEIPrplsnGenStAntiRplyCnt "PPEI Propulsion Gen Stat 1 Signal Group : PPEI Propulsion Gen Stat 1 Anti Replay Counter";
+BA_ "SysSignalName" SG_ 198 IPPEIPrplsnGenStAntiRplyCnt "PPEIPrplsnGenStAntiRplyCnt";
+BA_ "CompuMethodName" SG_ 198 IASIRI_Indication05 "ASIRI_Indication05";
+BA_ "ISignalName" SG_ 198 IASIRI_Indication05 "IASIRI_Indication05";
+BA_ "LongName" SG_ 198 IASIRI_Indication05 "PPEI Propulsion Gen Stat 1 Signal Group : Auto Stop Inhibit Reason Indication Indication 5";
+BA_ "SysSignalName" SG_ 198 IASIRI_Indication05 "ASIRI_Indication05";
+BA_ "CompuMethodName" SG_ 198 IASIRI_Indication06 "ASIRI_Indication06";
+BA_ "ISignalName" SG_ 198 IASIRI_Indication06 "IASIRI_Indication06";
+BA_ "LongName" SG_ 198 IASIRI_Indication06 "PPEI Propulsion Gen Stat 1 Signal Group : Auto Stop Inhibit Reason Indication Indication 6";
+BA_ "SysSignalName" SG_ 198 IASIRI_Indication06 "ASIRI_Indication06";
+BA_ "CompuMethodName" SG_ 198 IASIRI_Indication02 "ASIRI_Indication02";
+BA_ "ISignalName" SG_ 198 IASIRI_Indication02 "IASIRI_Indication02";
+BA_ "LongName" SG_ 198 IASIRI_Indication02 "PPEI Propulsion Gen Stat 1 Signal Group : Auto Stop Inhibit Reason Indication Indication 2";
+BA_ "SysSignalName" SG_ 198 IASIRI_Indication02 "ASIRI_Indication02";
+BA_ "CompuMethodName" SG_ 198 IASIRI_Indication07 "ASIRI_Indication07";
+BA_ "ISignalName" SG_ 198 IASIRI_Indication07 "IASIRI_Indication07";
+BA_ "LongName" SG_ 198 IASIRI_Indication07 "PPEI Propulsion Gen Stat 1 Signal Group : Auto Stop Inhibit Reason Indication Indication 7";
+BA_ "SysSignalName" SG_ 198 IASIRI_Indication07 "ASIRI_Indication07";
+BA_ "CompuMethodName" SG_ 198 IASIRI_Indication01 "ASIRI_Indication01";
+BA_ "ISignalName" SG_ 198 IASIRI_Indication01 "IASIRI_Indication01";
+BA_ "LongName" SG_ 198 IASIRI_Indication01 "PPEI Propulsion Gen Stat 1 Signal Group : Auto Stop Inhibit Reason Indication Indication 1";
+BA_ "SysSignalName" SG_ 198 IASIRI_Indication01 "ASIRI_Indication01";
+BA_ "CompuMethodName" SG_ 198 IASIRI_Indication03 "ASIRI_Indication03";
+BA_ "ISignalName" SG_ 198 IASIRI_Indication03 "IASIRI_Indication03";
+BA_ "LongName" SG_ 198 IASIRI_Indication03 "PPEI Propulsion Gen Stat 1 Signal Group : Auto Stop Inhibit Reason Indication Indication 3";
+BA_ "SysSignalName" SG_ 198 IASIRI_Indication03 "ASIRI_Indication03";
+BA_ "CompuMethodName" SG_ 198 IASIRI_Indication08 "ASIRI_Indication08";
+BA_ "ISignalName" SG_ 198 IASIRI_Indication08 "IASIRI_Indication08";
+BA_ "LongName" SG_ 198 IASIRI_Indication08 "PPEI Propulsion Gen Stat 1 Signal Group : Auto Stop Inhibit Reason Indication Indication 8";
+BA_ "SysSignalName" SG_ 198 IASIRI_Indication08 "ASIRI_Indication08";
+BA_ "CompuMethodName" SG_ 198 IASIRI_Indication04 "ASIRI_Indication04";
+BA_ "ISignalName" SG_ 198 IASIRI_Indication04 "IASIRI_Indication04";
+BA_ "LongName" SG_ 198 IASIRI_Indication04 "PPEI Propulsion Gen Stat 1 Signal Group : Auto Stop Inhibit Reason Indication Indication 4";
+BA_ "SysSignalName" SG_ 198 IASIRI_Indication04 "ASIRI_Indication04";
+BA_ "CompuMethodName" SG_ 198 IPTShftLvrLckRqd "PwrtrnShfLvrLckReqd_ECP_H1";
+BA_ "ISignalName" SG_ 198 IPTShftLvrLckRqd "IPTShftLvrLckRqd";
+BA_ "LongName" SG_ 198 IPTShftLvrLckRqd "PPEI Propulsion Gen Stat 1 Signal Group : Powertrain Shift Lever Lock Requested";
+BA_ "SysSignalName" SG_ 198 IPTShftLvrLckRqd "PTShftLvrLckRqd";
+BA_ "CompuMethodName" SG_ 198 IPrplsnSysAtvARC "PrplsnSysAtvARC";
+BA_ "ISignalName" SG_ 198 IPrplsnSysAtvARC "IPrplsnSysAtvARC";
+BA_ "LongName" SG_ 198 IPrplsnSysAtvARC "PPEI Propulsion Gen Stat 1 Signal Group : Propulsion System Active  Alive Rolling Count";
+BA_ "SysSignalName" SG_ 198 IPrplsnSysAtvARC "PrplsnSysAtvARC";
+BA_ "CompuMethodName" SG_ 198 IPrplsnSysAtv "PrplsnSysAtv";
+BA_ "ISignalName" SG_ 198 IPrplsnSysAtv "IPrplsnSysAtv";
+BA_ "LongName" SG_ 198 IPrplsnSysAtv "PPEI Propulsion Gen Stat 1 Signal Group : Propulsion System Active";
+BA_ "SysSignalName" SG_ 198 IPrplsnSysAtv "PrplsnSysAtv";
+BA_ "CompuMethodName" SG_ 198 IPTWrmgWtToShftIO "PTWrmgWtToShftIO";
+BA_ "ISignalName" SG_ 198 IPTWrmgWtToShftIO "IPTWrmgWtToShftIO";
+BA_ "LongName" SG_ 198 IPTWrmgWtToShftIO "PPEI Propulsion Gen Stat 1 Signal Group : Powertrain Warming Wait To Shift Indication On";
+BA_ "SysSignalName" SG_ 198 IPTWrmgWtToShftIO "PTWrmgWtToShftIO";
+BA_ "CompuMethodName" SG_ 521 IPPEIVehSpdaDisMAC1 "PPEIVehSpdaDisMAC1";
+BA_ "ISignalName" SG_ 521 IPPEIVehSpdaDisMAC1 "IPPEIVehSpdaDisMAC1";
+BA_ "LongName" SG_ 521 IPPEIVehSpdaDisMAC1 "PPEI Vehicle Speed and Distance Signal Group 1 : PPEI Vehicle Speed and Distance MAC1";
+BA_ "SysSignalName" SG_ 521 IPPEIVehSpdaDisMAC1 "PPEIVehSpdaDisMAC1";
+BA_ "CompuMethodName" SG_ 521 IPPEIVehSpdaDisAntiRplyCnt1 "PPEIVehSpdaDisAntiRplyCnt1";
+BA_ "ISignalName" SG_ 521 IPPEIVehSpdaDisAntiRplyCnt1 "IPPEIVehSpdaDisAntiRplyCnt1";
+BA_ "LongName" SG_ 521 IPPEIVehSpdaDisAntiRplyCnt1 "PPEI Vehicle Speed and Distance Signal Group 1 : PPEI Vehicle Speed and Distance Anti Replay Counter1";
+BA_ "SysSignalName" SG_ 521 IPPEIVehSpdaDisAntiRplyCnt1 "PPEIVehSpdaDisAntiRplyCnt1";
+BA_ "CompuMethodName" SG_ 521 IVehSpdAvgDrvn_1 "VehSpdAvgDrvn_1";
+BA_ "ISignalName" SG_ 521 IVehSpdAvgDrvn_1 "IVehSpdAvgDrvn_1";
+BA_ "LongName" SG_ 521 IVehSpdAvgDrvn_1 "PPEI Vehicle Speed and Distance Signal Group 1 : Vehicle Speed Average Driven";
+BA_ "SysSignalName" SG_ 521 IVehSpdAvgDrvn_1 "VehSpdAvgDrvn_1";
+BA_ "CompuMethodName" SG_ 521 IVehSpdAvgDrvnSrc "VehSpdAvgDrvnSrc";
+BA_ "ISignalName" SG_ 521 IVehSpdAvgDrvnSrc "IVehSpdAvgDrvnSrc";
+BA_ "LongName" SG_ 521 IVehSpdAvgDrvnSrc "PPEI Vehicle Speed and Distance Signal Group 1 : Vehicle Speed Average Driven Source";
+BA_ "SysSignalName" SG_ 521 IVehSpdAvgDrvnSrc "VehSpdAvgDrvnSrc";
+BA_ "CompuMethodName" SG_ 521 IVehSpdAvgDrvnV_1 "VehSpdAvgDrvnV_1";
+BA_ "ISignalName" SG_ 521 IVehSpdAvgDrvnV_1 "IVehSpdAvgDrvnV_1";
+BA_ "LongName" SG_ 521 IVehSpdAvgDrvnV_1 "PPEI Vehicle Speed and Distance Signal Group 1 : Vehicle Speed Average Driven Validity";
+BA_ "SysSignalName" SG_ 521 IVehSpdAvgDrvnV_1 "VehSpdAvgDrvnV_1";
+BA_ "CompuMethodName" SG_ 521 IVehSpdAvgDrvnARC "VehSpdAvgDrvnARC";
+BA_ "ISignalName" SG_ 521 IVehSpdAvgDrvnARC "IVehSpdAvgDrvnARC";
+BA_ "LongName" SG_ 521 IVehSpdAvgDrvnARC "PPEI Vehicle Speed and Distance Signal Group 1 : Vehicle Speed Average Driven Alive Rolling Count";
+BA_ "SysSignalName" SG_ 521 IVehSpdAvgDrvnARC "VehSpdAvgDrvnARC";
+BA_ "CompuMethodName" SG_ 470 IRemProgActAuthMAC "RemProgActAuthMAC";
+BA_ "ISignalName" SG_ 470 IRemProgActAuthMAC "IRemProgActAuthMAC";
+BA_ "LongName" SG_ 470 IRemProgActAuthMAC "RemProgActAuth Signal Group : RemProgActAuth MAC";
+BA_ "SysSignalName" SG_ 470 IRemProgActAuthMAC "RemProgActAuthMAC";
+BA_ "CompuMethodName" SG_ 470 IRemProgActAuthAntiRplyCnt "RemProgActAuthAntiRplyCnt";
+BA_ "ISignalName" SG_ 470 IRemProgActAuthAntiRplyCnt "IRemProgActAuthAntiRplyCnt";
+BA_ "LongName" SG_ 470 IRemProgActAuthAntiRplyCnt "RemProgActAuth Signal Group : RemProgActAuth Anti Replay Counter";
+BA_ "SysSignalName" SG_ 470 IRemProgActAuthAntiRplyCnt "RemProgActAuthAntiRplyCnt";
+BA_ "CompuMethodName" SG_ 470 IRESERVED_22D_6 "RESERVED_22D_6";
+BA_ "ISignalName" SG_ 470 IRESERVED_22D_6 "IRESERVED_22D_6";
+BA_ "LongName" SG_ 470 IRESERVED_22D_6 "RemProgActAuth Signal Group : RESERVED_22D_6";
+BA_ "SysSignalName" SG_ 470 IRESERVED_22D_6 "RESERVED_22D_6";
+BA_ "CompuMethodName" SG_ 470 IRESERVED_22D_5 "RESERVED_22D_5";
+BA_ "ISignalName" SG_ 470 IRESERVED_22D_5 "IRESERVED_22D_5";
+BA_ "LongName" SG_ 470 IRESERVED_22D_5 "RemProgActAuth Signal Group : RESERVED_22D_5";
+BA_ "SysSignalName" SG_ 470 IRESERVED_22D_5 "RESERVED_22D_5";
+BA_ "CompuMethodName" SG_ 470 IRESERVED_22D_4 "RESERVED_22D_4";
+BA_ "ISignalName" SG_ 470 IRESERVED_22D_4 "IRESERVED_22D_4";
+BA_ "LongName" SG_ 470 IRESERVED_22D_4 "RemProgActAuth Signal Group : RESERVED_22D_4";
+BA_ "SysSignalName" SG_ 470 IRESERVED_22D_4 "RESERVED_22D_4";
+BA_ "CompuMethodName" SG_ 470 IRESERVED_22D_3 "RESERVED_22D_3";
+BA_ "ISignalName" SG_ 470 IRESERVED_22D_3 "IRESERVED_22D_3";
+BA_ "LongName" SG_ 470 IRESERVED_22D_3 "RemProgActAuth Signal Group : RESERVED_22D_3";
+BA_ "SysSignalName" SG_ 470 IRESERVED_22D_3 "RESERVED_22D_3";
+BA_ "CompuMethodName" SG_ 470 IRESERVED_22D_2 "RESERVED_22D_2";
+BA_ "ISignalName" SG_ 470 IRESERVED_22D_2 "IRESERVED_22D_2";
+BA_ "LongName" SG_ 470 IRESERVED_22D_2 "RemProgActAuth Signal Group : RESERVED_22D_2";
+BA_ "SysSignalName" SG_ 470 IRESERVED_22D_2 "RESERVED_22D_2";
+BA_ "CompuMethodName" SG_ 470 IRESERVED_22D_1 "RESERVED_22D_1";
+BA_ "ISignalName" SG_ 470 IRESERVED_22D_1 "IRESERVED_22D_1";
+BA_ "LongName" SG_ 470 IRESERVED_22D_1 "RemProgActAuth Signal Group : RESERVED_22D_1";
+BA_ "SysSignalName" SG_ 470 IRESERVED_22D_1 "RESERVED_22D_1";
+BA_ "CompuMethodName" SG_ 470 IRmtProgmActvAuthPV "RmtProgmActvAuthPV";
+BA_ "ISignalName" SG_ 470 IRmtProgmActvAuthPV "IRmtProgmActvAuthPV";
+BA_ "LongName" SG_ 470 IRmtProgmActvAuthPV "RemProgActAuth Signal Group : Remote Programming Active Authenticated Protection Value";
+BA_ "SysSignalName" SG_ 470 IRmtProgmActvAuthPV "RmtProgmActvAuthPV";
+BA_ "CompuMethodName" SG_ 470 IRmtProgmActvAuthARC "RmtProgmActvAuthARC";
+BA_ "ISignalName" SG_ 470 IRmtProgmActvAuthARC "IRmtProgmActvAuthARC";
+BA_ "LongName" SG_ 470 IRmtProgmActvAuthARC "RemProgActAuth Signal Group : Remote Programming Active Authenticated Alive Rolling Count";
+BA_ "SysSignalName" SG_ 470 IRmtProgmActvAuthARC "RmtProgmActvAuthARC";
+BA_ "CompuMethodName" SG_ 470 IRmtProgmActvAuth_1 "RmtProgmActvAuth_1";
+BA_ "ISignalName" SG_ 470 IRmtProgmActvAuth_1 "IRmtProgmActvAuth_1";
+BA_ "LongName" SG_ 470 IRmtProgmActvAuth_1 "RemProgActAuth Signal Group : Remote Programming Active Authenticated";
+BA_ "SysSignalName" SG_ 470 IRmtProgmActvAuth_1 "RmtProgmActvAuth_1";
+BA_ "CompuMethodName" SG_ 1361 IUTCDay "UTCDay";
+BA_ "ISignalName" SG_ 1361 IUTCDay "IUTCDay";
+BA_ "LongName" SG_ 1361 IUTCDay "UTC Day";
+BA_ "SysSignalName" SG_ 1361 IUTCDay "UTCDay";
+BA_ "CompuMethodName" SG_ 1361 ICellNWDateTimeAvl "CellNWDateTimeAvl";
+BA_ "ISignalName" SG_ 1361 ICellNWDateTimeAvl "ICellNWDateTimeAvl";
+BA_ "LongName" SG_ 1361 ICellNWDateTimeAvl "Cellular Network Date and Time Available";
+BA_ "SysSignalName" SG_ 1361 ICellNWDateTimeAvl "CellNWDateTimeAvl";
+BA_ "CompuMethodName" SG_ 1361 IUTCYr_Inv "UTCYr_Inv";
+BA_ "GenSigStartValue" SG_ 1361 IUTCYr_Inv 1;
+BA_ "ISignalName" SG_ 1361 IUTCYr_Inv "IUTCYr_Inv";
+BA_ "LongName" SG_ 1361 IUTCYr_Inv "UTC Year Invalid";
+BA_ "SysSignalName" SG_ 1361 IUTCYr_Inv "UTCYr_Inv";
+BA_ "CompuMethodName" SG_ 1361 IUTCSec_Inv "UTCSec_Inv";
+BA_ "GenSigStartValue" SG_ 1361 IUTCSec_Inv 1;
+BA_ "ISignalName" SG_ 1361 IUTCSec_Inv "IUTCSec_Inv";
+BA_ "LongName" SG_ 1361 IUTCSec_Inv "UTC Seconds Invalid";
+BA_ "SysSignalName" SG_ 1361 IUTCSec_Inv "UTCSec_Inv";
+BA_ "CompuMethodName" SG_ 1361 IUTCMth_Inv "UTCMth_Inv";
+BA_ "GenSigStartValue" SG_ 1361 IUTCMth_Inv 1;
+BA_ "ISignalName" SG_ 1361 IUTCMth_Inv "IUTCMth_Inv";
+BA_ "LongName" SG_ 1361 IUTCMth_Inv "UTC Month  Invalid";
+BA_ "SysSignalName" SG_ 1361 IUTCMth_Inv "UTCMth_Inv";
+BA_ "CompuMethodName" SG_ 1361 IUTCMin_Inv "UTCMin_Inv";
+BA_ "GenSigStartValue" SG_ 1361 IUTCMin_Inv 1;
+BA_ "ISignalName" SG_ 1361 IUTCMin_Inv "IUTCMin_Inv";
+BA_ "LongName" SG_ 1361 IUTCMin_Inv "UTC Minutes Invalid";
+BA_ "SysSignalName" SG_ 1361 IUTCMin_Inv "UTCMin_Inv";
+BA_ "CompuMethodName" SG_ 1361 IUTCHrs_Inv "UTCHrs_Inv";
+BA_ "GenSigStartValue" SG_ 1361 IUTCHrs_Inv 1;
+BA_ "ISignalName" SG_ 1361 IUTCHrs_Inv "IUTCHrs_Inv";
+BA_ "LongName" SG_ 1361 IUTCHrs_Inv "UTC Hours  Invalid";
+BA_ "SysSignalName" SG_ 1361 IUTCHrs_Inv "UTCHrs_Inv";
+BA_ "CompuMethodName" SG_ 1361 IUTCDay_Inv "UTCDay_Inv";
+BA_ "GenSigStartValue" SG_ 1361 IUTCDay_Inv 1;
+BA_ "ISignalName" SG_ 1361 IUTCDay_Inv "IUTCDay_Inv";
+BA_ "LongName" SG_ 1361 IUTCDay_Inv "UTC Day Invalid";
+BA_ "SysSignalName" SG_ 1361 IUTCDay_Inv "UTCDay_Inv";
+BA_ "CompuMethodName" SG_ 1361 IUTCHrs "UTCHrs";
+BA_ "ISignalName" SG_ 1361 IUTCHrs "IUTCHrs";
+BA_ "LongName" SG_ 1361 IUTCHrs "UTC Hours";
+BA_ "SysSignalName" SG_ 1361 IUTCHrs "UTCHrs";
+BA_ "CompuMethodName" SG_ 1361 IUTCMth "UTCMth";
+BA_ "ISignalName" SG_ 1361 IUTCMth "IUTCMth";
+BA_ "LongName" SG_ 1361 IUTCMth "UTC Month";
+BA_ "SysSignalName" SG_ 1361 IUTCMth "UTCMth";
+BA_ "CompuMethodName" SG_ 1361 IUTCMin "UTCMin";
+BA_ "ISignalName" SG_ 1361 IUTCMin "IUTCMin";
+BA_ "LongName" SG_ 1361 IUTCMin "UTC Minutes";
+BA_ "SysSignalName" SG_ 1361 IUTCMin "UTCMin";
+BA_ "CompuMethodName" SG_ 1361 IUTCSec "UTCSec";
+BA_ "ISignalName" SG_ 1361 IUTCSec "IUTCSec";
+BA_ "LongName" SG_ 1361 IUTCSec "UTC Seconds";
+BA_ "SysSignalName" SG_ 1361 IUTCSec "UTCSec";
+BA_ "CompuMethodName" SG_ 1361 IUTCYr "UTCYr";
+BA_ "ISignalName" SG_ 1361 IUTCYr "IUTCYr";
+BA_ "LongName" SG_ 1361 IUTCYr "UTC Year";
+BA_ "SysSignalName" SG_ 1361 IUTCYr "UTCYr";
+BA_ "CompuMethodName" SG_ 1361 IEmrgRespSysTyp "EmrgRespSysTyp";
+BA_ "ISignalName" SG_ 1361 IEmrgRespSysTyp "IEmrgRespSysTyp";
+BA_ "LongName" SG_ 1361 IEmrgRespSysTyp "Emergency Response System Type";
+BA_ "SysSignalName" SG_ 1361 IEmrgRespSysTyp "EmrgRespSysTyp";
+BA_ "CompuMethodName" SG_ 1351 ITimeSyncMessage "TimeSyncMessage";
+BA_ "ISignalName" SG_ 1351 ITimeSyncMessage "ITimeSyncMessage";
+BA_ "LongName" SG_ 1351 ITimeSyncMessage "Timestamping Synchronization Message";
+BA_ "SysSignalName" SG_ 1351 ITimeSyncMessage "TimeSyncMessage";
+
+VAL_ 512 IRRDoorAjarSwAct 0 "False" 1 "True";
+VAL_ 512 IRLDoorAjarSwAct 0 "False" 1 "True";
+VAL_ 512 IPDAjrSwAtv 0 "False" 1 "True";
+VAL_ 512 IDrId 0 "Driver_1" 1 "Driver_2" 2 "Driver_3" 3 "Driver_4" 4 "Driver_5" 5 "Driver_6" 6 "Driver_7" 7 "Unknown";
+VAL_ 512 IDDAjrSwAtvM 0 "Don_t_Use_Data" 1 "Use_Data";
+VAL_ 512 IDDAjrSwAtv 0 "False" 1 "True";
+VAL_ 512 IVehMovState_1 0 "Parked" 1 "Neutral" 2 "Forward" 3 "Reverse" 4 "Invalid";
+VAL_ 512 IPDOpSwAtv 0 "False" 1 "True";
+VAL_ 512 IRrClosAjarSwAct 0 "False" 1 "True";
+VAL_ 512 IVhSecNImmoIndRq 0 "No_Indication" 1 "Continuous_Indication" 2 "Flashing_Indication";
+VAL_ 512 IWSWprSwSt 0 "Off" 1 "intermittent" 2 "Low" 3 "High";
+VAL_ 512 IWSWprSt 0 "Depressed_Parked" 1 "Parking_Park_Depress_Park_" 2 "Parked" 3 "Low_Wiping" 4 "High_Wiping" 5 "Stopped" 6 "Outwipe" 7 "Unknown";
+VAL_ 512 IWSWprAct_1 0 "False" 1 "True";
+VAL_ 512 IRrClsrSnwLdIO 0 "False" 1 "True";
+VAL_ 512 IWSWshSwAtv 0 "False" 1 "True";
+VAL_ 512 IWSWprDiagFlt 0 "False" 1 "True";
+VAL_ 512 IHrnActTrg 0 "No_Trigger" 1 "Auto" 2 "Manual" 3 "Reserved";
+VAL_ 512 IHrnAct 0 "False" 1 "True";
+VAL_ 512 IRrWprAct 0 "False" 1 "True";
+VAL_ 512 IIPSnsrSolrAnglFltd 0 "False" 1 "True";
+VAL_ 512 IIPSnsrRwSolrIntFltd 0 "False" 1 "True";
+VAL_ 512 IIPSnsrTpCvrTempFltd 0 "False" 1 "True";
+VAL_ 842 IPDMOpModeCsAvlFlg4 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMOpModeCsAvlFlg3 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMOpModeCsAvlFlg2 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMOpModeCsAvlFlg1 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMOpModeCsStAvl 0 "False" 1 "True";
+VAL_ 842 IPDMOpModeCsCrStVal 0 "No_Value" 1 "SMALL" 2 "Standard" 3 "Maximum" 4 "Assist" 5 "RESERVED_5" 6 "RESERVED_6" 7 "RESERVED_7";
+VAL_ 842 IPDMBrkClsCsAvlFlg1 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMBrkClsCsStAvl 0 "False" 1 "True";
+VAL_ 842 IPDMBrkClsCsCrStVal 0 "No_Value" 1 "Off" 2 "Driver_Door_Only" 3 "RESERVED_3" 4 "RESERVED_4" 5 "RESERVED_5" 6 "RESERVED_6" 7 "RESERVED_7";
+VAL_ 842 IPDMOpModeCsAvlFlg7 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMOpModeCsAvlFlg6 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMOpModeCsAvlFlg5 0 "FALSE" 1 "TRUE";
+VAL_ 842 IDrHndlLRAuthReqd 0 "False" 1 "True";
+VAL_ 842 IDrHndlLFAuthReqd 0 "False" 1 "True";
+VAL_ 842 IPDMBrkClsCsAvlFlg7 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMBrkClsCsAvlFlg6 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMBrkClsCsAvlFlg5 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMBrkClsCsAvlFlg4 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMBrkClsCsAvlFlg3 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPDMBrkClsCsAvlFlg2 0 "FALSE" 1 "TRUE";
+VAL_ 842 IAprchToOpnCsStAvl 0 "False" 1 "True";
+VAL_ 842 IAprchToOpnCsCrStVal 0 "No_Value" 1 "Off" 2 "Driver_Door_Only" 3 "RESERVED_3" 4 "RESERVED_4" 5 "RESERVED_5" 6 "RESERVED_6" 7 "RESERVED_7";
+VAL_ 842 IFlshHndlCmd 0 "flush_handle_no_command" 1 "flush_handle_fold_command" 2 "flush_handle_unfold_command" 3 "Reserved";
+VAL_ 842 IDrHndlRRAuthReqd 0 "False" 1 "True";
+VAL_ 842 IDrHndlRFAuthReqd 0 "False" 1 "True";
+VAL_ 842 IDaytimeTlLghtsCstCurSetVal 0 "SETTING_UNKNOWN" 1 "OFF" 2 "ON" 3 "RESERVED_1" 4 "RESERVED_2" 5 "RESERVED_3" 6 "RESERVED_4" 7 "RESERVED_5";
+VAL_ 842 IAprchToOpnCsAvlFlg7 0 "FALSE" 1 "TRUE";
+VAL_ 842 IAprchToOpnCsAvlFlg6 0 "FALSE" 1 "TRUE";
+VAL_ 842 IAprchToOpnCsAvlFlg5 0 "FALSE" 1 "TRUE";
+VAL_ 842 IAprchToOpnCsAvlFlg4 0 "FALSE" 1 "TRUE";
+VAL_ 842 IAprchToOpnCsAvlFlg3 0 "FALSE" 1 "TRUE";
+VAL_ 842 IAprchToOpnCsAvlFlg2 0 "FALSE" 1 "TRUE";
+VAL_ 842 IAprchToOpnCsAvlFlg1 0 "FALSE" 1 "TRUE";
+VAL_ 842 IDaytimeTlLghtsCstAvlFlg5 0 "FALSE" 1 "TRUE";
+VAL_ 842 IDaytimeTlLghtsCstAvlFlg4 0 "FALSE" 1 "TRUE";
+VAL_ 842 IDaytimeTlLghtsCstAvlFlg3 0 "FALSE" 1 "TRUE";
+VAL_ 842 IDaytimeTlLghtsCstAvlFlg2 0 "FALSE" 1 "TRUE";
+VAL_ 842 IDaytimeTlLghtsCstAvlFlg1 0 "FALSE" 1 "TRUE";
+VAL_ 842 IDaytimeTlLghtsCstStAvl 0 "FALSE" 1 "TRUE";
+VAL_ 842 IPMMiRAPStatus 0 "FALSE" 1 "TRUE";
+VAL_ 842 IRRSSBCfg 0 "False" 1 "True";
+VAL_ 842 IRLSSBdCfg 0 "False" 1 "True";
+VAL_ 842 IRRSSBAval 0 "False" 1 "True";
+VAL_ 842 IRLSSBdAval 0 "False" 1 "True";
+VAL_ 842 IDaytimeTlLghtsCstAvlFlg7 0 "FALSE" 1 "TRUE";
+VAL_ 842 IDaytimeTlLghtsCstAvlFlg6 0 "FALSE" 1 "TRUE";
+VAL_ 1439 IDTCI_DTCTriggered_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_WrnIndTrggrd_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCIUnused1_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCIUnused2_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCIUnused3_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCIUnused4_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCIUnused5_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCIUnused6_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_TF_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_TFTOC_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_PDTC_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_CDTC_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_TNCSLC_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_TFSLC_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_TNCTOC_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_WIR_59F 0 "False" 1 "True";
+VAL_ 1439 IDTCI_DTCFaultType_59F 0 "Not_Supported" 1 "Type_A" 2 "Type_B" 3 "Type_C";
+VAL_ 956 IPrsnlMdStrCstChngSetReq 0 "No_action" 1 "Normal" 2 "Sport" 3 "Comfort" 4 "RESERVED_4" 5 "RESERVED_5" 6 "RESERVED_6" 7 "RESERVED_7";
+VAL_ 956 IPrsnlMdSpnCstChngSetReq 0 "No_action" 1 "Normal" 2 "Sport" 3 "Comfort" 4 "RESERVED_4" 5 "RESERVED_5" 6 "RESERVED_6" 7 "RESERVED_7";
+VAL_ 956 IPrsnlMdEVPedMpCstChngSetReq 0 "No_action" 1 "Normal" 2 "Sport" 3 "Comfort" 4 "Snow_ICE" 5 "Offroad" 6 "RESERVED_6" 7 "RESERVED_7";
+VAL_ 956 IPhnWrlsChrgNFCDetReqSer 0 "No_Action" 1 "Off" 2 "On";
+VAL_ 956 IPhnWrlsChrgSDFReqSer_1 0 "No_Action" 1 "Off" 2 "On";
+VAL_ 956 IPrsnlMdBrkPdlCstChngSetReq 0 "No_action" 1 "Normal" 2 "Sport" 3 "Comfort" 4 "RESERVED_4" 5 "RESERVED_5" 6 "RESERVED_6" 7 "RESERVED_7";
+VAL_ 752 IPhnWrlsChrgNFCDetCrSts 0 "Unknown" 1 "Off" 2 "On";
+VAL_ 752 IPhnWrlsChrgAvl_1 0 "FALSE" 1 "TRUE";
+VAL_ 752 IPhnWrlsChrgCrSts_1 0 "Unknown" 1 "Off" 2 "On";
+VAL_ 752 IWrlsChrgSysChrgStat_1 0 "WCS_Not_Present" 1 "Charging_Inactive" 2 "Charging_Active" 3 "Charging_Complete" 4 "Foreign_Object_Detected" 5 "WCS_Overtemp_Shutdown" 6 "Reserved_1" 7 "Reserved_2";
+VAL_ 752 IPhnLftRmdCrSts 0 "FALSE" 1 "TRUE";
+VAL_ 752 IPhnLftRmdAvl 0 "FALSE" 1 "TRUE";
+VAL_ 752 IPhnWrlsChrgNFCDetAvl 0 "FALSE" 1 "TRUE";
+VAL_ 273 IPMMAccTrmSt 0 "Inactive" 1 "Active";
+VAL_ 273 IRemStrtSt 0 "Inactive" 1 "Active";
+VAL_ 273 IPMMRunCrkTrmSt 0 "Inactive" 1 "Active";
+VAL_ 273 IRmVehStrRq 0 "Remote_Start_Not_Requested" 1 "Remote_Start_Requested";
+VAL_ 273 ISysPwrMd 0 "Off" 1 "Accessory" 2 "Run" 3 "Crank_Request";
+VAL_ 273 ISysPwrMdV 0 "Valid" 1 "Invalid";
+VAL_ 273 IImmblzrPreRelPswdStat 0 "No_Information" 1 "Information_Valid";
+VAL_ 273 IPrkBrkSwAtv 0 "False" 1 "True";
+VAL_ 273 ITrStLgMdAtv 0 "False" 1 "True";
+VAL_ 273 IThrtlPrgrsnReq 0 "Map_A" 1 "Map_B" 2 "Map_C";
+VAL_ 198 IASIRI_Indication05 0 "False" 1 "True";
+VAL_ 198 IASIRI_Indication06 0 "False" 1 "True";
+VAL_ 198 IASIRI_Indication02 0 "False" 1 "True";
+VAL_ 198 IASIRI_Indication07 0 "False" 1 "True";
+VAL_ 198 IASIRI_Indication01 0 "False" 1 "True";
+VAL_ 198 IASIRI_Indication03 0 "False" 1 "True";
+VAL_ 198 IASIRI_Indication08 0 "False" 1 "True";
+VAL_ 198 IASIRI_Indication04 0 "False" 1 "True";
+VAL_ 198 IPTShftLvrLckRqd 0 "False" 1 "True";
+VAL_ 198 IPrplsnSysAtv 0 "False" 1 "True";
+VAL_ 198 IPTWrmgWtToShftIO 0 "False" 1 "True";
+VAL_ 521 IVehSpdAvgDrvnSrc 0 "Transmission_Output_Speed" 1 "Wheel_Speed";
+VAL_ 521 IVehSpdAvgDrvnV_1 0 "Valid" 1 "Invalid";
+VAL_ 470 IRESERVED_22D_6 0 "False" 1 "True";
+VAL_ 470 IRESERVED_22D_5 0 "False" 1 "True";
+VAL_ 470 IRESERVED_22D_4 0 "False" 1 "True";
+VAL_ 470 IRESERVED_22D_3 0 "False" 1 "True";
+VAL_ 470 IRESERVED_22D_2 0 "False" 1 "True";
+VAL_ 470 IRESERVED_22D_1 0 "Off" 1 "Accessory" 2 "Run" 3 "Start_Request" 4 "Propulsion";
+VAL_ 470 IRmtProgmActvAuth_1 0 "False" 1 "True";
+VAL_ 1361 ICellNWDateTimeAvl 0 "FALSE" 1 "TRUE";
+VAL_ 1361 IUTCYr_Inv 0 "FALSE" 1 "TRUE";
+VAL_ 1361 IUTCSec_Inv 0 "FALSE" 1 "TRUE";
+VAL_ 1361 IUTCMth_Inv 0 "FALSE" 1 "TRUE";
+VAL_ 1361 IUTCMin_Inv 0 "FALSE" 1 "TRUE";
+VAL_ 1361 IUTCHrs_Inv 0 "FALSE" 1 "TRUE";
+VAL_ 1361 IUTCDay_Inv 0 "FALSE" 1 "TRUE";
+VAL_ 1361 IUTCMth 0 "Unknown" 1 "January" 2 "February" 3 "March" 4 "April" 5 "May" 6 "June" 7 "July" 8 "August" 9 "September" 10 "October" 11 "November" 12 "December";
+VAL_ 1361 IEmrgRespSysTyp 0 "Unknown" 1 "none" 2 "Onstar" 3 "eCall" 4 "ChevyStar" 5 "ERA" 6 "Generic";
+SIG_GROUP_ 842 IDrHndlSwStat_SG 1 : IDrHndlLFAuthReqd IDrHndlLRAuthReqd IDrHndlRFAuthReqd IDrHndlRRAuthReqd IFlshHndlCmd;
+SIG_GROUP_ 1439 IDTCInfo_59F 1 : IDTCIUnused1_59F IDTCIUnused2_59F IDTCIUnused3_59F IDTCIUnused4_59F IDTCIUnused5_59F IDTCIUnused6_59F IDTCI_CDTC_59F IDTCI_DTCFailType_59F IDTCI_DTCFaultType_59F IDTCI_DTCNumber_59F IDTCI_DTCSource_59F IDTCI_DTCTriggered_59F IDTCI_PDTC_59F IDTCI_TFSLC_59F IDTCI_TFTOC_59F IDTCI_TF_59F IDTCI_TNCSLC_59F IDTCI_TNCTOC_59F IDTCI_WIR_59F IDTCI_WrnIndTrggrd_59F;
+SIG_GROUP_ 273 IPPEIPltGenSt_SG 1 : IImmblzrPreRelPswdStat IImmblzrPreRelPswrd IPMMAccTrmSt IPMMRunCrkTrmSt IPPEIPltGenStAntiRplyCnt IPPEIPltGenStMAC IPrkBrkSwAtv IRemStrtSt IRmVehStrRq IRmVehStrRqARC ISysPwrMd ISysPwrMdARC ISysPwrMdV IThrtlPrgrsnReq ITrStLgMdAtv;
+SIG_GROUP_ 198 IPPEIPrplsnGenSt_SG 1 : IASIRI_Indication01 IASIRI_Indication02 IASIRI_Indication03 IASIRI_Indication04 IASIRI_Indication05 IASIRI_Indication06 IASIRI_Indication07 IASIRI_Indication08 IPPEIPrplsnGenStAntiRplyCnt IPPEIPrplsnGenStMAC IPTShftLvrLckRqd IPTWrmgWtToShftIO IPrplsnSysAtv IPrplsnSysAtvARC;
+SIG_GROUP_ 521 IPPEIVehSpdaDis_SG1 1 : IPPEIVehSpdaDisAntiRplyCnt1 IPPEIVehSpdaDisMAC1 IVehSpdAvgDrvnARC IVehSpdAvgDrvnSrc IVehSpdAvgDrvnV_1 IVehSpdAvgDrvn_1;
+SIG_GROUP_ 470 IRemProgActAuth_SG 1 : IRESERVED_22D_1 IRESERVED_22D_2 IRESERVED_22D_3 IRESERVED_22D_4 IRESERVED_22D_5 IRESERVED_22D_6 IRemProgActAuthAntiRplyCnt IRemProgActAuthMAC IRmtProgmActvAuthARC IRmtProgmActvAuthPV IRmtProgmActvAuth_1;

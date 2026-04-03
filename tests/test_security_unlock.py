@@ -70,7 +70,7 @@ def run_tests(client, runner):
         response = client.request_seed(SECURITY_LEVEL)
         if response and response.positive:
             seed = response.service_data.seed
-            seed_hex = seed.hex() if seed else "empty"
+            seed_hex = format_hex(seed) if seed else "empty"
             runner.end_test(TestStatus.PASS, detail=f"种子: {seed_hex}")
         else:
             runner.end_test(TestStatus.FAIL, error_msg="请求种子响应非正响应")
@@ -99,7 +99,7 @@ def run_tests(client, runner):
             return
 
         key = compute_key_via_dll(seed, SECURITY_LEVEL)
-        runner.end_test(TestStatus.PASS, detail=f"密钥: {key.hex()}")
+        runner.end_test(TestStatus.PASS, detail=f"密钥: {format_hex(key)}")
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
         return

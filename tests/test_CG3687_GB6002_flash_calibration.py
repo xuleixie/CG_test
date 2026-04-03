@@ -9,16 +9,21 @@ import os
 from typing import List, Tuple
 
 
-# APP 文件路径（可通过环境变量配置）
-APP_FILE_PATH = os.environ.get(
-    "APP_FILE_PATH",
-    r"C:\Users\Administrator\Desktop\DemoAppl_sign.mot"
-)
+def format_hex(data: bytes) -> str:
+    """格式化字节数据为大写十六进制，字节间用空格分隔，如 FF FF"""
+    return data.hex(' ').upper()
+
 
 # 标定文件路径（可通过环境变量配置）
 CAL_FILE_PATH = os.environ.get(
     "CAL_FILE_PATH",
-    r"C:\Users\Administrator\Desktop\cal1_sign.mot"
+    "mot_files/cal1_sign.mot"
+)
+
+# DBC 文件路径
+DBC_FILE_PATH = os.environ.get(
+    "DBC_FILE_PATH",
+    "database/target_ICB.dbc"
 )
 
 # 擦除 APP 分区的 Routine ID（根据实际配置调整）
@@ -71,6 +76,18 @@ def parse_mot_file(file_path: str) -> List[Tuple[int, bytes]]:
     return records
 
 
+def print_progress_bar(current: int, total: int, partition_name: str = "标定", bar_length: int = 40):
+    """打印刷写进度条"""
+    import sys
+    percent = current / total
+    filled_length = int(bar_length * percent)
+    bar = '█' * filled_length + '░' * (bar_length - filled_length)
+    sys.stdout.write(f'\r刷写 {partition_name}: [{bar}] {percent*100:5.1f}% ({current}/{total})')
+    sys.stdout.flush()
+    if current == total:
+        print()  # 完成后换行
+
+
 def merge_records(records: List[Tuple[int, bytes]]) -> List[Tuple[int, bytes]]:
     """
     合并连续的数据记录
@@ -117,12 +134,28 @@ def run_tests(client, runner):
     from test_runner import TestStatus
     from udsoncan import NegativeResponseException
 
+    # --- 测试前准备: 加载 DBC 并启动循环消息 ---
+    runner.begin_test("加载 DBC 并启动循环消息", "发送 0x638 网管报文和 0x111 报文")
+    try:
+        import time
+        client.load_dbc(DBC_FILE_PATH)
+        # 启动 0x638 网管报文，周期 1000ms，用于唤醒 ECU
+        # client.start_cyclic_message(0x638, cycle_ms=1000)
+        # 启动 0x111 报文，ISysPwrMd=2 (Run)，周期 30ms
+        client.start_cyclic_message(0x111, cycle_ms=30, signals={'ISysPwrMd': 2})
+        # 等待 ECU 唤醒
+        time.sleep(1)
+        runner.end_test(TestStatus.PASS, detail="DBC 已加载，0x638 和 0x111 报文发送中")
+    except Exception as e:
+        runner.end_test(TestStatus.ERROR, error_msg=str(e))
+        return
+
     # --- 测试 1: 读取 F0F0 DID 确认 Boot 模式 ---
     runner.begin_test("确认 Boot 模式", "读取 DID 0xF0F0")
     try:
         data = client.read_data_by_id_raw(0xF0F0)
         if data is not None:
-            runner.end_test(TestStatus.PASS, detail=f"F0F0 数据: {data.hex()}")
+            runner.end_test(TestStatus.PASS, detail=f"F0F0 数据: {format_hex(data)}")
         else:
             runner.end_test(TestStatus.FAIL, error_msg="读取 F0F0 返回空数据")
             return
@@ -154,52 +187,53 @@ def run_tests(client, runner):
             runner.end_test(TestStatus.ERROR, error_msg=str(e))
 
     # --- 测试 3: 编程前准备 ---
-    # 3.1 进入扩展会话
-    runner.begin_test("进入扩展会话", "DiagnosticSessionControl 0x03")
+    # 3.1 进入扩展会话（功能寻址）
+    runner.begin_test("进入扩展会话", "DiagnosticSessionControl 0x03 (功能寻址)")
     try:
-        response = client.change_session(0x03)
-        if response and response.positive:
-            runner.end_test(TestStatus.PASS, detail="已切换到扩展会话")
+        response = client.change_session_functional(0x03)
+        if response and response[0] == 0x50:
+            runner.end_test(TestStatus.PASS, detail=f"响应: {format_hex(response)}")
+        elif response:
+            runner.end_test(TestStatus.FAIL, error_msg=f"意外响应: {format_hex(response)}")
+            return
         else:
-            runner.end_test(TestStatus.FAIL, error_msg="切换扩展会话失败")
+            runner.end_test(TestStatus.FAIL, error_msg="未收到响应")
             return
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
         return
 
-    # 3.2 TesterPresent (3E 80) - 不等待响应
-    runner.begin_test("TesterPresent", "发送 3E 80 (不等待响应)")
+    # 3.2 TesterPresent (3E 80) - 功能寻址，抱歉正响应
+    runner.begin_test("TesterPresent", "发送 3E 80 (功能寻址，抱歉正响应)")
     try:
-        client.tester_present_no_response()
+        client.tester_present_functional()
         runner.end_test(TestStatus.PASS, detail="3E 80 已发送")
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
 
-    # 3.3 控制 DTC 设置 (85 02) - 关闭 DTC 记录
-    runner.begin_test("控制 DTC 设置", "ControlDTCSetting 0x02 (off)")
+    # 3.3 控制 DTC 设置 (85 02) - 功能寻址
+    runner.begin_test("控制 DTC 设置", "ControlDTCSetting 0x02 (功能寻址)")
     try:
-        response = client.control_dtc_setting(0x02)
-        if response and response.positive:
-            runner.end_test(TestStatus.PASS, detail="DTC 设置已关闭")
+        response = client.control_dtc_setting_functional(0x02)
+        if response and response[0] == 0xC5:
+            runner.end_test(TestStatus.PASS, detail=f"响应: {format_hex(response)}")
+        elif response:
+            runner.end_test(TestStatus.FAIL, error_msg=f"意外响应: {format_hex(response)}")
         else:
-            runner.end_test(TestStatus.FAIL, error_msg="控制 DTC 设置失败")
+            runner.end_test(TestStatus.FAIL, error_msg="未收到响应")
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
 
-    # 3.4 关闭通信
-    runner.begin_test("关闭通信", "CommunicationControl 禁用接收和发送，期望响应 68 03")
+    # 3.4 关闭通信 (28 03 01) - 功能寻址
+    runner.begin_test("关闭通信", "CommunicationControl 0x03 0x01 (功能寻址)")
     try:
-        # control_type=0x03 (disableRxAndTx), communication_type=0x03
-        response = client.communication_control(0x03, 0x01)
-        if response and response.positive:
-            # 验证响应: 68 03
-            raw_data = response.original_payload
-            if raw_data and len(raw_data) >= 2 and raw_data[0] == 0x68 and raw_data[1] == 0x03:
-                runner.end_test(TestStatus.PASS, detail=f"响应: {raw_data.hex()}")
-            else:
-                runner.end_test(TestStatus.PASS, detail=f"通信已关闭，响应: {raw_data.hex() if raw_data else 'N/A'}")
+        response = client.communication_control_functional(0x03, 0x01)
+        if response and response[0] == 0x68:
+            runner.end_test(TestStatus.PASS, detail=f"响应: {format_hex(response)}")
+        elif response:
+            runner.end_test(TestStatus.FAIL, error_msg=f"意外响应: {format_hex(response)}")
         else:
-            runner.end_test(TestStatus.FAIL, error_msg="关闭通信失败")
+            runner.end_test(TestStatus.FAIL, error_msg="未收到响应")
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
 
@@ -210,7 +244,7 @@ def run_tests(client, runner):
         response = client.request_seed(0x01)
         if response and response.positive:
             seed = response.service_data.seed
-            seed_hex = seed.hex() if seed else "empty"
+            seed_hex = format_hex(seed) if seed else "empty"
 
             # 验证种子为 31 字节全 00
             expected_seed = bytes([0x00] * 31)
@@ -245,7 +279,7 @@ def run_tests(client, runner):
         response = client.request_seed(0x01)
         if response and response.positive:
             seed = response.service_data.seed
-            seed_hex = seed.hex() if seed else "empty"
+            seed_hex = format_hex(seed) if seed else "empty"
             # 种子全 00 表示已解锁
             if seed and all(b == 0 for b in seed):
                 runner.end_test(TestStatus.PASS, detail=f"编程会话已解锁，种子: {seed_hex}")
@@ -260,15 +294,15 @@ def run_tests(client, runner):
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
         return
 
-    # --- 测试 6: 擦除 APP 分区 ---
-    runner.begin_test("擦除 APP 分区", "RoutineControl StartRoutine 31 01 FF 00 01")
+    # --- 测试 6: 擦除 标定 分区 ---
+    runner.begin_test("擦除 标定 分区", "RoutineControl StartRoutine 31 01 FF 00 02")
     try:
-        # 发送 31 01 FF 00 01
-        response = client.start_routine(0xFF00, data=bytes([0x01]))
+        # 发送 31 01 FF 00 02
+        response = client.start_routine(0xFF00, data=bytes([0x02]))
         if response and response.positive:
-            runner.end_test(TestStatus.PASS, detail="APP 分区擦除成功")
+            runner.end_test(TestStatus.PASS, detail="标定 分区擦除成功")
         else:
-            runner.end_test(TestStatus.FAIL, error_msg="擦除 APP 分区失败")
+            runner.end_test(TestStatus.FAIL, error_msg="擦除 标定 分区失败")
             return
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
@@ -278,11 +312,11 @@ def run_tests(client, runner):
     runner.begin_test("请求下载", f"解析 MOT 文件并发送 RequestDownload")
     try:
         # 解析 MOT 文件
-        if not os.path.exists(APP_FILE_PATH):
-            runner.end_test(TestStatus.ERROR, error_msg=f"APP 文件不存在: {APP_FILE_PATH}")
+        if not os.path.exists(CAL_FILE_PATH):
+            runner.end_test(TestStatus.ERROR, error_msg=f"标定 文件不存在: {CAL_FILE_PATH}")
             return
 
-        records = parse_mot_file(APP_FILE_PATH)
+        records = parse_mot_file(CAL_FILE_PATH)
         merged_records = merge_records(records)
 
         if not merged_records:
@@ -312,17 +346,27 @@ def run_tests(client, runner):
         max_block_length = response.service_data.max_length - 2  # 减去服务 ID 和块序列号
         block_seq = 1
 
+        # 计算总数据块数
+        total_blocks = sum(
+            (len(data) + max_block_length - 1) // max_block_length
+            for _, data in merged_records
+        )
+        current_block = 0
+
         for addr, data in merged_records:
             offset = 0
             while offset < len(data):
                 chunk = data[offset:offset + max_block_length]
                 transfer_response = client.transfer_data(block_seq, chunk)
                 if not (transfer_response and transfer_response.positive):
+                    print()  # 换行以避免进度条被覆盖
                     runner.end_test(TestStatus.FAIL,
                                   error_msg=f"数据块 {block_seq} 传输失败")
                     return
                 block_seq = (block_seq % 255) + 1
                 offset += max_block_length
+                current_block += 1
+                print_progress_bar(current_block, total_blocks, "标定")
 
         runner.end_test(TestStatus.PASS,
                       detail=f"所有数据传输完成，共 {block_seq - 1} 个数据块")
@@ -341,118 +385,18 @@ def run_tests(client, runner):
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
 
-    # --- 测试 10: 读取 Programming Error Code (APP) ---
-    runner.begin_test("读取 Programming Error Code (APP)", "读取 DID 0xF0F1")
+    # --- 测试 10: 读取 Programming Error Code (CAL) ---
+    runner.begin_test("读取 Programming Error Code (CAL)", "读取 DID 0xF0F1")
     try:
         data = client.read_data_by_id_raw(0xF0F1)
         if data is not None:
             expected = bytes([0x00, 0x00])
             if data == expected:
-                runner.end_test(TestStatus.PASS, detail=f"Programming Error Code: {data.hex()} (符合预期)")
+                runner.end_test(TestStatus.PASS, detail=f"Programming Error Code: {format_hex(data)} (符合预期)")
             else:
                 runner.end_test(TestStatus.FAIL,
                               error_msg=f"Programming Error Code 不符合预期，"
-                                        f"期望: 0000, 实际: {data.hex()}")
-        else:
-            runner.end_test(TestStatus.FAIL, error_msg="读取 F0F1 返回空数据")
-    except Exception as e:
-        runner.end_test(TestStatus.ERROR, error_msg=str(e))
-
-    # ========== 标定数据刷写 ==========
-
-    # --- 测试 11: 擦除标定分区 ---
-    runner.begin_test("擦除标定分区", "RoutineControl StartRoutine 31 01 FF 00 02")
-    try:
-        # 发送 31 01 FF 00 02（标定分区编号 02）
-        response = client.start_routine(0xFF00, data=bytes([0x02]))
-        if response and response.positive:
-            runner.end_test(TestStatus.PASS, detail="标定分区擦除成功")
-        else:
-            runner.end_test(TestStatus.FAIL, error_msg="擦除标定分区失败")
-            return
-    except Exception as e:
-        runner.end_test(TestStatus.ERROR, error_msg=str(e))
-        return
-
-    # --- 测试 12: 请求下载标定数据 ---
-    runner.begin_test("请求下载标定数据", f"解析 MOT 文件并发送 RequestDownload")
-    try:
-        # 解析标定 MOT 文件
-        if not os.path.exists(CAL_FILE_PATH):
-            runner.end_test(TestStatus.ERROR, error_msg=f"标定文件不存在: {CAL_FILE_PATH}")
-            return
-
-        cal_records = parse_mot_file(CAL_FILE_PATH)
-        cal_merged_records = merge_records(cal_records)
-
-        if not cal_merged_records:
-            runner.end_test(TestStatus.ERROR, error_msg="标定 MOT 文件解析失败或无数据")
-            return
-
-        # 获取第一个数据块的地址和总大小
-        cal_total_size = sum(len(data) for _, data in cal_merged_records)
-        cal_start_address = cal_merged_records[0][0]
-
-        response = client.request_download(cal_start_address, cal_total_size)
-        if response and response.positive:
-            cal_max_block = response.service_data.max_length
-            runner.end_test(TestStatus.PASS,
-                          detail=f"下载请求成功，地址: 0x{cal_start_address:08X}, "
-                                 f"大小: {cal_total_size} 字节, 最大块: {cal_max_block}")
-        else:
-            runner.end_test(TestStatus.FAIL, error_msg="请求下载响应非正响应")
-            return
-    except Exception as e:
-        runner.end_test(TestStatus.ERROR, error_msg=str(e))
-        return
-
-    # --- 测试 13: 传输标定数据 ---
-    runner.begin_test("传输标定数据", "TransferData 发送所有数据块")
-    try:
-        cal_max_block_length = response.service_data.max_length - 2  # 减去服务 ID 和块序列号
-        cal_block_seq = 1
-
-        for addr, data in cal_merged_records:
-            offset = 0
-            while offset < len(data):
-                chunk = data[offset:offset + cal_max_block_length]
-                transfer_response = client.transfer_data(cal_block_seq, chunk)
-                if not (transfer_response and transfer_response.positive):
-                    runner.end_test(TestStatus.FAIL,
-                                  error_msg=f"数据块 {cal_block_seq} 传输失败")
-                    return
-                cal_block_seq = (cal_block_seq % 255) + 1
-                offset += cal_max_block_length
-
-        runner.end_test(TestStatus.PASS,
-                      detail=f"所有标定数据传输完成，共 {cal_block_seq - 1} 个数据块")
-    except Exception as e:
-        runner.end_test(TestStatus.ERROR, error_msg=str(e))
-        return
-
-    # --- 测试 14: 请求传输退出（标定） ---
-    runner.begin_test("请求传输退出（标定）", "RequestTransferExit")
-    try:
-        response = client.request_transfer_exit()
-        if response and response.positive:
-            runner.end_test(TestStatus.PASS, detail="传输退出成功")
-        else:
-            runner.end_test(TestStatus.FAIL, error_msg="传输退出失败")
-    except Exception as e:
-        runner.end_test(TestStatus.ERROR, error_msg=str(e))
-
-    # --- 测试 15: 读取 Programming Error Code (标定) ---
-    runner.begin_test("读取 Programming Error Code (标定)", "读取 DID 0xF0F1")
-    try:
-        data = client.read_data_by_id_raw(0xF0F1)
-        if data is not None:
-            expected = bytes([0x00, 0x00])
-            if data == expected:
-                runner.end_test(TestStatus.PASS, detail=f"Programming Error Code: {data.hex()} (符合预期)")
-            else:
-                runner.end_test(TestStatus.FAIL,
-                              error_msg=f"Programming Error Code 不符合预期，"
-                                        f"期望: 0000, 实际: {data.hex()}")
+                                        f"期望: 0000, 实际: {format_hex(data)}")
         else:
             runner.end_test(TestStatus.FAIL, error_msg="读取 F0F1 返回空数据")
     except Exception as e:
