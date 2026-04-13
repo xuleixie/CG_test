@@ -35,6 +35,8 @@ class TestCase:
 class TestResult:
     """整体测试结果"""
     script_name: str = ""
+    test_title: str = "测试报告"  # 测试报告标题
+    preconditions: List[str] = field(default_factory=list)  # 测试前提条件
     cases: List[TestCase] = field(default_factory=list)
     start_time: float = 0.0
     end_time: float = 0.0
@@ -147,7 +149,8 @@ class TestRunner:
         }[status]
         logger.info(f"[TEST] {status_icon}: {self._current_case.name} "
                      f"({self._current_case.duration:.2f}s)")
-        if error_msg:
+        # 只有失败或错误时才打印错误信息
+        if error_msg and status in (TestStatus.FAIL, TestStatus.ERROR):
             logger.error(f"  错误: {error_msg}")
 
         self._current_case = None

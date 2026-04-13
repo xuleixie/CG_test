@@ -34,6 +34,9 @@ def run_tests(client, runner):
     from test_runner import TestStatus
     from udsoncan import NegativeResponseException
 
+    # 设置测试报告标题
+    runner.result.test_title = "GB6002 ECU Processing Modes 从应用模式切换到Boot模式测试"
+
     # 用于保存请求到的 key 值
     computed_key = None
 

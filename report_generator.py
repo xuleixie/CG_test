@@ -42,6 +42,19 @@ class ReportGenerator:
 
         status_class = "success" if result.success else "failure"
         overall = "ALL PASSED" if result.success else "HAS FAILURES"
+        
+        # 测试报告标题
+        report_title = result.test_title if result.test_title else "诊断测试报告"
+        
+        # 测试前提条件
+        preconditions_html = ""
+        if result.preconditions:
+            preconditions_items = "".join(f"<li>{self._escape(p)}</li>" for p in result.preconditions)
+            preconditions_html = f"""
+    <div class="preconditions">
+        <h3>测试前提条件</h3>
+        <ul>{preconditions_items}</ul>
+    </div>"""
 
         rows = ""
         for i, case in enumerate(result.cases, 1):
@@ -71,7 +84,7 @@ class ReportGenerator:
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>诊断测试报告 - {start_str}</title>
+<title>{report_title} - {start_str}</title>
 <style>
     * {{ margin: 0; padding: 0; box-sizing: border-box; }}
     body {{ font-family: "Microsoft YaHei", Arial, sans-serif; background: #f5f5f5; padding: 20px; }}
@@ -93,6 +106,10 @@ class ReportGenerator:
     .card-error {{ background: #fff3e0; color: #e65100; }}
     .card-skip {{ background: #f3e5f5; color: #7b1fa2; }}
     .card-time {{ background: #e0f2f1; color: #00695c; }}
+    .preconditions {{ padding: 16px 32px; background: #fffde7; border-bottom: 1px solid #eee; }}
+    .preconditions h3 {{ font-size: 14px; color: #f57f17; margin-bottom: 10px; }}
+    .preconditions ul {{ margin-left: 20px; color: #555; font-size: 13px; }}
+    .preconditions li {{ margin-bottom: 6px; }}
     .info {{ padding: 16px 32px; font-size: 13px; color: #666; border-bottom: 1px solid #eee; }}
     .info span {{ margin-right: 24px; }}
     table {{ width: 100%; border-collapse: collapse; }}
@@ -112,8 +129,8 @@ class ReportGenerator:
 <body>
 <div class="container">
     <div class="header {status_class}">
-        <h1>诊断测试报告</h1>
-        <p>{overall} | {result.total} 个用例 | 耗时 {result.duration:.2f}s</p>
+        <h1>{report_title}</h1>
+        <p>{overall} | {result.total} 个步骤 | 耗时 {result.duration:.2f}s</p>
     </div>
     <div class="summary">
         <div class="summary-card card-total">
@@ -134,7 +151,7 @@ class ReportGenerator:
         <div class="summary-card card-time">
             <div class="label">耗时</div><div class="value">{result.duration:.1f}s</div>
         </div>
-    </div>
+    </div>{preconditions_html}
     <div class="info">
         <span>脚本: {self._escape(result.script_name)}</span>
         <span>开始: {start_str}</span>
@@ -144,7 +161,7 @@ class ReportGenerator:
         <thead>
             <tr>
                 <th>#</th>
-                <th>测试用例</th>
+                <th>测试步骤</th>
                 <th>描述</th>
                 <th>状态</th>
                 <th>耗时</th>
@@ -154,7 +171,7 @@ class ReportGenerator:
         <tbody>{rows}
         </tbody>
     </table>
-    <div class="footer">诊断测试报告 | 生成时间: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}</div>
+    <div class="footer">{report_title} | 生成时间: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}</div>
 </div>
 </body>
 </html>"""
