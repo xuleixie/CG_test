@@ -47,12 +47,28 @@ DIAG_SECURITY_LEVEL=0x01 DIAG_SEEDKEY_DLL=/path/to/dll python cli.py tests/test_
 所有测试脚本必须遵循：
 
 ```python
-def run_tests(client: DiagnosticClient, runner: TestRunner):
+def run_tests(client, runner):
     """测试入口点 — 由 TestRunner 调用"""
-    
-    # 使用 runner.run_test() 执行测试用例
-    runner.run_test("测试名称", test_function, client)
+    from test_runner import TestStatus
+
+    # 设置报告元数据（可选）
+    runner.result.test_title = "测试报告标题"
+    runner.result.test_description = "测试说明"
+    runner.result.preconditions = ["前置条件1", "前置条件2"]
+
+    # 每个测试用例用 begin_test/end_test 包裹
+    runner.begin_test("测试用例名称", "描述")
+    try:
+        response = client.some_service()
+        if response and response.positive:
+            runner.end_test(TestStatus.PASS, detail="成功详情")
+        else:
+            runner.end_test(TestStatus.FAIL, error_msg="失败原因")
+    except Exception as e:
+        runner.end_test(TestStatus.ERROR, error_msg=str(e))
 ```
+
+> **注意**：`runner.run_test()` 不存在，必须使用 `begin_test()` / `end_test()` 对。
 
 ### MOT 文件处理 (Motorola S-Record)
 
@@ -69,7 +85,7 @@ def merge_records(records: List[Tuple[int, bytes]]) -> List[Tuple[int, bytes]]:
 | 类型 | 地址格式 | 示例 |
 |------|----------|------|
 | 功能寻址 | `0x10DBFEF1` | 广播请求 |
-| 物理响应 | `0x18DA` + Tester_SA + ECU_SA | `0x18DAF1BE` (SA=0xF1, TA=0xBE) |
+| 物理响应 | `0x14DA` + Tester_SA + ECU_SA | `0x14DAF1BE` (SA=0xF1, TA=0xBE) |
 
 ## 会话类型
 
@@ -132,3 +148,9 @@ tests/         — 测试脚本
 - 错误信息使用中文
 - 测试结果状态：`PASS`, `FAIL`, `ERROR`, `SKIP`
 - 文件编码：UTF-8
+- 安全密钥模块：始终从 `seedkey_helper` 导入（`from seedkey_helper import compute_key_via_dll`），部分旧测试文件中错误使用了 `security_key` 模块名
+
+## 详细文档
+
+- 命令行用法详见 [docs/测试命令手册.md](../docs/测试命令手册.md)
+- 刷写测试用例描述详见 [test_case_desc/test_GB6002_Gen_Boot_Requirements.md](../test_case_desc/test_GB6002_Gen_Boot_Requirements.md)

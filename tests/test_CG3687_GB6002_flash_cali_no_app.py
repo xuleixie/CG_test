@@ -9,6 +9,7 @@ import os
 import sys
 sys.path.insert(0, '.')
 from seedkey_helper import compute_key_via_dll, SECURITY_LEVEL
+from diagnostic import quiet_transfer_logs
 from typing import List, Tuple
 
 
@@ -184,20 +185,21 @@ def flash_data(client, runner, file_path: str, partition_id: int, partition_name
         )
         current_block = 0
 
-        for addr, data in merged_records:
-            offset = 0
-            while offset < len(data):
-                chunk = data[offset:offset + max_block_length]
-                transfer_response = client.transfer_data(block_seq, chunk)
-                if not (transfer_response and transfer_response.positive):
-                    print()  # 换行以避免进度条被覆盖
-                    runner.end_test(TestStatus.FAIL,
-                                  error_msg=f"数据块 {block_seq} 传输失败")
-                    return False
-                block_seq = (block_seq % 255) + 1
-                offset += max_block_length
-                current_block += 1
-                print_progress_bar(current_block, total_blocks, partition_name)
+        with quiet_transfer_logs():
+            for addr, data in merged_records:
+                offset = 0
+                while offset < len(data):
+                    chunk = data[offset:offset + max_block_length]
+                    transfer_response = client.transfer_data(block_seq, chunk)
+                    if not (transfer_response and transfer_response.positive):
+                        print()  # 换行以避免进度条被覆盖
+                        runner.end_test(TestStatus.FAIL,
+                                      error_msg=f"数据块 {block_seq} 传输失败")
+                        return False
+                    block_seq = (block_seq % 255) + 1
+                    offset += max_block_length
+                    current_block += 1
+                    print_progress_bar(current_block, total_blocks, partition_name)
 
         runner.end_test(TestStatus.PASS,
                       detail=f"所有{partition_name}数据传输完成，共 {block_seq - 1} 个数据块")

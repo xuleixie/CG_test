@@ -4,7 +4,9 @@
 """
 
 import time
+import logging
 import threading
+from contextlib import contextmanager
 from typing import Optional, List, Dict
 from loguru import logger
 import can
@@ -17,6 +19,28 @@ from udsoncan.common.MemoryLocation import MemoryLocation
 
 from isotp import Address, NotifierBasedCanStack, AddressingMode
 import queue
+
+
+@contextmanager
+def quiet_transfer_logs():
+    """临时抑制 udsoncan / isotp / diagnostic 模块的日志输出。
+
+    用于刷写过程中数据块传输循环，避免每个块都打印日志，
+    保持控制台只显示进度条。
+    """
+    uds_logger = logging.getLogger("udsoncan")
+    isotp_logger = logging.getLogger("isotp")
+    old_uds_level = uds_logger.level
+    old_isotp_level = isotp_logger.level
+    uds_logger.setLevel(logging.WARNING)
+    isotp_logger.setLevel(logging.WARNING)
+    logger.disable("diagnostic")
+    try:
+        yield
+    finally:
+        uds_logger.setLevel(old_uds_level)
+        isotp_logger.setLevel(old_isotp_level)
+        logger.enable("diagnostic")
 
 
 class FunctionalResponseListener(can.Listener):
@@ -116,6 +140,14 @@ class DiagnosticClient:
                 app_name=self.app_name,
                 fd=False,
             )
+            # self.bus = can.interface.Bus(
+            #     bustype='cbox',
+            #     channel=6,
+            #     bitrate=self.bitrate,
+            #     app_name=self.app_name,
+            #     ip='10.10.10.147',  # CBOX 设备 IP 地址
+            #     fd=False,
+            # )
             logger.success(f"CAN 总线连接成功: Channel {self.channel}")
 
             # ISO-TP 地址 - 使用 Normal_29bits 手动指定 CAN ID
