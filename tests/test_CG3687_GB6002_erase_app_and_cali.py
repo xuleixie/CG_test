@@ -349,11 +349,6 @@ def run_tests(client, runner):
         runner.begin_test("计算安全密钥", f"通过 DLL 计算密钥")
         key = None
         try:
-            if not SEEDKEY_DLL_PATH:
-                runner.end_test(TestStatus.SKIP,
-                                detail="未配置 DIAG_SEEDKEY_DLL 环境变量，跳过密钥计算")
-                return
-
             key = compute_key_via_dll(seed, SECURITY_LEVEL)
             runner.end_test(TestStatus.PASS, detail=f"密钥: {format_hex(key)}")
         except Exception as e:

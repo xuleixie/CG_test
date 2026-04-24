@@ -1,12 +1,15 @@
 """
 诊断测试命令行应用
 用法:
-    python cli.py <script> [script2 ...] [--report] [--output DIR] [--channel N] [--sa ADDR] [--ta ADDR]
+    python cli.py <script> [script2 ...] [--report] [--output DIR] [--channel N] [--sa ADDR] [--ta ADDR] [-n N] [--stop-on-fail]
 
 示例:
     python cli.py tests/test_security_unlock.py
     python cli.py tests/test_security_unlock.py -r -o ./reports
     python cli.py tests/test_flash_app.py tests/test_flash_cali.py -r
+    # 压力测试：刷写脚本重复执行 50 次
+    python cli.py tests/test_CG3687_GB6002_flash_app.py -n 50 -r
+    python cli.py tests/test_CG3687_GB6002_flash_app.py -n 50 --stop-on-fail -r
 """
 
 import argparse
@@ -62,6 +65,18 @@ def parse_args():
         default=0xBE,
         help="目标地址 (默认: 0xBE)",
     )
+    parser.add_argument(
+        "-n", "--repeat",
+        type=int,
+        default=1,
+        help="每个脚本重复执行的次数，用于压力测试 (默认: 1)",
+    )
+    parser.add_argument(
+        "--stop-on-fail",
+        action="store_true",
+        default=False,
+        help="重复执行时遇到失败立即停止 (默认: 继续执行剩余轮次)",
+    )
     return parser.parse_args()
 
 
@@ -74,8 +89,12 @@ def main():
             logger.error(f"脚本文件不存在: {script}")
             sys.exit(1)
 
+    if args.repeat < 1:
+        logger.error(f"--repeat 必须 >= 1，当前值: {args.repeat}")
+        sys.exit(1)
+
     logger.info(f"配置: channel={args.channel}, SA=0x{args.sa:02X}, TA=0x{args.ta:02X}")
-    logger.info(f"将执行 {len(args.scripts)} 个测试脚本")
+    logger.info(f"将执行 {len(args.scripts)} 个测试脚本，每个重复 {args.repeat} 次")
 
     # 延迟导入 DiagnosticClient（依赖 python-can / udsoncan / python-isotp）
     try:
@@ -95,13 +114,40 @@ def main():
     runner = TestRunner(client)
     all_results = []
     all_success = True
-    
+    pass_count = 0
+    fail_count = 0
+    stop_requested = False
+
     for script in args.scripts:
-        logger.info(f"执行脚本: {script}")
-        result = runner.run_script(script)
-        all_results.append(result)
-        if not result.success:
-            all_success = False
+        if stop_requested:
+            break
+        for iteration in range(1, args.repeat + 1):
+            if args.repeat > 1:
+                logger.info(f"========== 执行脚本: {script} (第 {iteration}/{args.repeat} 轮) ==========")
+            else:
+                logger.info(f"执行脚本: {script}")
+            result = runner.run_script(script)
+            # 标注轮次，便于报告区分
+            if args.repeat > 1:
+                result.script_name = f"{script} [#{iteration}/{args.repeat}]"
+            all_results.append(result)
+            if result.success:
+                pass_count += 1
+            else:
+                fail_count += 1
+                all_success = False
+                if args.stop_on_fail:
+                    logger.warning(f"--stop-on-fail 已启用，第 {iteration} 轮失败，停止后续执行")
+                    stop_requested = True
+                    break
+
+    # 压力测试汇总
+    if args.repeat > 1:
+        total_runs = pass_count + fail_count
+        logger.info(f"========== 压力测试汇总 ==========")
+        logger.info(f"总轮次: {total_runs} | 通过: {pass_count} | 失败: {fail_count}")
+        if total_runs > 0:
+            logger.info(f"成功率: {pass_count / total_runs * 100:.2f}%")
 
     # 生成报告（合并所有结果）
     if args.report:

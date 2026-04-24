@@ -75,7 +75,7 @@ class DiagnosticClient:
     """UDS 诊断客户端（基于 udsoncan）"""
 
     def __init__(self, channel: int = 0, bitrate: int = 500000,
-                 app_name: str = 'CANalyzer',
+                 app_name: str = 'CANoe',
                  source_address: int = 0xF1, target_address: int = 0xBE):
         self.channel = channel
         self.bitrate = bitrate
@@ -97,9 +97,11 @@ class DiagnosticClient:
 
         # DBC 和循环消息相关
         self._dbc: Optional[cantools.database.Database] = None
-        self._cyclic_tasks: Dict[int, threading.Thread] = {}
-        self._cyclic_stop_events: Dict[int, threading.Event] = {}
-        self._cyclic_data: Dict[int, bytearray] = {}
+        self._dbc_path: Optional[str] = None
+        # 由 python-can 调度的周期任务（方案 B）
+        self._cyclic_tasks: Dict[int, can.broadcastmanager.CyclicSendTaskABC] = {}
+        self._cyclic_messages: Dict[int, can.Message] = {}
+        self._cyclic_periods: Dict[int, float] = {}
 
         self.client_config = ClientConfig(
             exception_on_negative_response=True,
@@ -133,21 +135,21 @@ class DiagnosticClient:
         """连接到 ECU (Vector + NormalFixed_29bits)"""
         try:
             # 创建 Vector CAN 总线
-            self.bus = can.interface.Bus(
-                bustype='vector',
-                channel=self.channel,
-                bitrate=self.bitrate,
-                app_name=self.app_name,
-                fd=False,
-            )
             # self.bus = can.interface.Bus(
-            #     bustype='cbox',
-            #     channel=6,
+            #     bustype='vector',
+            #     channel=self.channel,
             #     bitrate=self.bitrate,
-            #     app_name=self.app_name,
-            #     ip='10.10.10.147',  # CBOX 设备 IP 地址
+            #     # app_name=self.app_name,
             #     fd=False,
             # )
+            self.bus = can.interface.Bus(
+                bustype='cbox',
+                channel=6,
+                bitrate=self.bitrate,
+                app_name=self.app_name,
+                ip='10.10.10.147',  # CBOX 设备 IP 地址
+                fd=False,
+            )
             logger.success(f"CAN 总线连接成功: Channel {self.channel}")
 
             # ISO-TP 地址 - 使用 Normal_29bits 手动指定 CAN ID
@@ -264,12 +266,18 @@ class DiagnosticClient:
         Args:
             dbc_path: DBC 文件路径
         """
+        # 同一路径已加载则跳过，避免多次刷写时重复加载
+        if self._dbc is not None and self._dbc_path == dbc_path:
+            logger.debug(f"DBC 已加载，跳过重复加载: {dbc_path}")
+            return
+
         import warnings
         try:
             # 抑制 cantools 关于重复 frame id 的警告
             with warnings.catch_warnings():
                 warnings.filterwarnings("ignore", message="Overwriting message")
                 self._dbc = cantools.database.load_file(dbc_path)
+            self._dbc_path = dbc_path
             logger.success(f"DBC 文件已加载: {dbc_path}")
         except Exception as e:
             logger.error(f"加载 DBC 文件失败: {e}")
@@ -277,7 +285,7 @@ class DiagnosticClient:
 
     def start_cyclic_message(self, can_id: int, cycle_ms: int = 30, signals: Optional[Dict[str, any]] = None):
         """
-        启动循环发送 CAN 消息
+        启动循环发送 CAN 消息（使用 python-can bus.send_periodic 调度）
 
         Args:
             can_id: CAN ID
@@ -304,34 +312,38 @@ class DiagnosticClient:
         if signals:
             initial_signals.update(signals)
 
-        data = bytearray(msg_def.encode(initial_signals))
-        self._cyclic_data[can_id] = data
+        data = bytes(msg_def.encode(initial_signals))
+        period = cycle_ms / 1000.0
+        msg = can.Message(
+            arbitration_id=can_id,
+            data=data,
+            is_extended_id=False,
+        )
 
-        # 如果已存在，先停止
+        # 已存在则只更新数据/周期，避免中断发送
         if can_id in self._cyclic_tasks:
+            existing = self._cyclic_tasks[can_id]
+            self._cyclic_messages[can_id] = msg
+            try:
+                if hasattr(existing, "modify_data"):
+                    existing.modify_data(msg)
+                    logger.info(f"[CAN] 循环消息 0x{can_id:03X} 数据已更新（周期保持 {self._cyclic_periods.get(can_id, period)*1000:.0f}ms）")
+                    return
+            except Exception as e:
+                logger.warning(f"[CAN] modify_data 失败，重建任务: {e}")
+            # 不支持 modify_data 时回退为停止+重建
             self.stop_cyclic_message(can_id)
 
-        # 创建停止事件和发送线程
-        stop_event = threading.Event()
-        self._cyclic_stop_events[can_id] = stop_event
+        try:
+            task = self.bus.send_periodic(msg, period)
+        except Exception as e:
+            logger.error(f"[CAN] 启动循环消息 0x{can_id:03X} 失败: {e}")
+            return
 
-        def _send_loop():
-            logger.info(f"[CAN] 循环消息 0x{can_id:03X} 已启动 (周期 {cycle_ms}ms)")
-            while not stop_event.wait(timeout=cycle_ms / 1000.0):
-                try:
-                    msg = can.Message(
-                        arbitration_id=can_id,
-                        data=bytes(self._cyclic_data[can_id]),
-                        is_extended_id=False
-                    )
-                    self.bus.send(msg)
-                except Exception as e:
-                    logger.warning(f"[CAN] 发送 0x{can_id:03X} 失败: {e}")
-            logger.info(f"[CAN] 循环消息 0x{can_id:03X} 已停止")
-
-        thread = threading.Thread(target=_send_loop, daemon=True)
-        self._cyclic_tasks[can_id] = thread
-        thread.start()
+        self._cyclic_tasks[can_id] = task
+        self._cyclic_messages[can_id] = msg
+        self._cyclic_periods[can_id] = period
+        logger.info(f"[CAN] 循环消息 0x{can_id:03X} 已启动 (周期 {cycle_ms}ms, 由 python-can 调度)")
 
     def update_signal(self, can_id: int, signal_name: str, value: any):
         """
@@ -346,16 +358,26 @@ class DiagnosticClient:
             logger.error("DBC 文件未加载")
             return
 
-        if can_id not in self._cyclic_data:
+        if can_id not in self._cyclic_messages:
             logger.error(f"循环消息 0x{can_id:03X} 未启动")
             return
 
         try:
             msg_def = self._dbc.get_message_by_frame_id(can_id)
             # 解码当前数据，更新信号，重新编码
-            current_signals = msg_def.decode(bytes(self._cyclic_data[can_id]))
+            current_data = self._cyclic_messages[can_id].data
+            current_signals = msg_def.decode(bytes(current_data))
             current_signals[signal_name] = value
-            self._cyclic_data[can_id] = bytearray(msg_def.encode(current_signals))
+            new_data = bytes(msg_def.encode(current_signals))
+            new_msg = can.Message(
+                arbitration_id=can_id,
+                data=new_data,
+                is_extended_id=False,
+            )
+            self._cyclic_messages[can_id] = new_msg
+            task = self._cyclic_tasks.get(can_id)
+            if task is not None and hasattr(task, "modify_data"):
+                task.modify_data(new_msg)
             logger.debug(f"[CAN] 更新信号 {signal_name} = {value}")
         except Exception as e:
             logger.error(f"更新信号失败: {e}")
@@ -368,14 +390,15 @@ class DiagnosticClient:
         Args:
             can_id: CAN ID
         """
-        if can_id in self._cyclic_stop_events:
-            self._cyclic_stop_events[can_id].set()
-            if can_id in self._cyclic_tasks:
-                self._cyclic_tasks[can_id].join(timeout=1)
-                del self._cyclic_tasks[can_id]
-            del self._cyclic_stop_events[can_id]
-        if can_id in self._cyclic_data:
-            del self._cyclic_data[can_id]
+        task = self._cyclic_tasks.pop(can_id, None)
+        if task is not None:
+            try:
+                task.stop()
+            except Exception as e:
+                logger.warning(f"[CAN] 停止循环消息 0x{can_id:03X} 失败: {e}")
+            logger.info(f"[CAN] 循环消息 0x{can_id:03X} 已停止")
+        self._cyclic_messages.pop(can_id, None)
+        self._cyclic_periods.pop(can_id, None)
 
     def stop_all_cyclic_messages(self):
         """停止所有循环消息"""

@@ -1,5 +1,9 @@
 # 测试用例描述
 
+## 需求规范
+
+在GB6002 bootloader规范中有以下
+
 创建一个新的测试脚本，名称为test_GB6002_Gen_Boot_Req.py，执行以下测试步骤：
 
 1. 读取F0 F0的did，确保ECU进入到boot模式；

@@ -126,7 +126,8 @@ class TestRunner:
 
         self._current_case = TestCase(name=name, description=description)
         self._case_start = time.time()
-        logger.info(f"[TEST] 开始: {name}")
+        # 使用调用方栈帧，日志行号显示为测试脚本中的调用位置
+        logger.opt(depth=1).info(f"[TEST] 开始: {name}")
 
     def end_test(self, status: TestStatus = TestStatus.PASS,
                  detail: str = "", error_msg: str = ""):
@@ -147,11 +148,13 @@ class TestRunner:
             TestStatus.ERROR: "ERROR",
             TestStatus.SKIP: "SKIP",
         }[status]
-        logger.info(f"[TEST] {status_icon}: {self._current_case.name} "
-                     f"({self._current_case.duration:.2f}s)")
+        logger.opt(depth=1).info(
+            f"[TEST] {status_icon}: {self._current_case.name} "
+            f"({self._current_case.duration:.2f}s)"
+        )
         # 只有失败或错误时才打印错误信息
         if error_msg and status in (TestStatus.FAIL, TestStatus.ERROR):
-            logger.error(f"  错误: {error_msg}")
+            logger.opt(depth=1).error(f"  错误: {error_msg}")
 
         self._current_case = None
 

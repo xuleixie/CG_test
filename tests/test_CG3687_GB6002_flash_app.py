@@ -152,6 +152,8 @@ def run_tests(client, runner):
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
         return
+    
+    time.sleep(3)  # 确保循环消息稳定发送后再进行后续测试
 
     # --- 测试 1: 读取 F0F0 DID 确认 Boot 模式 ---
     runner.begin_test("确认 Boot 模式", "读取 DID 0xF0F0")
