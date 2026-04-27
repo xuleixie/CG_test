@@ -8,7 +8,7 @@ CG3388 读取 DID 正响应测试脚本（会话与安全等级）
 import os
 import sys
 sys.path.insert(0, '.')
-from security_key import compute_key_via_dll, SEEDKEY_DLL_PATH
+from seedkey_helper import compute_key_via_dll, SEEDKEY_DLL_PATH
 
 
 def format_hex(data: bytes) -> str:

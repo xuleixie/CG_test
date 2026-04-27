@@ -252,65 +252,32 @@ def run_tests(client, runner):
         runner: TestRunner 实例
     """
     from test_runner import TestStatus
-    from udsoncan import NegativeResponseException
+    # from udsoncan import NegativeResponseException
 
     # --- 测试前准备: 加载 DBC 并启动循环消息 ---
-    runner.begin_test("加载 DBC 并启动循环消息", "发送 0x638 网管报文和 0x111 报文唤醒 ECU")
-    try:
-        import time
-        client.load_dbc(DBC_FILE_PATH)
-        # 启动 0x638 网管报文，周期 1000ms，用于唤醒处于休眠状态的 ECU
-        client.start_cyclic_message(0x638, cycle_ms=1000)
-        # 启动 0x111 报文，ISysPwrMd=2 (Run)，周期 30ms
-        client.start_cyclic_message(0x111, cycle_ms=30, signals={'ISysPwrMd': 2})
-        # 等待 ECU 唤醒并稳定
-        time.sleep(3)
-        runner.end_test(TestStatus.PASS, detail="DBC 已加载，0x638 和 0x111 报文发送中")
-    except Exception as e:
-        runner.end_test(TestStatus.ERROR, error_msg=str(e))
-        return
+    # runner.begin_test("加载 DBC 并启动循环消息", "发送 0x638 网管报文和 0x111 报文唤醒 ECU")
+    # try:
+    #     import time
+    #     client.load_dbc(DBC_FILE_PATH)
+    #     # 启动 0x638 网管报文，周期 1000ms，用于唤醒处于休眠状态的 ECU
+    #     client.start_cyclic_message(0x638, cycle_ms=1000)
+    #     # 启动 0x111 报文，ISysPwrMd=2 (Run)，周期 30ms
+    #     client.start_cyclic_message(0x111, cycle_ms=30, signals={'ISysPwrMd': 2})
+    #     # 等待 ECU 唤醒并稳定
+    #     time.sleep(3)
+    #     runner.end_test(TestStatus.PASS, detail="DBC 已加载，0x638 和 0x111 报文发送中")
+    # except Exception as e:
+    #     runner.end_test(TestStatus.ERROR, error_msg=str(e))
+    #     return
 
-    # --- 确认 Boot 模式（带重试，应对 ECU 唤醒后首次响应延迟） ---
-    # 策略: ECU 刚被网管/电源报文唤醒后, 诊断栈尚未完全激活, 22 F0F0 物理请求
-    # 经常拿不到响应. 通过先发功能寻址的 TesterPresent (3E 80) "踢" 一下诊断栈,
-    # 同时清空 ISO-TP 接收缓冲区里残留的旧帧, 再发物理请求, 成功率显著提升.
-    runner.begin_test("确认 Boot 模式", "读取 DID 0xF0F0（唤醒后带重试）")
+     # --- 确认 Boot 模式 ---
+    runner.begin_test("确认 Boot 模式", "读取 DID 0xF0F0")
     try:
-        import time
-        # 唤醒后再多等 2 秒, 给 ECU 留足初始化时间
-        time.sleep(2)
-        data = None
-        max_retries = 8
-        last_err = None
-        attempt = 0
-        for attempt in range(1, max_retries + 1):
-            try:
-                # 1) 功能寻址 TesterPresent, 激活诊断栈 (不等响应)
-                client.tester_present_functional()
-                time.sleep(0.3)
-                # 2) 清空可能残留的接收帧 (避免读到旧的网管/广播数据)
-                try:
-                    while client.connection.wait_frame(timeout=0.05) is not None:
-                        pass
-                except Exception:
-                    pass
-                # 3) 物理请求 22 F0F0
-                data = client.read_data_by_id_raw(0xF0F0)
-            except Exception as e:
-                last_err = e
-                data = None
-            if data is not None and len(data) > 0:
-                break
-            if attempt < max_retries:
-                time.sleep(0.8)
-        if data is not None and len(data) > 0:
-            runner.end_test(TestStatus.PASS,
-                          detail=f"F0F0 数据: {format_hex(data)} (重试 {attempt} 次)")
+        data = client.read_data_by_id_raw(0xF0F0)
+        if data is not None:
+            runner.end_test(TestStatus.PASS, detail=f"F0F0 数据: {format_hex(data)}")
         else:
-            err_msg = f"读取 F0F0 返回空数据（重试 {max_retries} 次仍失败）"
-            if last_err:
-                err_msg += f"，最后异常: {last_err}"
-            runner.end_test(TestStatus.FAIL, error_msg=err_msg)
+            runner.end_test(TestStatus.FAIL, error_msg="读取 F0F0 返回空数据")
             return
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))

@@ -77,6 +77,15 @@ def parse_args():
         default=False,
         help="重复执行时遇到失败立即停止 (默认: 继续执行剩余轮次)",
     )
+    parser.add_argument(
+        "--trace",
+        nargs='?',
+        const='__auto__',
+        default=None,
+        help="记录总线报文到文件，根据后缀选格式 (.asc/.blf/.csv/.log/.trc)。"
+             "不传参数时默认生成 ./traces/<脚本名>_<时间戳>.asc；"
+             "传递路径时多脚本/多轮会自动追加后缀。",
+    )
     return parser.parse_args()
 
 
@@ -118,6 +127,20 @@ def main():
     fail_count = 0
     stop_requested = False
 
+    def _build_trace_path(script_path: str, iteration: int) -> str:
+        """根据 --trace 参数生成本轮 trace 文件路径"""
+        import time as _t
+        ts = _t.strftime('%Y%m%d_%H%M%S')
+        script_stem = os.path.splitext(os.path.basename(script_path))[0]
+        suffix = f"_run{iteration}" if args.repeat > 1 else ""
+        if args.trace == '__auto__':
+            return os.path.join('traces', f"{script_stem}_{ts}{suffix}.asc")
+        # 用户指定了路径：多脚本/多轮时插入脚本名+轮次避免覆盖
+        if len(args.scripts) > 1 or args.repeat > 1:
+            base, ext = os.path.splitext(args.trace)
+            return f"{base}_{script_stem}{suffix}{ext or '.asc'}"
+        return args.trace
+
     for script in args.scripts:
         if stop_requested:
             break
@@ -126,6 +149,9 @@ def main():
                 logger.info(f"========== 执行脚本: {script} (第 {iteration}/{args.repeat} 轮) ==========")
             else:
                 logger.info(f"执行脚本: {script}")
+            # 每轮独立一份 trace，避免互相覆盖
+            if args.trace is not None:
+                client.trace_path = _build_trace_path(script, iteration)
             result = runner.run_script(script)
             # 标注轮次，便于报告区分
             if args.repeat > 1:

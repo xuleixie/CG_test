@@ -3,6 +3,7 @@
 基于 udsoncan 库提供高层诊断功能接口
 """
 
+import os
 import time
 import logging
 import threading
@@ -76,18 +77,22 @@ class DiagnosticClient:
 
     def __init__(self, channel: int = 0, bitrate: int = 500000,
                  app_name: str = 'CANoe',
-                 source_address: int = 0xF1, target_address: int = 0xBE):
+                 source_address: int = 0xF1, target_address: int = 0xBE,
+                 trace_path: Optional[str] = None):
         self.channel = channel
         self.bitrate = bitrate
         self.app_name = app_name
         self.source_address = source_address
         self.target_address = target_address
+        self.trace_path = trace_path
 
         self.bus: Optional[can.BusABC] = None
         self._notifier: Optional[can.Notifier] = None
         self.connection: Optional[PythonIsoTpConnection] = None
         self.client: Optional[Client] = None
         self._isotp_stack: Optional[NotifierBasedCanStack] = None
+        # ASC 报文记录器（python-can 提供）
+        self._trace_writer: Optional[can.io.BaseRotatingLogger] = None
 
         # 功能寻址 CAN ID (29位扩展ID)
         self.functional_can_id = 0x10DBFEF1
@@ -140,7 +145,7 @@ class DiagnosticClient:
             #     channel=self.channel,
             #     bitrate=self.bitrate,
             #     # app_name=self.app_name,
-            #     fd=False,
+            #     fd=False
             # )
             self.bus = can.interface.Bus(
                 bustype='cbox',
@@ -149,6 +154,8 @@ class DiagnosticClient:
                 app_name=self.app_name,
                 ip='10.10.10.147',  # CBOX 设备 IP 地址
                 fd=False,
+                # 开启发送回环，使 Notifier/ASC writer 能同时记录 TX 和 RX 报文
+                # receive_own_messages=True,
             )
             logger.success(f"CAN 总线连接成功: Channel {self.channel}")
 
@@ -166,6 +173,10 @@ class DiagnosticClient:
 
             # Notifier
             self._notifier = can.Notifier(self.bus, [], timeout=0.1)
+
+            # 启动 ASC 跟踪记录（如果配置了 trace_path）
+            if self.trace_path:
+                self._start_trace()
 
             # ISO-TP 协议栈
             self._isotp_stack = NotifierBasedCanStack(
@@ -230,6 +241,9 @@ class DiagnosticClient:
         # 停止所有循环消息
         self.stop_all_cyclic_messages()
 
+        # 停止 ASC 跟踪记录
+        self._stop_trace()
+
         if self.client:
             try:
                 self.client.close()
@@ -256,6 +270,135 @@ class DiagnosticClient:
                 pass
             self.bus = None
         logger.info("诊断客户端已断开")
+
+    # ── ASC 跟踪记录 ─────────────────────────────
+
+    def _start_trace(self):
+        """启动 ASC 报文记录（依靠 python-can 的 Logger）。
+
+        根据文件后缀自动选择格式（.asc/.blf/.csv/.log/.trc）。
+        收发报文都会被记录（依赖 receive_own_messages=True）。
+        """
+        if not self._notifier or not self.trace_path:
+            return
+        try:
+            os.makedirs(os.path.dirname(os.path.abspath(self.trace_path)) or '.', exist_ok=True)
+            # 统一时间基：以 trace 启动时刻为 0，后续帧按高精度计数器单调递增。
+            # 注意：在 Windows 上 time.monotonic() 走 GetTickCount64，分辨率约 15.6ms；
+            # 这里改用 time.perf_counter()（QueryPerformanceCounter），可获得亚微秒分辨率，
+            # 让 ASC 时间戳真正体现到小数点后 6 位。
+            self._trace_t0_mono = time.perf_counter()
+            self._trace_t0_wall = time.time()
+            # can.Logger 根据后缀选产 ASCWriter / BLFWriter 等
+            self._trace_writer = can.Logger(self.trace_path)
+            # 用中间代理包装 writer，重写 RX 帧的 timestamp 后再转发给 writer
+            self._trace_proxy = self._make_trace_proxy(self._trace_writer)
+            self._notifier.add_listener(self._trace_proxy)
+            # 部分后端（如 cbox 网关、Vector在某些驱动下）不真正支持 receive_own_messages，
+            # 导致 ASC 里看不到 TX 报文。这里用猟子补丁包装 bus.send，
+            # 发送后主动把报文馈送给 trace_writer，保证 TX 也被记录。
+            self._install_tx_echo()
+            logger.success(f"[TRACE] CAN 报文记录已启动: {self.trace_path}")
+        except Exception as e:
+            logger.error(f"[TRACE] 启动失败: {e}")
+            self._trace_writer = None
+
+    def _now_trace_ts(self) -> float:
+        """返回与 trace 起始时间一致的绝对时间戳（单位: 秒）。
+
+        使用 perf_counter 增量，保证 ASC 时间戳具备亚微秒级分辨率。
+        """
+        return self._trace_t0_wall + (time.perf_counter() - self._trace_t0_mono)
+
+    def _make_trace_proxy(self, writer):
+        """创建一个 Listener，在转发给 writer 前重写 RX 帧的 timestamp 为
+        与启动 trace 同一时间基的单调时间。
+        """
+        diag_self = self
+
+        class _TraceProxy(can.Listener):
+            def on_message_received(self, msg):
+                # 只重写 RX；TX 走 _send_with_echo 那边已给过统一时间戳
+                if getattr(msg, "is_rx", True):
+                    msg.timestamp = diag_self._now_trace_ts()
+                writer.on_message_received(msg)
+
+            def stop(self):
+                # 不负责关闭底层 writer（由 _stop_trace 控制）
+                pass
+
+        return _TraceProxy()
+
+    def _install_tx_echo(self):
+        """包装 self.bus.send，发送后把报文同步写入 trace_writer。
+
+        可重入：如果已装过则不重复包装。
+        """
+        if self.bus is None or self._trace_writer is None:
+            return
+        if getattr(self.bus, "_tx_echo_installed", False):
+            return
+
+        original_send = self.bus.send
+        writer = self._trace_writer
+
+        def _send_with_echo(msg, timeout=None, *args, **kwargs):
+            result = original_send(msg, timeout, *args, **kwargs)
+            try:
+                # 统一时间基：走 trace 起始时刻 + monotonic 增量
+                msg.timestamp = self._now_trace_ts()
+                # 标识为 TX，ASC 记录为 Tx
+                msg.is_rx = False
+                writer.on_message_received(msg)
+            except Exception as e:
+                logger.debug(f"[TRACE] TX 回环写入失败: {e}")
+            return result
+
+        self.bus._original_send = original_send
+        self.bus.send = _send_with_echo  # type: ignore[assignment]
+        self.bus._tx_echo_installed = True
+
+    def _uninstall_tx_echo(self):
+        """恢复原始的 bus.send"""
+        if self.bus is None:
+            return
+        if not getattr(self.bus, "_tx_echo_installed", False):
+            return
+        original = getattr(self.bus, "_original_send", None)
+        if original is not None:
+            self.bus.send = original  # type: ignore[assignment]
+        try:
+            delattr(self.bus, "_original_send")
+        except Exception:
+            pass
+        self.bus._tx_echo_installed = False
+
+    def _stop_trace(self):
+        """停止 ASC 报文记录并 flush 到磁盘"""
+        # 先恢复 bus.send，避免后续发送再调用已关闭的 writer
+        self._uninstall_tx_echo()
+        if self._trace_writer is None:
+            return
+        try:
+            if self._notifier:
+                # 优先移除代理 listener
+                proxy = getattr(self, "_trace_proxy", None)
+                if proxy is not None:
+                    try:
+                        self._notifier.remove_listener(proxy)
+                    except Exception:
+                        pass
+                try:
+                    self._notifier.remove_listener(self._trace_writer)
+                except Exception:
+                    pass
+            self._trace_writer.stop()
+            logger.info(f"[TRACE] CAN 报文记录已保存: {self.trace_path}")
+        except Exception as e:
+            logger.warning(f"[TRACE] 停止失败: {e}")
+        finally:
+            self._trace_writer = None
+            self._trace_proxy = None
 
     # ── DBC 和循环消息功能 ──────────────────────────────────────
 
@@ -335,7 +478,18 @@ class DiagnosticClient:
             self.stop_cyclic_message(can_id)
 
         try:
-            task = self.bus.send_periodic(msg, period)
+            # 启用 trace 时强制走软件线程周期任务，这样每帧都会走被包装的 bus.send，
+            # ASC 里才能看到周期报文的 TX。
+            if self._trace_writer is not None:
+                from can.broadcastmanager import ThreadBasedCyclicSendTask
+                task = ThreadBasedCyclicSendTask(
+                    self.bus,
+                    threading.Lock(),
+                    [msg],
+                    period,
+                )
+            else:
+                task = self.bus.send_periodic(msg, period)
         except Exception as e:
             logger.error(f"[CAN] 启动循环消息 0x{can_id:03X} 失败: {e}")
             return

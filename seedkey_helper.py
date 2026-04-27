@@ -11,17 +11,20 @@ import subprocess
 import ctypes
 
 # ==================== DLL 配置 ====================
-# DLL 文件路径
+# 工程根目录（本文件所在目录）
+_PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# DLL 文件路径（默认使用工程内部 security_access_dll 目录）
 SEEDKEY_DLL_PATH = os.environ.get(
-    "DIAG_SEEDKEY_DLL", 
-    r"C:\Users\Administrator\Desktop\SecurityDLL.dll"
+    "DIAG_SEEDKEY_DLL",
+    os.path.join(_PROJECT_ROOT, "security_access_dll", "SecurityDLL.dll"),
 )
 # DLL 函数名称
 SEEDKEY_FUNC_NAME = os.environ.get("DIAG_SEEDKEY_FUNC", "GenerateKeyExOpt")
-# 32 位 Python 解释器路径
+# 32 位 Python 解释器路径（默认使用工程内部 python32 目录）
 PYTHON32_PATH = os.environ.get(
-    "DIAG_PYTHON32", 
-    r"C:\Users\Administrator\AppData\Local\Programs\Python\Python311-32\python.exe"
+    "DIAG_PYTHON32",
+    os.path.join(_PROJECT_ROOT, "python32", "python.exe"),
 )
 # 默认安全访问级别
 SECURITY_LEVEL = int(os.environ.get("DIAG_SECURITY_LEVEL", "0x01"), 0)
