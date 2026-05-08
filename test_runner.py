@@ -4,6 +4,7 @@
 """
 
 import importlib.util
+import os
 import threading
 import time
 import traceback
@@ -211,7 +212,9 @@ class TestRunner:
         # self.start_tester_present(interval=2.0)
 
         try:
-            spec = importlib.util.spec_from_file_location("test_script", script_path)
+            # 使用脚本文件名作为模块名，便于日志定位（取代固定的 "test_script"）
+            module_name = os.path.splitext(os.path.basename(script_path))[0]
+            spec = importlib.util.spec_from_file_location(module_name, script_path)
             if spec is None or spec.loader is None:
                 raise ImportError(f"无法加载脚本: {script_path}")
 
