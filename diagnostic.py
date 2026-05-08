@@ -416,17 +416,44 @@ class DiagnosticClient:
             logger.debug(f"DBC 已加载，跳过重复加载: {dbc_path}")
             return
 
-        import warnings
+        # cantools 通过标准 logging 输出 "Overwriting message ..." 警告（同 frame id 冲突）。
+        # 注意：实际记录器名为 "cantools.database.can.database" 等子记录器，
+        # 而 logging.Filter 不会沿父→子继承，因此必须挂在所有相关子记录器或顶层 "cantools" 上，
+        # 并同时给已存在的 handler 也加 filter，确保即使日志已传播到 root handler 也能被过滤。
+        class _DropOverwriteMsg(logging.Filter):
+            def filter(self, record):
+                return "Overwriting message" not in record.getMessage()
+
+        _filter = _DropOverwriteMsg()
+        # 收集需要安装 filter 的目标：cantools 顶层 + 已注册的所有 cantools.* 子记录器
+        target_loggers = [logging.getLogger("cantools")]
+        for name in list(logging.Logger.manager.loggerDict.keys()):
+            if name.startswith("cantools."):
+                target_loggers.append(logging.getLogger(name))
+        # root handler 也装一份，兜底处理日志向上传播后才被输出的情况
+        for h in logging.getLogger().handlers:
+            h.addFilter(_filter)
+        for lg in target_loggers:
+            lg.addFilter(_filter)
+
         try:
-            # 抑制 cantools 关于重复 frame id 的警告
-            with warnings.catch_warnings():
-                warnings.filterwarnings("ignore", message="Overwriting message")
-                self._dbc = cantools.database.load_file(dbc_path)
+            self._dbc = cantools.database.load_file(dbc_path)
+            # 加载后再次扫描可能新创建的 cantools.* 子记录器并挂上 filter（兜底）
+            for name in list(logging.Logger.manager.loggerDict.keys()):
+                if name.startswith("cantools."):
+                    lg = logging.getLogger(name)
+                    if _filter not in lg.filters:
+                        lg.addFilter(_filter)
             self._dbc_path = dbc_path
             logger.success(f"DBC 文件已加载: {dbc_path}")
         except Exception as e:
             logger.error(f"加载 DBC 文件失败: {e}")
             raise
+        finally:
+            for lg in target_loggers:
+                lg.removeFilter(_filter)
+            for h in logging.getLogger().handlers:
+                h.removeFilter(_filter)
 
     def start_cyclic_message(self, can_id: int, cycle_ms: int = 30, signals: Optional[Dict[str, any]] = None):
         """
