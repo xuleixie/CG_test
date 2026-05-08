@@ -7,9 +7,15 @@ CG3388 会话与安全访问测试脚本
 
 import os
 import sys
+import time
 sys.path.insert(0, '.')
-from security_key import compute_key_via_dll, SEEDKEY_DLL_PATH
+from seedkey_helper import compute_key_via_dll, SEEDKEY_DLL_PATH
 
+# DBC 文件路径
+DBC_FILE_PATH = os.environ.get(
+    "DBC_FILE_PATH",
+    "database/target_ICB.dbc"
+)
 
 def format_hex(data: bytes) -> str:
     """格式化字节数据为大写十六进制，字节间用空格分隔，如 FF FF"""
@@ -17,7 +23,7 @@ def format_hex(data: bytes) -> str:
 
 
 # 待测试的安全等级列表（requestSeed 子功能号）
-SECURITY_LEVELS = [0x03, 0x05, 0x09, 0x0B, 0x0D, 0x11, 0x13, 0x15]
+SECURITY_LEVELS = [0x01, 0x03, 0x05, 0x09, 0x0B, 0x0D, 0x11, 0x13, 0x15]
 
 
 def run_tests(client, runner):
@@ -48,6 +54,27 @@ def run_tests(client, runner):
         "安全访问 DLL 已正确配置（DIAG_SEEDKEY_DLL 环境变量）",
         "ECU 供电正常，未处于安全锁定状态",
     ]
+
+        # ================================================
+    # 加载 DBC
+    # ================================================
+    runner.begin_test("加载 DBC 文件", f"加载 {DBC_FILE_PATH}")
+    try:
+        client.load_dbc(DBC_FILE_PATH)
+        runner.end_test(TestStatus.PASS, detail="DBC 文件已加载")
+    except Exception as e:
+        runner.end_test(TestStatus.ERROR, error_msg=str(e))
+        return
+
+        # 持续发送网管报文
+    runner.begin_test("启动 0x638 报文")
+    try:
+        client.start_cyclic_message(0x638, cycle_ms=1000)
+        time.sleep(1)
+        runner.end_test(TestStatus.PASS, detail="WCM唤醒")
+    except Exception as e:
+        runner.end_test(TestStatus.ERROR, error_msg=str(e))
+        return
 
     for level in SECURITY_LEVELS:
         send_level = level + 1  # sendKey 的子功能号

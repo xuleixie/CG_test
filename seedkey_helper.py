@@ -21,11 +21,29 @@ SEEDKEY_DLL_PATH = os.environ.get(
 )
 # DLL 函数名称
 SEEDKEY_FUNC_NAME = os.environ.get("DIAG_SEEDKEY_FUNC", "GenerateKeyExOpt")
-# 32 位 Python 解释器路径（默认使用工程内部 python32 目录）
-PYTHON32_PATH = os.environ.get(
-    "DIAG_PYTHON32",
+# 32 位 Python 解释器路径
+# 优先级: 环境变量 DIAG_PYTHON32 > 工程内部 python32 目录 > 用户安装的 Python311-32
+_DEFAULT_PYTHON32_CANDIDATES = [
     os.path.join(_PROJECT_ROOT, "python32", "python.exe"),
-)
+    os.path.join(
+        os.environ.get("LOCALAPPDATA", r"C:\Users\Administrator\AppData\Local"),
+        "Programs", "Python", "Python311-32", "python.exe",
+    ),
+]
+
+
+def _resolve_python32_path() -> str:
+    env_path = os.environ.get("DIAG_PYTHON32")
+    if env_path:
+        return env_path
+    for candidate in _DEFAULT_PYTHON32_CANDIDATES:
+        if os.path.isfile(candidate):
+            return candidate
+    # 都不存在时返回第一个候选项，由调用处给出友好报错
+    return _DEFAULT_PYTHON32_CANDIDATES[0]
+
+
+PYTHON32_PATH = _resolve_python32_path()
 # 默认安全访问级别
 SECURITY_LEVEL = int(os.environ.get("DIAG_SECURITY_LEVEL", "0x01"), 0)
 # ================================================
@@ -49,7 +67,19 @@ def compute_key_via_dll(seed: bytes, security_level: int = None) -> bytes:
         security_level = SECURITY_LEVEL
         
     helper_path = os.path.abspath(__file__)
-    
+
+    if not os.path.isfile(PYTHON32_PATH):
+        raise RuntimeError(
+            f"未找到 32 位 Python 解释器: {PYTHON32_PATH}\n"
+            f"请安装 32 位 Python 后通过环境变量 DIAG_PYTHON32 指定路径，"
+            f"或将其放到工程的 python32/ 目录下。"
+        )
+    if not os.path.isfile(SEEDKEY_DLL_PATH):
+        raise RuntimeError(
+            f"未找到安全密钥 DLL: {SEEDKEY_DLL_PATH}\n"
+            f"请通过环境变量 DIAG_SEEDKEY_DLL 指定路径。"
+        )
+
     cmd = [
         PYTHON32_PATH, helper_path,
         SEEDKEY_DLL_PATH,

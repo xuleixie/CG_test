@@ -36,6 +36,7 @@ class TestResult:
     """整体测试结果"""
     script_name: str = ""
     test_title: str = "测试报告"  # 测试报告标题
+    test_description: str = ""  # 测试场景描述（显示在报告顶部）
     preconditions: List[str] = field(default_factory=list)  # 测试前提条件
     cases: List[TestCase] = field(default_factory=list)
     start_time: float = 0.0

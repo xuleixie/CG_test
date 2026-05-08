@@ -152,7 +152,8 @@ class DiagnosticClient:
                 channel=6,
                 bitrate=self.bitrate,
                 app_name=self.app_name,
-                ip='10.10.10.147',  # CBOX 设备 IP 地址
+                # ip='10.10.10.147',  # CBOX 设备 IP 地址
+                ip='auto',
                 fd=False,
                 # 开启发送回环，使 Notifier/ASC writer 能同时记录 TX 和 RX 报文
                 # receive_own_messages=True,
@@ -184,7 +185,7 @@ class DiagnosticClient:
                 notifier=self._notifier,
                 address=tp_addr,
                 params={
-                    'stmin': 20,
+                    'stmin': 50,
                     'blocksize': 8,
                     'tx_padding': 0,
                     'tx_data_length': 8,
@@ -192,6 +193,7 @@ class DiagnosticClient:
                     'wftmax': 0,
                     'max_frame_size': 4095,
                     'can_fd': False,
+                    # 'override_receiver_stmin': 0.001,   # isotp >= 1.x
                 },
             )
 

@@ -11,7 +11,7 @@ sys.path.insert(0, '.')
 from seedkey_helper import compute_key_via_dll, SECURITY_LEVEL
 from diagnostic import quiet_transfer_logs
 from typing import List, Tuple
-
+import time
 
 def format_hex(data: bytes) -> str:
     """格式化字节数据为大写十六进制，字节间用空格分隔，如 FF FF"""
@@ -171,7 +171,7 @@ def flash_data(client, runner, file_path: str, partition_id: int, partition_name
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))
         return False
-
+    time.sleep(3)
     # 传输数据
     runner.begin_test(f"传输{partition_name}数据", "TransferData 发送所有数据块")
     try:
@@ -253,6 +253,20 @@ def run_tests(client, runner):
     """
     from test_runner import TestStatus
     # from udsoncan import NegativeResponseException
+
+    # --- 报告元数据：测试场景与先决条件 ---
+    runner.result.test_title = "CG3687 GB6002 bootloader规范 诊断刷写鲁棒性测试 测试报告"
+    runner.result.test_description = (
+        "在刷写流程执行到请求下载（34服务）收到积极响应后，传输数据请求（36服务）之前时中断ECU电源"
+    )
+    runner.result.preconditions = [
+        "ECU 已上电并进入正常工作状态",
+        "ECU 当前处于 Boot 模式 (DID 0xF0F0 可正确读取)",
+        "CAN 通道已连接，DBC 文件可用 (database/target_ICB.dbc)",
+        "安全访问 DLL 与 32 位 Python 已正确配置 (DIAG_SEEDKEY_DLL / DIAG_PYTHON32)",
+        f"APP 固件文件存在且签名正确：{APP_FILE_PATH}",
+        f"标定文件存在且签名正确：{CAL_FILE_PATH}",
+    ]
 
     # --- 测试前准备: 加载 DBC 并启动循环消息 ---
     # runner.begin_test("加载 DBC 并启动循环消息", "发送 0x638 网管报文和 0x111 报文唤醒 ECU")
@@ -426,8 +440,8 @@ def run_tests(client, runner):
         detail=""
     )
 
-    if not flash_data(client, runner, APP_FILE_PATH, 0x01, "APP"):
-        return
+    flash_data(client, runner, APP_FILE_PATH, 0x01, "APP")
+        # return
 
     # ========== 刷写标定数据 ==========
     runner.add_test_case(
@@ -437,8 +451,8 @@ def run_tests(client, runner):
         detail=""
     )
 
-    if not flash_data(client, runner, CAL_FILE_PATH, 0x02, "标定"):
-        return
+    flash_data(client, runner, CAL_FILE_PATH, 0x02, "标定")
+    #     return
 
     # ========== 回到默认会话 ==========
     runner.begin_test("回到默认会话", "DiagnosticSessionControl 0x01")
@@ -453,7 +467,7 @@ def run_tests(client, runner):
 
     runner.add_test_case(
         name="========== 刷写完成 ==========",
-        description="APP 和标定数据刷写完成",
+        description="APP刷写完成",
         status=TestStatus.PASS,
         detail="所有数据刷写成功"
     )

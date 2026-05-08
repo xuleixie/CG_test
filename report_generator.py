@@ -45,15 +45,30 @@ class ReportGenerator:
         
         # 测试报告标题
         report_title = result.test_title if result.test_title else "诊断测试报告"
-        
-        # 测试前提条件
-        preconditions_html = ""
+
+        # 顶部概览：测试场景 + 先决条件
+        overview_blocks = ""
+        if result.test_description:
+            scenario_html = self._escape(result.test_description).replace("\n", "<br>")
+            overview_blocks += f"""
+        <div class="overview-section">
+            <h3>测试场景</h3>
+            <p>{scenario_html}</p>
+        </div>"""
         if result.preconditions:
-            preconditions_items = "".join(f"<li>{self._escape(p)}</li>" for p in result.preconditions)
-            preconditions_html = f"""
-    <div class="preconditions">
-        <h3>测试前提条件</h3>
-        <ul>{preconditions_items}</ul>
+            preconditions_items = "".join(
+                f"<li>{self._escape(p)}</li>" for p in result.preconditions
+            )
+            overview_blocks += f"""
+        <div class="overview-section">
+            <h3>先决条件</h3>
+            <ul>{preconditions_items}</ul>
+        </div>"""
+
+        overview_html = ""
+        if overview_blocks:
+            overview_html = f"""
+    <div class="overview">{overview_blocks}
     </div>"""
 
         rows = ""
@@ -106,10 +121,14 @@ class ReportGenerator:
     .card-error {{ background: #fff3e0; color: #e65100; }}
     .card-skip {{ background: #f3e5f5; color: #7b1fa2; }}
     .card-time {{ background: #e0f2f1; color: #00695c; }}
-    .preconditions {{ padding: 16px 32px; background: #fffde7; border-bottom: 1px solid #eee; }}
-    .preconditions h3 {{ font-size: 14px; color: #f57f17; margin-bottom: 10px; }}
-    .preconditions ul {{ margin-left: 20px; color: #555; font-size: 13px; }}
-    .preconditions li {{ margin-bottom: 6px; }}
+    .overview {{ padding: 20px 32px; background: #fffde7; border-bottom: 1px solid #eee; }}
+    .overview-section {{ margin-bottom: 16px; }}
+    .overview-section:last-child {{ margin-bottom: 0; }}
+    .overview-section h3 {{ font-size: 14px; color: #f57f17; margin-bottom: 8px;
+                            border-left: 3px solid #f57f17; padding-left: 8px; }}
+    .overview-section p {{ color: #555; font-size: 13px; line-height: 1.6; padding-left: 11px; }}
+    .overview-section ul {{ margin-left: 28px; color: #555; font-size: 13px; }}
+    .overview-section li {{ margin-bottom: 6px; line-height: 1.6; }}
     .info {{ padding: 16px 32px; font-size: 13px; color: #666; border-bottom: 1px solid #eee; }}
     .info span {{ margin-right: 24px; }}
     table {{ width: 100%; border-collapse: collapse; }}
@@ -131,7 +150,7 @@ class ReportGenerator:
     <div class="header {status_class}">
         <h1>{report_title}</h1>
         <p>{overall} | {result.total} 个步骤 | 耗时 {result.duration:.2f}s</p>
-    </div>
+    </div>{overview_html}
     <div class="summary">
         <div class="summary-card card-total">
             <div class="label">总计</div><div class="value">{result.total}</div>
@@ -151,7 +170,7 @@ class ReportGenerator:
         <div class="summary-card card-time">
             <div class="label">耗时</div><div class="value">{result.duration:.1f}s</div>
         </div>
-    </div>{preconditions_html}
+    </div>
     <div class="info">
         <span>脚本: {self._escape(result.script_name)}</span>
         <span>开始: {start_str}</span>

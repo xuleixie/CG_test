@@ -240,6 +240,22 @@ def run_tests(client, runner):
     from test_runner import TestStatus
     from udsoncan import NegativeResponseException
 
+    # --- 报告元数据：测试场景与先决条件 ---
+    runner.result.test_title = "GB6002 - 擦除 APP 后擦除标定失败验证"
+    runner.result.test_description = (
+        "验证 ECU 在 APP 分区被擦除后，对标定分区的擦除请求应返回否定响应 (NRC 7F 31 XX)；"
+        "随后通过重新刷写 APP 并读取编程错误代码 (DID 0xF0F1 = 00 00) 确认 ECU 状态恢复正常。\n"
+        "测试流程：进入编程会话 → 擦除 APP 分区 → 擦除标定分区(预期失败) → "
+        "读取 DID 0xF0F6/0xF180 → 重新刷写 APP → 校验 DID 0xF0F1。"
+    )
+    runner.result.preconditions = [
+        "ECU 已上电并进入正常工作状态",
+        "CAN 通道已连接，DBC 文件可用 (database/target_ICB.dbc)",
+        "ECU 当前处于 Boot 模式 (DID 0xF0F0 可正确读取)",
+        "安全访问 DLL 与 32 位 Python 已正确配置 (DIAG_SEEDKEY_DLL / DIAG_PYTHON32)",
+        f"APP 固件文件存在且签名正确：{APP_FILE_PATH}",
+    ]
+
     # --- 测试前准备: 加载 DBC 并启动循环消息 ---
     runner.begin_test("加载 DBC 并启动循环消息", "发送 0x638 网管报文和 0x111 报文")
     try:
