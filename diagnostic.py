@@ -7,8 +7,9 @@ import os
 import time
 import logging
 import threading
+import importlib
 from contextlib import contextmanager
-from typing import Optional, List, Dict
+from typing import Optional, List, Dict, Any
 from loguru import logger
 import can
 import cantools
@@ -78,13 +79,23 @@ class DiagnosticClient:
     def __init__(self, channel: int = 0, bitrate: int = 500000,
                  app_name: str = 'CANoe',
                  source_address: int = 0xF1, target_address: int = 0xBE,
-                 trace_path: Optional[str] = None):
+                 trace_path: Optional[str] = None,
+                 hardware: str = 'vector',
+                 cbox_ip: str = 'auto',
+                 zlg_device_type: str = 'ZCAN_USBCANFD_200U',
+                 zlg_libpath: Optional[str] = None,
+                 zlg_resistance: int = 1):
         self.channel = channel
         self.bitrate = bitrate
         self.app_name = app_name
         self.source_address = source_address
         self.target_address = target_address
         self.trace_path = trace_path
+        self.hardware = hardware.lower()
+        self.cbox_ip = cbox_ip
+        self.zlg_device_type = zlg_device_type
+        self.zlg_libpath = zlg_libpath or os.environ.get('ZLG_CAN_LIBPATH')
+        self.zlg_resistance = zlg_resistance
 
         self.bus: Optional[can.BusABC] = None
         self._notifier: Optional[can.Notifier] = None
@@ -134,31 +145,65 @@ class DiagnosticClient:
             nrc78_callback=None
         )
 
-        logger.info(f"初始化诊断客户端: channel={channel}, SA=0x{source_address:02X}, TA=0x{target_address:02X}")
+        logger.info(
+            f"初始化诊断客户端: hardware={self.hardware}, channel={channel}, "
+            f"SA=0x{source_address:02X}, TA=0x{target_address:02X}"
+        )
 
-    def connect(self) -> bool:
-        """连接到 ECU (Vector + NormalFixed_29bits)"""
-        try:
-            # 创建 Vector CAN 总线
-            # self.bus = can.interface.Bus(
-            #     bustype='vector',
-            #     channel=self.channel,
-            #     bitrate=self.bitrate,
-            #     # app_name=self.app_name,
-            #     fd=False
-            # )
-            self.bus = can.interface.Bus(
+    def _resolve_zlg_device_type(self) -> Any:
+        """解析 ZLG 设备类型枚举；枚举不可用时保留原始字符串交给后端处理。"""
+        for module_name in ('can.interfaces.zlgcan', 'zlgcan', 'zlgcan.zlgcan'):
+            try:
+                module = importlib.import_module(module_name)
+            except ImportError:
+                continue
+            device_type_enum = getattr(module, 'ZCANDeviceType', None)
+            if device_type_enum is not None and hasattr(device_type_enum, self.zlg_device_type):
+                return getattr(device_type_enum, self.zlg_device_type)
+        return self.zlg_device_type
+
+    def _create_can_bus(self) -> can.BusABC:
+        """根据硬件品牌创建 CAN 总线。"""
+        if self.hardware == 'vector':
+            return can.interface.Bus(
+                bustype='vector',
+                channel=self.channel,
+                bitrate=self.bitrate,
+                fd=False,
+            )
+
+        if self.hardware == 'cbox':
+            return can.interface.Bus(
                 bustype='cbox',
-                channel=6,
+                channel=self.channel,
                 bitrate=self.bitrate,
                 app_name=self.app_name,
-                # ip='10.10.10.147',  # CBOX 设备 IP 地址
-                ip='auto',
+                ip=self.cbox_ip,
                 fd=False,
-                # 开启发送回环，使 Notifier/ASC writer 能同时记录 TX 和 RX 报文
-                # receive_own_messages=True,
             )
-            logger.success(f"CAN 总线连接成功: Channel {self.channel}")
+
+        if self.hardware == 'zlgcan':
+            configs = [
+                {'bitrate': self.bitrate, 'resistance': self.zlg_resistance},
+                {'bitrate': self.bitrate, 'resistance': self.zlg_resistance},
+            ]
+            kwargs = {
+                'interface': 'zlgcan',
+                'channel': self.channel,
+                'device_type': self._resolve_zlg_device_type(),
+                'configs': configs,
+            }
+            if self.zlg_libpath:
+                kwargs['libpath'] = self.zlg_libpath
+            return can.Bus(**kwargs)
+
+        raise ValueError(f"不支持的 CAN 硬件品牌: {self.hardware}")
+
+    def connect(self) -> bool:
+        """连接到 ECU (CAN bus + NormalFixed_29bits)"""
+        try:
+            self.bus = self._create_can_bus()
+            logger.success(f"CAN 总线连接成功: hardware={self.hardware}, channel={self.channel}")
 
             # ISO-TP 地址 - 使用 Normal_29bits 手动指定 CAN ID
             # ECU 使用 0x14DA 前缀而非标准 0x18DA

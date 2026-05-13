@@ -1,7 +1,7 @@
 """
 诊断测试命令行应用
 用法:
-    python cli.py <script> [script2 ...] [--report] [--output DIR] [--channel N] [--sa ADDR] [--ta ADDR] [-n N] [--stop-on-fail]
+    python cli.py <script> [script2 ...] [--report] [--output DIR] [--hardware NAME] [--channel N] [--sa ADDR] [--ta ADDR] [-n N] [--stop-on-fail]
 
 示例:
     python cli.py tests/test_security_unlock.py
@@ -48,10 +48,38 @@ def parse_args():
         help="报告输出目录 (默认: ./reports)",
     )
     parser.add_argument(
+        "--hardware",
+        choices=("vector", "cbox", "zlgcan"),
+        default="vector",
+        help="CAN 硬件品牌: vector/cbox/zlgcan (默认: vector)",
+    )
+    parser.add_argument(
         "--channel",
         type=int,
         default=0,
         help="CAN 通道号 (默认: 0)",
+    )
+    parser.add_argument(
+        "--cbox-ip",
+        default="auto",
+        help="CBOX 设备 IP 地址 (默认: auto)",
+    )
+    parser.add_argument(
+        "--zlg-device-type",
+        default="ZCAN_USBCANFD_200U",
+        help="ZLG 设备类型枚举名 (默认: ZCAN_USBCANFD_200U)",
+    )
+    parser.add_argument(
+        "--zlg-libpath",
+        default="D:\\testEnv\\zlgLibrary\\library",
+        help="ZLG 驱动库目录；也可用环境变量 ZLG_CAN_LIBPATH 配置",
+    )
+    parser.add_argument(
+        "--zlg-resistance",
+        type=int,
+        choices=(0, 1),
+        default=1,
+        help="ZLG 终端电阻配置: 1=开启, 0=关闭 (默认: 1)",
     )
     parser.add_argument(
         "--sa",
@@ -102,7 +130,7 @@ def main():
         logger.error(f"--repeat 必须 >= 1，当前值: {args.repeat}")
         sys.exit(1)
 
-    logger.info(f"配置: channel={args.channel}, SA=0x{args.sa:02X}, TA=0x{args.ta:02X}")
+    logger.info(f"配置: hardware={args.hardware}, channel={args.channel}, SA=0x{args.sa:02X}, TA=0x{args.ta:02X}")
     logger.info(f"将执行 {len(args.scripts)} 个测试脚本，每个重复 {args.repeat} 次")
 
     # 延迟导入 DiagnosticClient（依赖 python-can / udsoncan / python-isotp）
@@ -114,9 +142,14 @@ def main():
 
     # 创建诊断客户端
     client = DiagnosticClient(
+        hardware=args.hardware,
         channel=args.channel,
         source_address=args.sa,
         target_address=args.ta,
+        cbox_ip=args.cbox_ip,
+        zlg_device_type=args.zlg_device_type,
+        zlg_libpath=args.zlg_libpath,
+        zlg_resistance=args.zlg_resistance,
     )
 
     # 创建测试运行器并依次执行所有脚本

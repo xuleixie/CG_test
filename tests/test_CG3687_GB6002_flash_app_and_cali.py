@@ -268,21 +268,30 @@ def run_tests(client, runner):
         f"标定文件存在且签名正确：{CAL_FILE_PATH}",
     ]
 
-    # --- 测试前准备: 加载 DBC 并启动循环消息 ---
-    # runner.begin_test("加载 DBC 并启动循环消息", "发送 0x638 网管报文和 0x111 报文唤醒 ECU")
-    # try:
-    #     import time
-    #     client.load_dbc(DBC_FILE_PATH)
-    #     # 启动 0x638 网管报文，周期 1000ms，用于唤醒处于休眠状态的 ECU
-    #     client.start_cyclic_message(0x638, cycle_ms=1000)
-    #     # 启动 0x111 报文，ISysPwrMd=2 (Run)，周期 30ms
-    #     client.start_cyclic_message(0x111, cycle_ms=30, signals={'ISysPwrMd': 2})
-    #     # 等待 ECU 唤醒并稳定
-    #     time.sleep(3)
-    #     runner.end_test(TestStatus.PASS, detail="DBC 已加载，0x638 和 0x111 报文发送中")
-    # except Exception as e:
-    #     runner.end_test(TestStatus.ERROR, error_msg=str(e))
-    #     return
+    # --- 测试前准备: 加载 DBC 并发送网管报文唤醒 ECU ---
+    runner.begin_test("加载 DBC 并发送唤醒报文", "发送 2 帧 0x638 网管报文唤醒 ECU 后停止")
+    try:
+        import can as _can
+        import time
+        client.load_dbc(DBC_FILE_PATH)
+
+        # 仅发送 2 帧 0x638 网管报文唤醒 ECU，唤醒后即停止（不周期发送）
+        msg_def = client._dbc.get_message_by_frame_id(0x638)
+        initial_signals = {sig.name: 0 for sig in msg_def.signals}
+        nm_data = bytes(msg_def.encode(initial_signals))
+        nm_msg = _can.Message(arbitration_id=0x638, data=nm_data, is_extended_id=False)
+
+        for i in range(2):
+            client.bus.send(nm_msg)
+            if i < 1:
+                time.sleep(1.0)  # 帧间间隔 1s
+
+        # 等待 ECU 唤醒并稳定
+        # time.sleep(1)
+        runner.end_test(TestStatus.PASS, detail="DBC 已加载，0x638 已发送 2 帧后停止")
+    except Exception as e:
+        runner.end_test(TestStatus.ERROR, error_msg=str(e))
+        return
 
      # --- 确认 Boot 模式 ---
     runner.begin_test("确认 Boot 模式", "读取 DID 0xF0F0")

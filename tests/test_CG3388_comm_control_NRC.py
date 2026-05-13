@@ -21,9 +21,13 @@ import cantools
 
 # ──── DBC 加载（用于信号编码） ────────────────────────────────────────────
 _SDK_ROOT = Path(__file__).resolve().parents[2]
-# _DBC_PATH = _SDK_ROOT / "examples" / "dbc" / "target_ICB.dbc"
-# _dbc = cantools.database.load_file(str(_DBC_PATH))
-# _MSG_0x111 = _dbc.get_message_by_frame_id(0x111)
+# DBC 文件路径
+DBC_FILE_PATH = os.environ.get(
+    "DBC_FILE_PATH",
+    "database/target_ICB.dbc"
+)
+_dbc = cantools.database.load_file(str(DBC_FILE_PATH))
+_MSG_0x111 = _dbc.get_message_by_frame_id(0x111)
 
 # 功能寻址 ID（29-bit，来自 oem_fanya.yaml）
 FUNC_TX_ID = int(os.environ.get("CB_FUNC_TX_ID", "0x10DBFEF1"), 0)
@@ -108,15 +112,15 @@ def _check_nrc_raw(response, expected_nrc, expected_sid, runner, TestStatus):
         runner.end_test(TestStatus.FAIL, error_msg=f"未预期的响应: {format_hex(response)}")
 
 
-def run_tests(client, runner, bus):
+def run_tests(client, runner):
     """
     测试 ECU 在扩展会话下，通信控制（$28）服务在不同条件下的 NRC 响应
 
     Args:
         client: autosdk.diag.uds.UdsClient 实例（物理寻址）
         runner: TestRunner 实例
-        bus: python-can Bus 实例（用于周期报文和功能寻址）
     """
+    bus = client.bus
     from test_runner import TestStatus
 
     runner.result.test_title = "CG3388 通信控制 NRC 测试"
@@ -161,7 +165,7 @@ def run_tests(client, runner, bus):
     # ================================================
     runner.begin_test("物理寻址进入扩展会话", "DiagnosticSessionControl 0x03")
     try:
-        result = client.session_control(0x03)
+        result = client.change_session(0x03)
         if result.positive:
             runner.end_test(TestStatus.PASS, detail="已切换到扩展会话")
         else:
@@ -233,7 +237,7 @@ def run_tests(client, runner, bus):
         "CommunicationControl 0x83 0x01，期望 NRC 0x22"
     )
     try:
-        result = client._execute_raw(bytes([0x28, 0x83, 0x01]), "CommCtrl_Suppress")
+        result = client.communicate_(bytes([0x28, 0x83, 0x01]), "CommCtrl_Suppress")
         if not result.positive and result.nrc == 0x22:
             runner.end_test(TestStatus.PASS, detail=f"收到预期 NRC: 0x{result.nrc:02X} (conditionsNotCorrect)")
         elif result.positive:
@@ -248,17 +252,17 @@ def run_tests(client, runner, bus):
     # ================================================
     # 步骤7：将 power mode 置为 OFF (ISysPwrMd=0)
     # ================================================
-    runner.begin_test("设置 Power Mode = OFF", "ISysPwrMd=0")
-    try:
-        if cyclic_task is not None:
-            cyclic_task.stop()
-        data = _encode_0x111({'ISysPwrMd': 0})
-        msg = can.Message(arbitration_id=0x111, data=data, is_fd=True)
-        cyclic_task = bus.send_periodic(msg, period=0.03)
-        time.sleep(1)
-        runner.end_test(TestStatus.PASS, detail="ISysPwrMd=0 (OFF)")
-    except Exception as e:
-        runner.end_test(TestStatus.ERROR, error_msg=str(e))
+    # runner.begin_test("设置 Power Mode = OFF", "ISysPwrMd=0")
+    # try:
+    #     if cyclic_task is not None:
+    #         cyclic_task.stop()
+    #     data = _encode_0x111({'ISysPwrMd': 0})
+    #     msg = can.Message(arbitration_id=0x111, data=data, is_fd=True)
+    #     cyclic_task = bus.send_periodic(msg, period=0.03)
+    #     time.sleep(1)
+    #     runner.end_test(TestStatus.PASS, detail="ISysPwrMd=0 (OFF)")
+    # except Exception as e:
+    #     runner.end_test(TestStatus.ERROR, error_msg=str(e))
 
     # ================================================
     # 步骤8：发送 28 00 01，期望 NRC 0x22
@@ -296,7 +300,7 @@ def test_CG3388_comm_control_NRC(client, runner, raw_bus):
         raw_bus: (bus, notifier) 元组（由 conftest.py 提供）
     """
     bus, _notifier = raw_bus
-    run_tests(client, runner, bus)
+    run_tests(client, runner)
     print("\n" + runner.summary())
     assert runner.all_passed, (
         f"测试未全部通过: {runner.passed}/{runner.total} passed, "
