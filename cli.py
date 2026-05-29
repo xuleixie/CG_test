@@ -56,8 +56,40 @@ def parse_args():
     parser.add_argument(
         "--channel",
         type=int,
-        default=0,
-        help="CAN 通道号 (默认: 0)",
+        nargs='+',
+        default=[0],
+        help="CAN 通道号，可指定多个，如 --channel 0 1 (默认: 0)",
+    )
+    parser.add_argument(
+        "--bitrate",
+        type=int,
+        default=500000,
+        help="CAN 仲裁段波特率 (默认: 500000)",
+    )
+    parser.add_argument(
+        "--can-fd",
+        action="store_true",
+        default=False,
+        help="使用 CAN FD 规则收发诊断报文",
+    )
+    parser.add_argument(
+        "--data-bitrate",
+        type=int,
+        default=2000000,
+        help="CAN FD 数据段波特率 (默认: 2000000)",
+    )
+    parser.add_argument(
+        "--fd-data-length",
+        type=int,
+        choices=(8, 12, 16, 20, 24, 32, 48, 64),
+        default=64,
+        help="ISO-TP over CAN FD 单帧 CAN payload 长度 (默认: 64)",
+    )
+    parser.add_argument(
+        "--no-brs",
+        action="store_true",
+        default=False,
+        help="CAN FD 模式下关闭 BRS 波特率切换",
     )
     parser.add_argument(
         "--cbox-ip",
@@ -84,14 +116,22 @@ def parse_args():
     parser.add_argument(
         "--sa",
         type=lambda x: int(x, 0),
-        default=0xF1,
-        help="源地址 (默认: 0xF1)",
+        nargs='+',
+        default=[0xF1],
+        help="源地址列表，与 --channel 一一对应；单值时所有通道共用 (默认: 0xF1)",
     )
     parser.add_argument(
         "--ta",
         type=lambda x: int(x, 0),
-        default=0xBE,
-        help="目标地址 (默认: 0xBE)",
+        nargs='+',
+        default=[0xBE],
+        help="目标地址列表，与 --channel 一一对应；单值时所有通道共用 (默认: 0xBE)",
+    )
+    parser.add_argument(
+        "--parallel",
+        action="store_true",
+        default=False,
+        help="多通道并行执行 (默认：串行按通道顺序执行)",
     )
     parser.add_argument(
         "-n", "--repeat",
@@ -130,7 +170,23 @@ def main():
         logger.error(f"--repeat 必须 >= 1，当前值: {args.repeat}")
         sys.exit(1)
 
-    logger.info(f"配置: hardware={args.hardware}, channel={args.channel}, SA=0x{args.sa:02X}, TA=0x{args.ta:02X}")
+    # --- 规整 channel/sa/ta 为等长列表 ---
+    channels = list(args.channel)
+    n = len(channels)
+    sas = list(args.sa) if len(args.sa) > 1 else list(args.sa) * n
+    tas = list(args.ta) if len(args.ta) > 1 else list(args.ta) * n
+    if len(sas) != n or len(tas) != n:
+        logger.error(f"--sa/--ta 数量必须为 1 或与 --channel 相同；channel={n}, sa={len(sas)}, ta={len(tas)}")
+        sys.exit(1)
+
+    chan_descs = [f"ch{c}(SA=0x{s:02X},TA=0x{t:02X})" for c, s, t in zip(channels, sas, tas)]
+    mode = "并行" if (args.parallel and n > 1) else "串行"
+    logger.info(f"配置: hardware={args.hardware}, 通道={chan_descs}, 模式={mode}")
+    if args.can_fd:
+        logger.info(
+            f"CAN FD: 启用, arbitration={args.bitrate}, data={args.data_bitrate}, "
+            f"tx_data_length={args.fd_data_length}, BRS={'关闭' if args.no_brs else '开启'}"
+        )
     logger.info(f"将执行 {len(args.scripts)} 个测试脚本，每个重复 {args.repeat} 次")
 
     # 延迟导入 DiagnosticClient（依赖 python-can / udsoncan / python-isotp）
@@ -140,64 +196,108 @@ def main():
         logger.error(f"导入诊断模块失败，请确认依赖已安装 (python-can, udsoncan, python-isotp): {e}")
         sys.exit(1)
 
-    # 创建诊断客户端
-    client = DiagnosticClient(
-        hardware=args.hardware,
-        channel=args.channel,
-        source_address=args.sa,
-        target_address=args.ta,
-        cbox_ip=args.cbox_ip,
-        zlg_device_type=args.zlg_device_type,
-        zlg_libpath=args.zlg_libpath,
-        zlg_resistance=args.zlg_resistance,
-    )
-
-    # 创建测试运行器并依次执行所有脚本
-    runner = TestRunner(client)
-    all_results = []
-    all_success = True
-    pass_count = 0
-    fail_count = 0
-    stop_requested = False
-
-    def _build_trace_path(script_path: str, iteration: int) -> str:
+    def _build_trace_path(script_path: str, iteration: int, channel: int) -> str:
         """根据 --trace 参数生成本轮 trace 文件路径"""
         import time as _t
         ts = _t.strftime('%Y%m%d_%H%M%S')
         script_stem = os.path.splitext(os.path.basename(script_path))[0]
-        suffix = f"_run{iteration}" if args.repeat > 1 else ""
+        parts = []
+        if args.repeat > 1:
+            parts.append(f"run{iteration}")
+        if len(channels) > 1:
+            parts.append(f"ch{channel}")
+        suffix = ("_" + "_".join(parts)) if parts else ""
         if args.trace == '__auto__':
             return os.path.join('traces', f"{script_stem}_{ts}{suffix}.asc")
-        # 用户指定了路径：多脚本/多轮时插入脚本名+轮次避免覆盖
-        if len(args.scripts) > 1 or args.repeat > 1:
+        if len(args.scripts) > 1 or args.repeat > 1 or len(channels) > 1:
             base, ext = os.path.splitext(args.trace)
             return f"{base}_{script_stem}{suffix}{ext or '.asc'}"
         return args.trace
 
-    for script in args.scripts:
-        if stop_requested:
-            break
-        for iteration in range(1, args.repeat + 1):
-            if args.repeat > 1:
-                logger.info(f"========== 执行脚本: {script} (第 {iteration}/{args.repeat} 轮) ==========")
-            else:
-                logger.info(f"执行脚本: {script}")
-            # 每轮独立一份 trace，避免互相覆盖
-            if args.trace is not None:
-                client.trace_path = _build_trace_path(script, iteration)
-            result = runner.run_script(script)
-            # 标注轮次，便于报告区分
-            if args.repeat > 1:
-                result.script_name = f"{script} [#{iteration}/{args.repeat}]"
-            all_results.append(result)
-            if result.success:
-                pass_count += 1
-            else:
-                fail_count += 1
+    def _run_one_channel(channel: int, sa: int, ta: int):
+        """单通道工作单元：建立 client、按脚本/轮次顺序执行，返回 (results, success)"""
+        client = DiagnosticClient(
+            hardware=args.hardware,
+            channel=channel,
+            bitrate=args.bitrate,
+            source_address=sa,
+            target_address=ta,
+            cbox_ip=args.cbox_ip,
+            can_fd=args.can_fd,
+            data_bitrate=args.data_bitrate,
+            fd_data_length=args.fd_data_length,
+            bitrate_switch=not args.no_brs,
+            zlg_device_type=args.zlg_device_type,
+            zlg_libpath=args.zlg_libpath,
+            zlg_resistance=args.zlg_resistance,
+        )
+        runner = TestRunner(client)
+        ch_results = []
+        ch_success = True
+        ch_tag = f"ch{channel}"
+        for script in args.scripts:
+            for iteration in range(1, args.repeat + 1):
+                if args.repeat > 1:
+                    logger.info(f"========== [{ch_tag}] 执行脚本: {script} (第 {iteration}/{args.repeat} 轮) ==========")
+                else:
+                    logger.info(f"[{ch_tag}] 执行脚本: {script}")
+                if args.trace is not None:
+                    client.trace_path = _build_trace_path(script, iteration, channel)
+                result = runner.run_script(script)
+                # 标注通道与轮次，便于报告区分
+                tags = [f"[{ch_tag}]"]
+                if args.repeat > 1:
+                    tags.append(f"[#{iteration}/{args.repeat}]")
+                result.script_name = f"{' '.join(tags)} {script}"
+                ch_results.append(result)
+                if not result.success:
+                    ch_success = False
+                    if args.stop_on_fail:
+                        logger.warning(f"[{ch_tag}] --stop-on-fail 已启用，第 {iteration} 轮失败，停止后续执行")
+                        return ch_results, ch_success
+        return ch_results, ch_success
+
+    all_results = []
+    all_success = True
+    pass_count = 0
+    fail_count = 0
+
+    if args.parallel and n > 1:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        with ThreadPoolExecutor(max_workers=n, thread_name_prefix="diag") as ex:
+            futures = {
+                ex.submit(_run_one_channel, ch, sa, ta): ch
+                for ch, sa, ta in zip(channels, sas, tas)
+            }
+            for fut in as_completed(futures):
+                ch = futures[fut]
+                try:
+                    results, ok = fut.result()
+                except Exception as e:
+                    logger.error(f"通道 ch{ch} 执行异常: {e}")
+                    all_success = False
+                    continue
+                all_results.extend(results)
+                for r in results:
+                    if r.success:
+                        pass_count += 1
+                    else:
+                        fail_count += 1
+                if not ok:
+                    all_success = False
+    else:
+        for ch, sa, ta in zip(channels, sas, tas):
+            results, ok = _run_one_channel(ch, sa, ta)
+            all_results.extend(results)
+            for r in results:
+                if r.success:
+                    pass_count += 1
+                else:
+                    fail_count += 1
+            if not ok:
                 all_success = False
                 if args.stop_on_fail:
-                    logger.warning(f"--stop-on-fail 已启用，第 {iteration} 轮失败，停止后续执行")
-                    stop_requested = True
+                    logger.warning("--stop-on-fail 已启用，跳过剩余通道")
                     break
 
     # 压力测试汇总

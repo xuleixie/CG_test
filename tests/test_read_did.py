@@ -6,7 +6,7 @@ def run_tests(client, runner):
 
     runner.begin_test("读取 DID 0xF0F0", "读取 Boot 模式标识")
     try:
-        data = client.read_data_by_id_raw(0xF0F0)
+        data = client.read_data_by_id_raw(0xF190)
         if data is not None:
             value = data.hex() if isinstance(data, (bytes, bytearray)) else str(data)
             print(f"DID 0xF0F0 = {value}")

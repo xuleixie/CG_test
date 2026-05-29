@@ -29,20 +29,37 @@ def quiet_transfer_logs():
 
     用于刷写过程中数据块传输循环，避免每个块都打印日志，
     保持控制台只显示进度条。
+
+    线程安全：使用引用计数，多通道并行刷写时只在最外层进入/退出时
+    切换 logger 级别，避免内层退出把外层正在使用的抑制状态还原。
     """
-    uds_logger = logging.getLogger("udsoncan")
-    isotp_logger = logging.getLogger("isotp")
-    old_uds_level = uds_logger.level
-    old_isotp_level = isotp_logger.level
-    uds_logger.setLevel(logging.WARNING)
-    isotp_logger.setLevel(logging.WARNING)
-    logger.disable("diagnostic")
+    with _quiet_lock:
+        global _quiet_depth, _quiet_saved
+        if _quiet_depth == 0:
+            uds_logger = logging.getLogger("udsoncan")
+            isotp_logger = logging.getLogger("isotp")
+            _quiet_saved = (uds_logger.level, isotp_logger.level)
+            uds_logger.setLevel(logging.WARNING)
+            isotp_logger.setLevel(logging.WARNING)
+            logger.disable("diagnostic")
+        _quiet_depth += 1
     try:
         yield
     finally:
-        uds_logger.setLevel(old_uds_level)
-        isotp_logger.setLevel(old_isotp_level)
-        logger.enable("diagnostic")
+        with _quiet_lock:
+            _quiet_depth -= 1
+            if _quiet_depth == 0 and _quiet_saved is not None:
+                old_uds_level, old_isotp_level = _quiet_saved
+                logging.getLogger("udsoncan").setLevel(old_uds_level)
+                logging.getLogger("isotp").setLevel(old_isotp_level)
+                logger.enable("diagnostic")
+                _quiet_saved = None
+
+
+# quiet_transfer_logs 的引用计数与状态保存（线程安全）
+_quiet_lock = threading.Lock()
+_quiet_depth = 0
+_quiet_saved = None
 
 
 class FunctionalResponseListener(can.Listener):
@@ -82,6 +99,10 @@ class DiagnosticClient:
                  trace_path: Optional[str] = None,
                  hardware: str = 'vector',
                  cbox_ip: str = 'auto',
+                 can_fd: bool = False,
+                 data_bitrate: int = 2000000,
+                 fd_data_length: int = 64,
+                 bitrate_switch: bool = True,
                  zlg_device_type: str = 'ZCAN_USBCANFD_200U',
                  zlg_libpath: Optional[str] = None,
                  zlg_resistance: int = 1):
@@ -93,6 +114,10 @@ class DiagnosticClient:
         self.trace_path = trace_path
         self.hardware = hardware.lower()
         self.cbox_ip = cbox_ip
+        self.can_fd = can_fd
+        self.data_bitrate = data_bitrate
+        self.fd_data_length = fd_data_length
+        self.bitrate_switch = bitrate_switch
         self.zlg_device_type = zlg_device_type
         self.zlg_libpath = zlg_libpath or os.environ.get('ZLG_CAN_LIBPATH')
         self.zlg_resistance = zlg_resistance
@@ -147,7 +172,8 @@ class DiagnosticClient:
 
         logger.info(
             f"初始化诊断客户端: hardware={self.hardware}, channel={channel}, "
-            f"SA=0x{source_address:02X}, TA=0x{target_address:02X}"
+            f"SA=0x{source_address:02X}, TA=0x{target_address:02X}, "
+            f"can_fd={self.can_fd}"
         )
 
     def _resolve_zlg_device_type(self) -> Any:
@@ -169,7 +195,9 @@ class DiagnosticClient:
                 bustype='vector',
                 channel=self.channel,
                 bitrate=self.bitrate,
-                fd=False,
+                fd=self.can_fd,
+                data_bitrate=self.data_bitrate,
+                app_name=self.app_name,
             )
 
         if self.hardware == 'cbox':
@@ -179,7 +207,8 @@ class DiagnosticClient:
                 bitrate=self.bitrate,
                 app_name=self.app_name,
                 ip=self.cbox_ip,
-                fd=False,
+                fd=self.can_fd,
+                data_bitrate=self.data_bitrate
             )
 
         if self.hardware == 'zlgcan':
@@ -233,11 +262,12 @@ class DiagnosticClient:
                     'stmin': 50,
                     'blocksize': 8,
                     'tx_padding': 0,
-                    'tx_data_length': 8,
+                        'tx_data_length': self.fd_data_length if self.can_fd else 8,
                     'rx_flowcontrol_timeout': 1000,
                     'wftmax': 0,
                     'max_frame_size': 4095,
-                    'can_fd': False,
+                        'can_fd': self.can_fd,
+                        'bitrate_switch': self.bitrate_switch if self.can_fd else False,
                     # 'override_receiver_stmin': 0.001,   # isotp >= 1.x
                 },
             )
@@ -665,15 +695,17 @@ class DiagnosticClient:
             # 构造 ISO-TP 单帧（SF），数据长度 < 8
             if len(data) <= 7:
                 frame_data = bytes([len(data)]) + data
-                # 填充到 8 字节
-                frame_data = frame_data.ljust(8, b'\x00')
+                frame_len = self.fd_data_length if self.can_fd else 8
+                frame_data = frame_data.ljust(frame_len, b'\x00')
             else:
                 raise ValueError("功能寻址数据过长，仅支持单帧")
 
             msg = can.Message(
                 arbitration_id=self.functional_can_id,
                 data=frame_data,
-                is_extended_id=True
+                is_extended_id=True,
+                is_fd=self.can_fd,
+                bitrate_switch=self.bitrate_switch if self.can_fd else False,
             )
             self.bus.send(msg)
             logger.debug(f"功能寻址已发送: {data.hex()} (CAN ID: 0x{self.functional_can_id:08X})")
@@ -683,8 +715,13 @@ class DiagnosticClient:
                 recv_msg = listener.get_response(timeout=timeout)
                 if recv_msg:
                     # 解析 ISO-TP 单帧
-                    frame_len = recv_msg.data[0] & 0x0F
-                    response_data = bytes(recv_msg.data[1:1+frame_len])
+                    pci = recv_msg.data[0]
+                    if pci == 0 and len(recv_msg.data) >= 2:
+                        frame_len = recv_msg.data[1]
+                        response_data = bytes(recv_msg.data[2:2+frame_len])
+                    else:
+                        frame_len = pci & 0x0F
+                        response_data = bytes(recv_msg.data[1:1+frame_len])
                     logger.debug(f"功能寻址响应: {response_data.hex()}")
                     return response_data
                 logger.warning(f"功能寻址未收到响应 (超时 {timeout}s)")

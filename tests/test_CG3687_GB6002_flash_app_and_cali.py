@@ -78,16 +78,31 @@ def parse_mot_file(file_path: str) -> List[Tuple[int, bytes]]:
     return records
 
 
-def print_progress_bar(current: int, total: int, partition_name: str, bar_length: int = 40):
-    """打印刷写进度条"""
+def print_progress_bar(current: int, total: int, partition_name: str,
+                       bar_length: int = 40, client=None):
+    """打印刷写进度条
+
+    单通道(主线程)：使用 \r 原地刷新。
+    多通道并行(worker 线程)：按里程碑打印带通道标签的整行，避免线程间输出撕裂。
+    """
     import sys
+    import threading
+    is_main = threading.current_thread() is threading.main_thread()
+    tag = f"ch{client.channel}" if client is not None and not is_main else ""
     percent = current / total
-    filled_length = int(bar_length * percent)
-    bar = '█' * filled_length + '░' * (bar_length - filled_length)
-    sys.stdout.write(f'\r刷写 {partition_name}: [{bar}] {percent*100:5.1f}% ({current}/{total})')
-    sys.stdout.flush()
-    if current == total:
-        print()  # 完成后换行
+
+    if is_main:
+        filled_length = int(bar_length * percent)
+        bar = '█' * filled_length + '░' * (bar_length - filled_length)
+        sys.stdout.write(f'\r刷写 {partition_name}: [{bar}] {percent*100:5.1f}% ({current}/{total})')
+        sys.stdout.flush()
+        if current == total:
+            print()
+    else:
+        # 多线程：每 5% 或首、末块打印一次
+        step = max(1, total // 20)
+        if current == total or current == 1 or current % step == 0:
+            print(f"[{tag}] 刷写 {partition_name}: {percent*100:5.1f}% ({current}/{total})", flush=True)
 
 
 def merge_records(records: List[Tuple[int, bytes]]) -> List[Tuple[int, bytes]]:
@@ -199,7 +214,7 @@ def flash_data(client, runner, file_path: str, partition_id: int, partition_name
                     block_seq = (block_seq % 255) + 1
                     offset += max_block_length
                     current_block += 1
-                    print_progress_bar(current_block, total_blocks, partition_name)
+                    print_progress_bar(current_block, total_blocks, partition_name, client=client)
 
         runner.end_test(TestStatus.PASS,
                       detail=f"所有{partition_name}数据传输完成，共 {block_seq - 1} 个数据块")
@@ -287,7 +302,7 @@ def run_tests(client, runner):
                 time.sleep(1.0)  # 帧间间隔 1s
 
         # 等待 ECU 唤醒并稳定
-        # time.sleep(1)
+        time.sleep(1)
         runner.end_test(TestStatus.PASS, detail="DBC 已加载，0x638 已发送 2 帧后停止")
     except Exception as e:
         runner.end_test(TestStatus.ERROR, error_msg=str(e))

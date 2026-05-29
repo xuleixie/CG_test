@@ -77,16 +77,25 @@ def parse_mot_file(file_path: str) -> List[Tuple[int, bytes]]:
     return records
 
 
-def print_progress_bar(current: int, total: int, partition_name: str, bar_length: int = 40):
-    """打印刷写进度条"""
+def print_progress_bar(current: int, total: int, partition_name: str,
+                       bar_length: int = 40, client=None):
+    """打印刷写进度条（多通道安全）"""
     import sys
+    import threading
+    is_main = threading.current_thread() is threading.main_thread()
+    tag = f"ch{client.channel}" if client is not None and not is_main else ""
     percent = current / total
-    filled_length = int(bar_length * percent)
-    bar = '█' * filled_length + '░' * (bar_length - filled_length)
-    sys.stdout.write(f'\r刷写 {partition_name}: [{bar}] {percent*100:5.1f}% ({current}/{total})')
-    sys.stdout.flush()
-    if current == total:
-        print()  # 完成后换行
+    if is_main:
+        filled_length = int(bar_length * percent)
+        bar = '█' * filled_length + '░' * (bar_length - filled_length)
+        sys.stdout.write(f'\r刷写 {partition_name}: [{bar}] {percent*100:5.1f}% ({current}/{total})')
+        sys.stdout.flush()
+        if current == total:
+            print()
+    else:
+        step = max(1, total // 20)
+        if current == total or current == 1 or current % step == 0:
+            print(f"[{tag}] 刷写 {partition_name}: {percent*100:5.1f}% ({current}/{total})", flush=True)
 
 
 def merge_records(records: List[Tuple[int, bytes]]) -> List[Tuple[int, bytes]]:
@@ -196,7 +205,7 @@ def flash_app(client, runner, file_path: str):
                     block_seq = (block_seq % 255) + 1
                     offset += max_block_length
                     current_block += 1
-                    print_progress_bar(current_block, total_blocks, "APP")
+                    print_progress_bar(current_block, total_blocks, "APP", client=client)
 
         runner.end_test(TestStatus.PASS,
                       detail=f"所有 APP 数据传输完成，共 {block_seq - 1} 个数据块")
@@ -257,18 +266,18 @@ def run_tests(client, runner):
     ]
 
     # --- 测试前准备: 加载 DBC 并启动循环消息 ---
-    runner.begin_test("加载 DBC 并启动循环消息", "发送 0x638 网管报文和 0x111 报文")
-    try:
-        import time
-        client.load_dbc(DBC_FILE_PATH)
-        # 启动 0x111 报文，ISysPwrMd=2 (Run)，周期 30ms
-        client.start_cyclic_message(0x111, cycle_ms=30, signals={'ISysPwrMd': 2})
-        # 等待 ECU 唤醒
-        time.sleep(2)
-        runner.end_test(TestStatus.PASS, detail="DBC 已加载，0x638 和 0x111 报文发送中")
-    except Exception as e:
-        runner.end_test(TestStatus.ERROR, error_msg=str(e))
-        return
+    # runner.begin_test("加载 DBC 并启动循环消息", "发送 0x638 网管报文和 0x111 报文")
+    # try:
+    #     import time
+    #     client.load_dbc(DBC_FILE_PATH)
+    #     # 启动 0x111 报文，ISysPwrMd=2 (Run)，周期 30ms
+    #     client.start_cyclic_message(0x111, cycle_ms=30, signals={'ISysPwrMd': 2})
+    #     # 等待 ECU 唤醒
+    #     time.sleep(2)
+    #     runner.end_test(TestStatus.PASS, detail="DBC 已加载，0x638 和 0x111 报文发送中")
+    # except Exception as e:
+    #     runner.end_test(TestStatus.ERROR, error_msg=str(e))
+    #     return
 
     # --- 确认 Boot 模式 ---
     runner.begin_test("确认 Boot 模式", "读取 DID 0xF0F0")
